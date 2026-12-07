@@ -242,10 +242,11 @@ export default function CareersForm({
     try {
       const qualificationScore = calculateScore(formData);
 
-      // Track Meta Pixel Lead event FIRST, ensure nothing blocks it
+      // Track job applications as their own Meta Pixel event, so they are never counted as
+      // customer leads (BookingForm owns the 'Lead' event).
       try {
         if (typeof window !== 'undefined' && typeof (window as any).fbq === 'function') {
-          (window as any).fbq('track', 'Lead', {
+          (window as any).fbq('trackCustom', 'JobApplication', {
             content_name: 'Job Application',
             value: qualificationScore,
             currency: 'USD'
@@ -280,10 +281,10 @@ export default function CareersForm({
         // Continue even if Supabase fails so n8n can still try
       }
 
-      // Fire the conversion event immediately, before attempting the webhook call,
-      // so a slow/unreachable webhook can never suppress the Google Ads conversion.
+      // Job applications get their own dataLayer event. 'form_submit_success' is the customer
+      // quote event (BookingForm) that GTM/Google Ads count as a lead conversion.
       (window as any).dataLayer = (window as any).dataLayer || [];
-      (window as any).dataLayer.push({ event: 'form_submit_success' });
+      (window as any).dataLayer.push({ event: 'job_application_submit' });
 
       // Send to n8n Webhook
       try {
