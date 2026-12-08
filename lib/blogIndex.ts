@@ -3,6 +3,11 @@ export interface BlogRef { slug: string; title: string; image: string }
 
 export const blogIndex: BlogRef[] = [
   {
+    slug: "how-to-clean-house-before-selling-checklist-charleston-sc",
+    title: "How to Clean Your House Before Selling in Charleston SC (Listing-Ready Checklist)",
+    image: "/images/blog/how-to-clean-house-before-selling-checklist-charleston-sc.jpg"
+  },
+  {
     slug: "how-to-clean-oven-range-hood-before-thanksgiving-charleston-sc",
     title: "How to Deep Clean Your Oven & Range Hood Before Thanksgiving in Charleston SC",
     image: "/images/blog/how-to-clean-oven-range-hood-before-thanksgiving-charleston-sc.jpg"

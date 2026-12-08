@@ -24,6 +24,14 @@ const BlogIndex = () => {
   };
   const posts = [
     {
+      title: "How to Clean Your House Before Selling in Charleston SC (Listing-Ready Checklist)",
+      slug: "how-to-clean-house-before-selling-checklist-charleston-sc",
+      excerpt: "The 3 cleans of a home sale, when to deep clean before listing photos, what Lowcountry buyers notice first, a room-by-room checklist, and real 2026 deep clean vs. move-out clean prices.",
+      date: "December 7, 2026",
+      category: "Home Seller Guide",
+      image: "/images/blog/how-to-clean-house-before-selling-checklist-charleston-sc.jpg"
+    },
+    {
       title: "How to Clean Plantation Shutters & Baseboards in Charleston SC (No Streaks)",
       slug: "how-to-clean-plantation-shutters-baseboards-charleston-sc",
       excerpt: "Step-by-step wikiHow guide to dusting basswood & poly plantation shutters, hand-washing tall white baseboards, avoiding dryer-sheet wax buildup, and what's covered in a deep clean.",

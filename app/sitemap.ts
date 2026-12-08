@@ -134,6 +134,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Blog posts
   const blogPosts = [
+    'how-to-clean-house-before-selling-checklist-charleston-sc',
     'how-to-clean-plantation-shutters-baseboards-charleston-sc',
     'how-to-clean-granite-quartz-marble-countertops-charleston-sc',
     'how-to-clean-oven-range-hood-before-thanksgiving-charleston-sc',
