@@ -75,7 +75,7 @@ const BlogPostStayOrLeave = () => {
       "name": "Star Cleaning SC",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.starcleaningsc.com/images/logo.png"
+        "url": "https://www.starcleaningsc.com/images/logo-mark.png"
       }
     },
     "datePublished": "2026-10-17",

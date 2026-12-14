@@ -236,7 +236,7 @@ export const servicesData: Record<ServiceSlug, ServiceData> = {
     lead:
       'Every cabinet, drawer, appliance and baseboard in an empty home, cleaned the way landlords, buyers and your own family expect. One less thing to worry about on moving week.',
     heroImage: { src: '/images/move-in-out.webp', alt: 'Empty, freshly cleaned home ready for move-in' },
-    sideImage: { src: '/images/after.jpg', alt: 'Clean, empty room after a move-out cleaning' },
+    sideImage: { src: '/images/blog/how-to-clean-before-moving-in-checklist.jpg', alt: 'Empty, freshly cleaned room with hardwood floors and marsh views, ready for move-in' },
     card: 'Inside cabinets, fridge and oven included',
     question: 'What’s included in a move-out clean?',
     quickAnswer:
@@ -404,7 +404,7 @@ export const servicesData: Record<ServiceSlug, ServiceData> = {
     lead:
       'Desks, restrooms, breakrooms and the front door clients walk through, cleaned around your hours. Month-to-month, insured, and run with the discipline of a veteran-owned company.',
     heroImage: { src: '/images/commercial.webp', alt: 'Clean, modern office space with desks and natural light' },
-    sideImage: { src: '/images/service-4.jpg', alt: 'Professional cleaner sanitizing an office workspace' },
+    sideImage: { src: '/images/team3.png', alt: 'Star Cleaning SC team members wiping a table and vacuuming' },
     card: 'Month-to-month, no long contracts',
     question: 'What does office cleaning include?',
     quickAnswer:
@@ -493,7 +493,7 @@ export const servicesData: Record<ServiceSlug, ServiceData> = {
     lead:
       'Drywall dust in the cabinets, stickers on the windows, overspray on the fixtures. We clean new and renovated spaces in three phases so you can move in the moment the work is done.',
     heroImage: { src: '/images/post-construction.webp', alt: 'Renovated kitchen being cleaned of construction dust' },
-    sideImage: { src: '/images/service-5.jpg', alt: 'Detail cleaning of new fixtures after a remodel' },
+    sideImage: { src: '/images/blog/wipe-drywall-dust-baseboards-step.jpg', alt: 'Wiping fine construction dust from baseboards and window sills with microfiber' },
     card: 'Three phases: rough, prep, final detail',
     question: 'What is post-construction cleaning?',
     quickAnswer:

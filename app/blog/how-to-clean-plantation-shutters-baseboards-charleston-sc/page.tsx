@@ -109,7 +109,7 @@ export default function PlantationShuttersBaseboardsGuidePage() {
           url: 'https://www.starcleaningsc.com',
           logo: {
             '@type': 'ImageObject',
-            url: 'https://www.starcleaningsc.com/images/logo.png',
+            url: 'https://www.starcleaningsc.com/images/logo-mark.png',
           },
         },
       },

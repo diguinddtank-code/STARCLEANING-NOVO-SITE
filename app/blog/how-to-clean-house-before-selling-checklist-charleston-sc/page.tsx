@@ -138,7 +138,7 @@ export default function CleanBeforeSellingGuidePage() {
           '@type': 'Organization',
           name: 'Star Cleaning SC',
           url: 'https://www.starcleaningsc.com',
-          logo: { '@type': 'ImageObject', url: 'https://www.starcleaningsc.com/images/logo.png' },
+          logo: { '@type': 'ImageObject', url: 'https://www.starcleaningsc.com/images/logo-mark.png' },
         },
       },
       {
