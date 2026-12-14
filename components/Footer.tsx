@@ -1,7 +1,8 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Medal } from 'lucide-react';
+import { Medal, Phone, Mail, Clock, MapPin } from 'lucide-react';
+import { FacebookIcon, GoogleIcon, InstagramIcon } from './BrandIcons';
 
 const Footer: React.FC = () => {
   return (
@@ -30,9 +31,9 @@ const Footer: React.FC = () => {
               Veteran-owned and operated, providing top-tier residential and commercial cleaning to the Charleston Lowcountry. Fully insured, background-checked, and 100% guaranteed.
             </p>
             <div className="flex gap-4">
-              <SocialIcon icon="fab fa-facebook-f" href="https://www.facebook.com/profile.php?id=100068655907779" />
-              <SocialIcon icon="fab fa-instagram" href="https://instagram.com/star.cleaningsc" />
-              <SocialIcon icon="fab fa-google" href="https://share.google/udkA7cxV0VCC39Ag2" />
+              <SocialIcon icon={FacebookIcon} href="https://www.facebook.com/profile.php?id=100068655907779" />
+              <SocialIcon icon={InstagramIcon} href="https://instagram.com/star.cleaningsc" />
+              <SocialIcon icon={GoogleIcon} href="https://share.google/udkA7cxV0VCC39Ag2" />
             </div>
           </div>
 
@@ -82,15 +83,15 @@ const Footer: React.FC = () => {
             <div className="nap-block flex flex-col space-y-4 text-sm font-medium text-gray-400">
               <span className="business-name hidden">Star Cleaning SC</span>
               <span className="phone flex items-start gap-3">
-                <i className="fas fa-phone mt-1 text-yellow-500"></i> 
+                <Phone className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] mt-1 text-yellow-500" aria-hidden="true" /> 
                 <a href="tel:+18432979935" className="hover:text-white transition-colors">(843) 297-9935</a>
               </span>
               <span className="email flex items-center gap-3">
-                <i className="fas fa-envelope text-yellow-500"></i>
+                <Mail className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-yellow-500" aria-hidden="true" />
                 <a href="mailto:admin@starcleaningsc.com" className="hover:text-white transition-colors">admin@starcleaningsc.com</a>
               </span>
               <span className="hours flex items-start gap-3">
-                <i className="fas fa-clock mt-1 text-yellow-500"></i>
+                <Clock className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] mt-1 text-yellow-500" aria-hidden="true" />
                 <span className="flex flex-col text-xs leading-relaxed">
                   <span className="text-gray-300">Mon–Fri: 9:00 AM – 5:00 PM</span>
                   <span className="text-gray-300">Sat: 9:00 AM – 3:00 PM</span>
@@ -98,7 +99,7 @@ const Footer: React.FC = () => {
                 </span>
               </span>
               <span className="location flex items-start gap-3">
-                <i className="fas fa-map-marker-alt mt-1 text-yellow-500"></i> 
+                <MapPin className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] mt-1 text-yellow-500" aria-hidden="true" /> 
                 <span>Serving Charleston, North Charleston & Summerville, SC</span>
               </span>
             </div>
@@ -120,9 +121,9 @@ const Footer: React.FC = () => {
   );
 };
 
-const SocialIcon: React.FC<{ icon: string, href?: string }> = ({ icon, href = "#" }) => (
+const SocialIcon: React.FC<{ icon: React.ComponentType<{ className?: string }>, href?: string }> = ({ icon: Icon, href = "#" }) => (
   <a href={href} target={href !== "#" ? "_blank" : "_self"} rel={href !== "#" ? "noopener noreferrer" : ""} className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-star-blue text-gray-400 hover:text-white transition-all hover:-translate-y-1 hover:shadow-lg hover:border-transparent">
-    <i className={icon}></i>
+    <Icon className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
   </a>
 );
 

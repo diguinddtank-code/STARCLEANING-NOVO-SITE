@@ -2,16 +2,17 @@
 
 import React, { useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { ArrowRight, Check, Loader2, MailOpen, User, Phone, MapPin } from 'lucide-react';
 
 // Custom InputGroup component to match BookingForm style
-const InputGroup = ({ label, name, type = 'text', icon, placeholder, value, onChange, required = false, className = '' }: any) => (
+const InputGroup = ({ label, name, type = 'text', icon: Icon, placeholder, value, onChange, required = false, className = '' }: any) => (
   <div className={`mb-4 ${className}`}>
     <label className="block text-xs font-bold text-gray-700 mb-1.5 ml-1 uppercase tracking-wider">
       {label} {required && <span className="text-blue-500">*</span>}
     </label>
     <div className="relative">
       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-        <i className={`fas ${icon} text-gray-400`}></i>
+        <Icon className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-gray-400" aria-hidden="true" />
       </div>
       <input
         required={required}
@@ -45,7 +46,7 @@ const RadioGroup = ({ label, name, options, value, onChange, required = false, c
           <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
               value === option.value ? 'border-[#00b4db] bg-[#00b4db] text-white' : 'border-gray-300 bg-white'
           }`}>
-              {value === option.value && <i className="fas fa-check text-[8px]"></i>}
+              {value === option.value && <Check className="inline-block shrink-0 align-[-0.125em] h-[8px] w-[8px]" aria-hidden="true" />}
           </div>
           <span className={`text-xs sm:text-sm font-bold leading-tight ${value === option.value ? 'text-gray-900' : 'text-gray-600'}`}>
             {option.label}
@@ -325,7 +326,7 @@ export default function CareersForm({
         <div className="relative mb-8">
           <div className="absolute inset-0 bg-green-200 rounded-full animate-ping opacity-75"></div>
           <div className="relative w-24 h-24 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-white text-5xl shadow-xl shadow-green-500/30">
-              <i className="fas fa-check"></i>
+              <Check className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
           </div>
         </div>
         <h3 className="text-3xl md:text-4xl font-black text-gray-900 mb-4 tracking-tight">{t.thanks}</h3>
@@ -335,7 +336,7 @@ export default function CareersForm({
           {lang === 'es' && "¡Su solicitud ha sido enviada con éxito! Estamos revisando su perfil y nos pondremos en contacto con usted muy pronto por teléfono."}
         </p>
         <div className="bg-gray-50 rounded-xl p-4 w-full flex items-center justify-center gap-3 text-sm font-bold text-gray-600 border border-gray-100">
-           <i className="fas fa-envelope-open-text text-blue-500 text-lg"></i>
+           <MailOpen className="inline-block shrink-0 align-[-0.125em] h-[18px] w-[18px] text-blue-500" aria-hidden="true" />
            <span>{t.contactSoon}</span>
         </div>
       </div>
@@ -381,7 +382,7 @@ export default function CareersForm({
             <InputGroup 
               label={t.fullName} 
               name="fullName" 
-              icon="fa-user" 
+              icon={User} 
               placeholder={t.namePlaceholder} 
               value={formData.fullName} 
               onChange={handleChange} 
@@ -392,7 +393,7 @@ export default function CareersForm({
               label={t.phone} 
               name="phone" 
               type="tel"
-              icon="fa-phone" 
+              icon={Phone} 
               placeholder={t.phonePlaceholder} 
               value={formData.phone} 
               onChange={handleChange} 
@@ -403,7 +404,7 @@ export default function CareersForm({
           <InputGroup 
             label={t.city} 
             name="city" 
-            icon="fa-map-marker-alt" 
+            icon={MapPin} 
             placeholder={t.cityPlaceholder} 
             value={formData.city} 
             onChange={handleChange} 
@@ -535,9 +536,9 @@ export default function CareersForm({
             className="w-full py-4 rounded-xl font-black text-white bg-gradient-to-r from-blue-900 to-blue-800 shadow-lg shadow-blue-900/20 transform hover:-translate-y-0.5 transition-all text-base md:text-lg active:scale-95 flex items-center justify-center gap-2 touch-manipulation disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
-              <><i className="fas fa-spinner fa-spin"></i> Submitting...</>
+              <><Loader2 className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] animate-spin" aria-hidden="true" /> Submitting...</>
             ) : (
-              <>{t.submit} <i className="fas fa-arrow-right text-sm"></i></>
+              <>{t.submit} <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" /></>
             )}
           </button>
       </div>

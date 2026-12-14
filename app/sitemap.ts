@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { locationsData } from '@/lib/locationsData';
+import { PAGES_UPDATED } from '@/lib/site';
 
 // Bump this only when you actually edit a page's content — it is used as the
 // lastModified date sent to search engines. Using `new Date()` here would
@@ -7,7 +8,7 @@ import { locationsData } from '@/lib/locationsData';
 // which trains them to stop trusting the freshness signal.
 const CONTENT_LAST_MODIFIED = new Date('2026-11-21');
 // Service, area, deep-cleaning and about pages were rewritten on this date.
-const PAGES_REWORKED = new Date('2026-11-12');
+const PAGES_REWORKED = new Date(PAGES_UPDATED);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.starcleaningsc.com';

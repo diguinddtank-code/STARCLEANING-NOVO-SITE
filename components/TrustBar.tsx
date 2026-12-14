@@ -3,6 +3,8 @@
 import React from 'react';
 import Image from 'next/image';
 import ScrollReveal from './ScrollReveal';
+import { House, Pin } from 'lucide-react';
+import { YelpIcon } from './BrandIcons';
 
 interface TrustBarProps {
   /** Floats the panel over the bottom edge of the section above it. */
@@ -104,10 +106,10 @@ const TrustBar: React.FC<TrustBarProps> = ({ overlap = false }) => {
           </div>
           {/* Platform logos */}
           <div className="mt-2 flex items-center justify-center gap-6 border-t border-slate-100 px-2 pb-1 pt-3 sm:gap-10 lg:mt-2.5 lg:gap-14 lg:pt-3.5">
-            <PlatformMark name="yelp" color="#d32323"><i className="fab fa-yelp text-lg lg:text-xl"></i></PlatformMark>
-            <PlatformMark name="thumbtack" color="#009fd9"><i className="fas fa-thumbtack text-base lg:text-lg"></i></PlatformMark>
+            <PlatformMark name="yelp" color="#d32323"><YelpIcon className="inline-block shrink-0 align-[-0.125em] h-[18px] w-[18px] lg:h-5 lg:w-5" aria-hidden="true" /></PlatformMark>
+            <PlatformMark name="thumbtack" color="#009fd9"><Pin className="inline-block shrink-0 align-[-0.125em] h-4 w-4 lg:h-[18px] lg:w-[18px]" aria-hidden="true" /></PlatformMark>
             <PlatformMark name="nextdoor" color="#8ED500">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#8ED500] text-white lg:h-6 lg:w-6"><i className="fas fa-home text-[9px] lg:text-[10px]"></i></span>
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#8ED500] text-white lg:h-6 lg:w-6"><House className="inline-block shrink-0 align-[-0.125em] h-[9px] w-[9px] lg:h-[10px] lg:w-[10px]" aria-hidden="true" /></span>
             </PlatformMark>
           </div>
         </ScrollReveal>

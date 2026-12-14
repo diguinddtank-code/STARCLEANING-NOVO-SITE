@@ -4,6 +4,7 @@ import Footer from '../../../components/Footer';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
+import { ArrowRight, Clock, Lightbulb, Star } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: "How Much Does Move-Out Cleaning Cost in Summerville, SC?",
@@ -70,7 +71,7 @@ const BlogPost2 = () => {
                 Cleaning Tips
               </span>
               <span className="text-slate-500 text-sm flex items-center">
-                <i className="far fa-clock mr-2"></i> 5 min read
+                <Clock className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] mr-2" aria-hidden="true" /> 5 min read
               </span>
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-6 font-montserrat leading-tight">
@@ -78,7 +79,7 @@ const BlogPost2 = () => {
             </h1>
             <div className="flex items-center justify-center gap-3 text-slate-600 mb-8">
               <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
-                <i className="fas fa-star"></i>
+                <Star className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] fill-current" aria-hidden="true" />
               </div>
               <div className="text-left">
                 <p className="font-semibold text-slate-900">Star Cleaning SC Team</p>
@@ -160,7 +161,7 @@ const BlogPost2 = () => {
               <div className="absolute top-0 left-0 w-2 h-full bg-blue-600"></div>
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 shrink-0 mt-1">
-                  <i className="fas fa-lightbulb text-xl"></i>
+                  <Lightbulb className="inline-block shrink-0 align-[-0.125em] h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
                   <h4 className="text-lg font-bold text-slate-900 mb-2 uppercase tracking-wide">Pro Tip from Star Cleaning SC</h4>
@@ -168,7 +169,7 @@ const BlogPost2 = () => {
                     To get the most accurate quote and save money, ensure the home is 100% empty of furniture and trash before the cleaners arrive.
                   </p>
                   <Link href="/#quote" className="inline-flex items-center text-blue-700 font-bold hover:text-blue-900 transition-colors">
-                    <i className="fas fa-arrow-right mr-2"></i> Book your move-out clean in Summerville
+                    <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] mr-2" aria-hidden="true" /> Book your move-out clean in Summerville
                   </Link>
                 </div>
               </div>

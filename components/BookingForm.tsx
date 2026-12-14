@@ -5,8 +5,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import { supabase } from '../lib/supabase';
 import { attributionFields } from '../lib/attribution';
 import { sizeRangeIndex, nearestOptionIndex, planEstimate, high, money, type Frequency } from '../lib/pricing';
-import ThanksgivingHeader, { SegmentedProgress } from './ThanksgivingHeader';
-import { THANKSGIVING_OFFER } from '../lib/thanksgivingOffer';
+import HolidayHeader, { SegmentedProgress } from './HolidayHeader';
+import { HOLIDAY_OFFER } from '../lib/holidayOffer';
+import { ArrowLeft, ArrowRight, BrushCleaning, CalendarCheck, CalendarDays, Cat, Check, CircleCheck, Clock, Dog, Flag, Gift, Loader2, Lock, MessageCircleMore, Minus, PackageOpen, Plus, RotateCw, ShieldHalf, ShieldUser, Star, Ticket, X, ReceiptText, User, Mail, Phone, MapPin, type LucideIcon } from 'lucide-react';
+import { BUSINESS_CONFIG } from '../lib/businessConfig';
 
 interface BookingFormProps {
   initialData?: any;
@@ -16,7 +18,7 @@ interface BookingFormProps {
   showScheduling?: boolean;
   isPromo?: boolean;
   promoCode?: string;
-  theme?: 'default' | 'thanksgiving'; // visual only; webhook payload and flow are the same
+  theme?: 'default' | 'holiday'; // visual only; webhook payload and flow are the same
 }
 
 // STANDARD OPERATING HOURS
@@ -26,7 +28,7 @@ const DAILY_SLOTS = [
     { time: '02:30 PM', label: 'Afternoon Arrival' }
 ];
 
-const ServiceOption = ({ selected, onClick, icon, title, subtitle, badge, badgeColor }: any) => (
+const ServiceOption = ({ selected, onClick, icon: Icon, title, subtitle, badge, badgeColor }: any) => (
     <div 
         onClick={onClick}
         className={`relative p-3.5 rounded-2xl border-2 cursor-pointer transition-all duration-200 flex items-center gap-4 touch-manipulation ${
@@ -43,7 +45,7 @@ const ServiceOption = ({ selected, onClick, icon, title, subtitle, badge, badgeC
         <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl shrink-0 transition-colors ${
             selected ? 'bg-[#00b4db] text-white shadow-md' : 'bg-gray-100 text-gray-400'
         }`}>
-            <i className={`fas ${icon}`}></i>
+            <Icon className="inline-block shrink-0 align-[-0.125em] h-5 w-5" aria-hidden="true" />
         </div>
         <div className="flex-grow">
             <h4 className={`font-black text-base ${selected ? 'text-[#00b4db]' : 'text-gray-800'}`}>{title}</h4>
@@ -52,7 +54,7 @@ const ServiceOption = ({ selected, onClick, icon, title, subtitle, badge, badgeC
         <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${
             selected ? 'border-[#00b4db] bg-[#00b4db] text-white' : 'border-gray-200'
         }`}>
-            {selected && <i className="fas fa-check text-xs"></i>}
+            {selected && <Check className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />}
         </div>
     </div>
 );
@@ -67,7 +69,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
   promoCode = "SUMMER SPARKLE",
   theme = 'default'
 }) => {
-  const isThanksgiving = theme === 'thanksgiving';
+  const isHoliday = theme === 'holiday';
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPopup, setShowPopup] = useState(false);
@@ -116,12 +118,12 @@ const BookingForm: React.FC<BookingFormProps> = ({
 
   const [serviceTab, setServiceTab] = useState<'Recurring' | 'One-Time'>('Recurring');
 
-  // Thanksgiving theme asks "when" instead of "how often": it's a one-time holiday clean,
+  // Holiday theme asks "when" instead of "how often": it's a one-time holiday clean,
   // and the chosen window goes to the webhook as `preferredTiming`
-  const [preferredTiming, setPreferredTiming] = useState(THANKSGIVING_OFFER.timings[1].label);
+  const [preferredTiming, setPreferredTiming] = useState(HOLIDAY_OFFER.timings[1].label);
   useEffect(() => {
-      if (isThanksgiving) setFormData(prev => ({ ...prev, frequency: 'One-Time' }));
-  }, [isThanksgiving]);
+      if (isHoliday) setFormData(prev => ({ ...prev, frequency: 'One-Time' }));
+  }, [isHoliday]);
 
   useEffect(() => {
       if (formData.frequency === 'One-Time') {
@@ -411,7 +413,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
     }
 
     // Fires SC SITE Webhook (Step 3 -> 4)
-    await submitWebhook("Quote Range Generated", isThanksgiving ? { preferredTiming } : {});
+    await submitWebhook("Quote Range Generated", isHoliday ? { preferredTiming } : {});
     setIsSubmitting(false);
     
     setShowLockPopup(true);
@@ -521,9 +523,9 @@ const BookingForm: React.FC<BookingFormProps> = ({
         }`}>
           
           {/* CLASSIC BLUE HEADER */}
-          {isPromo && !isThanksgiving && (
+          {isPromo && !isHoliday && (
               <div className="bg-yellow-500 text-slate-900 text-center py-2 px-4 text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
-                  <i className="fas fa-ticket-alt"></i>
+                  <Ticket className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
                   Promo Code <span className="bg-white px-2 py-0.5 rounded tracking-widest uppercase shadow-sm">{promoCode}</span> auto-applied!
               </div>
           )}
@@ -532,8 +534,8 @@ const BookingForm: React.FC<BookingFormProps> = ({
                   DEMO MODE: nothing is sent
               </div>
           )}
-          {isThanksgiving && <ThanksgivingHeader firstName={firstName} promoCode={promoCode} />}
-          {!isThanksgiving && (
+          {isHoliday && <HolidayHeader firstName={firstName} promoCode={promoCode} />}
+          {!isHoliday && (
           <div className={`bg-gradient-to-br from-star-blue to-star-dark ${isGlass ? 'p-4 sm:p-6' : 'p-6'} text-white relative overflow-hidden`}>
               {/* Decorative Elements */}
               <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-2xl -translate-y-1/2 translate-x-1/2"></div>
@@ -543,7 +545,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                   <div className={`flex justify-between items-start ${isGlass ? 'mb-3 sm:mb-4' : 'mb-4'}`}>
                       {/* Veteran Badge */}
                       <div className="px-2 py-1 rounded border border-white/30 flex items-center gap-1.5">
-                          <i className="fas fa-flag-usa text-red-400 text-[10px] opacity-90"></i>
+                          <Flag className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] text-red-400 opacity-90" aria-hidden="true" />
                           <span className="text-[9px] font-bold uppercase tracking-wider text-white">Veteran Owned</span>
                       </div>
                       
@@ -570,16 +572,16 @@ const BookingForm: React.FC<BookingFormProps> = ({
           )}
 
           {/* Form Body */}
-          <div className={`bg-white ${isThanksgiving ? 'p-4 sm:p-6' : 'p-5 md:p-6'} relative`}>
+          <div className={`bg-white ${isHoliday ? 'p-4 sm:p-6' : 'p-5 md:p-6'} relative`}>
 
             {/* Section Title */}
-            {isThanksgiving && (
+            {isHoliday && (
                 <>
                     <SegmentedProgress step={step} total={3} />
                     {step < 4 && (
                         <div className="mb-5">
                             <h3 className="font-heading text-lg font-extrabold leading-tight tracking-tight text-slate-900 min-[380px]:text-xl sm:text-2xl">
-                                {step === 1 && "Where do we send your 20% off?"}
+                                {step === 1 && `Where do we send your ${HOLIDAY_OFFER.discount} off?`}
                                 {step === 2 && "Tell us about your home"}
                                 {step === 3 && "When should we come?"}
                             </h3>
@@ -587,7 +589,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                     )}
                 </>
             )}
-            {!isThanksgiving && (
+            {!isHoliday && (
             <div className="mb-6 flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-blue-600"></div>
                 <h3 className="text-lg font-black text-gray-900">
@@ -617,7 +619,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                               transition={{ type: "spring", stiffness: 300, damping: 20 }}
                               className="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center text-white text-4xl shadow-xl shadow-green-500/30 mb-4"
                           >
-                              <i className="fas fa-check"></i>
+                              <Check className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
                           </motion.div>
                           <motion.h3 
                               initial={{ y: 10, opacity: 0 }}
@@ -625,7 +627,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                               transition={{ delay: 0.1 }}
                               className="text-2xl font-black text-gray-900"
                           >
-                              {isThanksgiving ? 'Discount Locked!' : 'Quote Locked!'}
+                              {isHoliday ? 'Discount Locked!' : 'Quote Locked!'}
                           </motion.h3>
                           <motion.p 
                               initial={{ y: 10, opacity: 0 }}
@@ -651,35 +653,35 @@ const BookingForm: React.FC<BookingFormProps> = ({
                 >
               
                   {/* STEP 1: CONTACT */}
-                  {step === 1 && isThanksgiving && (
+                  {step === 1 && isHoliday && (
                       <div>
                         <div className="grid grid-cols-2 gap-3">
-                            <InputGroup compact className="col-span-2 md:col-span-1" label="Full Name" name="fullName" icon="fa-user" placeholder="Full name" autoComplete="name" value={formData.fullName} onChange={handleChange} />
-                            <InputGroup compact className="col-span-2 md:col-span-1" label="Email Address" name="email" type="email" icon="fa-envelope" placeholder="Email" autoComplete="email" value={formData.email} onChange={handleChange} />
-                            <InputGroup compact label="Phone Number" name="phone" type="tel" icon="fa-phone" placeholder="Phone" autoComplete="tel" value={formData.phone} onChange={handleChange} />
-                            <InputGroup compact label="Zip Code" name="zipCode" type="text" inputMode="numeric" icon="fa-map-marker-alt" placeholder="ZIP code" autoComplete="postal-code" value={formData.zipCode} onChange={handleChange} maxLength={5} />
+                            <InputGroup compact className="col-span-2 md:col-span-1" label="Full Name" name="fullName" icon={User} placeholder="Full name" autoComplete="name" value={formData.fullName} onChange={handleChange} />
+                            <InputGroup compact className="col-span-2 md:col-span-1" label="Email Address" name="email" type="email" icon={Mail} placeholder="Email" autoComplete="email" value={formData.email} onChange={handleChange} />
+                            <InputGroup compact label="Phone Number" name="phone" type="tel" icon={Phone} placeholder="Phone" autoComplete="tel" value={formData.phone} onChange={handleChange} />
+                            <InputGroup compact label="Zip Code" name="zipCode" type="text" inputMode="numeric" icon={MapPin} placeholder="ZIP code" autoComplete="postal-code" value={formData.zipCode} onChange={handleChange} maxLength={5} />
                         </div>
                         {city && (
                             <p className="mt-2.5 flex items-center gap-1.5 text-xs font-bold text-gray-700 animate-slide-in-bottom">
-                                <i className="fas fa-check-circle text-green-500"></i>
+                                <CircleCheck className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-green-500" aria-hidden="true" />
                                 Great news, we clean in <span className="text-star-blue">{city}</span>!
                             </p>
                         )}
                       </div>
                   )}
-                  {step === 1 && !isThanksgiving && (
+                  {step === 1 && !isHoliday && (
                       <div className="space-y-1">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <InputGroup label="Full Name" name="fullName" icon="fa-user" placeholder="e.g., John Doe" value={formData.fullName} onChange={handleChange} />
-                            <InputGroup label="Email Address" name="email" type="email" icon="fa-envelope" placeholder="john@example.com" value={formData.email} onChange={handleChange} />
+                            <InputGroup label="Full Name" name="fullName" icon={User} placeholder="e.g., John Doe" value={formData.fullName} onChange={handleChange} />
+                            <InputGroup label="Email Address" name="email" type="email" icon={Mail} placeholder="john@example.com" value={formData.email} onChange={handleChange} />
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <InputGroup label="Phone Number" name="phone" type="tel" icon="fa-phone" placeholder="(555) 123-4567" value={formData.phone} onChange={handleChange} />
-                            <InputGroup label="Zip Code" name="zipCode" type="text" icon="fa-map-marker-alt" placeholder="29401" value={formData.zipCode} onChange={handleChange} maxLength={5} />
+                            <InputGroup label="Phone Number" name="phone" type="tel" icon={Phone} placeholder="(555) 123-4567" value={formData.phone} onChange={handleChange} />
+                            <InputGroup label="Zip Code" name="zipCode" type="text" icon={MapPin} placeholder="29401" value={formData.zipCode} onChange={handleChange} maxLength={5} />
                         </div>
                         <div className="flex justify-center gap-6 mt-2 pt-2 text-[9px] font-bold text-gray-400 uppercase tracking-wider">
-                            <div className="flex items-center gap-1.5"><i className="fas fa-lock"></i> SSL Encrypted</div>
-                            <div className="flex items-center gap-1.5"><i className="fas fa-shield-alt"></i> No Spam Promise</div>
+                            <div className="flex items-center gap-1.5"><Lock className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> SSL Encrypted</div>
+                            <div className="flex items-center gap-1.5"><ShieldHalf className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> No Spam Promise</div>
                         </div>
                         <AnimatePresence>
                         {city && (
@@ -692,7 +694,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                             >
                                 <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green-500 text-white shadow-sm shadow-green-500/30">
                                     <span className="absolute inset-0 rounded-full bg-green-400 animate-ping opacity-40 [animation-iteration-count:2]"></span>
-                                    <i className="fas fa-check relative text-sm"></i>
+                                    <Check className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5 relative" aria-hidden="true" />
                                 </span>
                                 <div className="min-w-0">
                                     <p className="text-sm font-black leading-tight text-gray-900">Available in <span className="text-star-blue">{city}</span></p>
@@ -704,7 +706,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                     >
                                         Local team in your area
                                         <span className="text-gray-300">&middot;</span>
-                                        <i className="fas fa-star text-[9px] text-yellow-400"></i>
+                                        <Star className="inline-block shrink-0 align-[-0.125em] h-[9px] w-[9px] fill-current text-yellow-400" aria-hidden="true" />
                                         <span className="whitespace-nowrap">4.9 on Google</span>
                                     </a>
                                 </div>
@@ -769,14 +771,14 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                                 onClick={() => setFormData(prev => ({ ...prev, hasDog: !prev.hasDog }))}
                                                 className={`flex-1 py-2 rounded-lg border-2 text-xs font-bold transition-all flex items-center justify-center gap-1.5 touch-manipulation ${formData.hasDog ? 'border-star-blue bg-blue-50 text-star-blue shadow-sm' : 'border-gray-100 bg-white text-gray-500 hover:border-gray-200'}`}
                                             >
-                                                <i className="fas fa-dog"></i> Dogs
+                                                <Dog className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> Dogs
                                             </button>
                                             <button
                                                 type="button"
                                                 onClick={() => setFormData(prev => ({ ...prev, hasCat: !prev.hasCat }))}
                                                 className={`flex-1 py-2 rounded-lg border-2 text-xs font-bold transition-all flex items-center justify-center gap-1.5 touch-manipulation ${formData.hasCat ? 'border-star-blue bg-blue-50 text-star-blue shadow-sm' : 'border-gray-100 bg-white text-gray-500 hover:border-gray-200'}`}
                                             >
-                                                <i className="fas fa-cat"></i> Cats
+                                                <Cat className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> Cats
                                             </button>
                                             <button
                                                 type="button"
@@ -790,7 +792,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
 
                                     {formData.serviceType.includes("Move") && (
                                         <div className="bg-yellow-50 border border-yellow-200 p-3 rounded-xl flex items-center gap-3 animate-pulse-slow">
-                                            <i className="fas fa-box-open text-yellow-600 text-lg"></i>
+                                            <PackageOpen className="inline-block shrink-0 align-[-0.125em] h-[18px] w-[18px] text-yellow-600" aria-hidden="true" />
                                             <p className="text-xs text-yellow-800 font-bold">Configured for Move In / Move Out Service</p>
                                         </div>
                                     )}
@@ -802,10 +804,10 @@ const BookingForm: React.FC<BookingFormProps> = ({
                   {/* STEP 3: FREQUENCY & SERVICE */}
                   {step === 3 && (
                       <div className="space-y-4 animate-fade-in">
-                          {/* Thanksgiving: timing selector */}
-                          {isThanksgiving && (
+                          {/* Holiday: timing selector */}
+                          {isHoliday && (
                               <div className="grid grid-cols-3 gap-2">
-                                  {THANKSGIVING_OFFER.timings.map(({ label, dates, note }) => {
+                                  {HOLIDAY_OFFER.timings.map(({ label, dates, note }) => {
                                       const selected = preferredTiming === label;
                                       return (
                                           <button
@@ -831,7 +833,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                           )}
 
                           {/* Frequency Selector */}
-                          <div className={isThanksgiving ? 'hidden' : ''} role="radiogroup" aria-label="Cleaning frequency">
+                          <div className={isHoliday ? 'hidden' : ''} role="radiogroup" aria-label="Cleaning frequency">
                               <div className="grid grid-cols-4 gap-1.5 pt-1.5 sm:gap-2">
                                   {['Weekly', 'Bi-Weekly', 'Monthly', 'One-Time'].map((freq) => {
                                       const selected = formData.frequency === freq;
@@ -869,34 +871,34 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                   <div className="flex items-center justify-between gap-2 border-b border-blue-50 bg-blue-50/50 px-3 py-3">
                                       <h4 className="whitespace-nowrap text-[13px] font-bold leading-none text-blue-900 sm:text-sm">Your <span className="max-[359px]:hidden">Quote </span>Summary</h4>
                                       <div className="flex items-center gap-1.5 whitespace-nowrap text-[9px] font-bold uppercase leading-none tracking-wider text-green-600 sm:text-[10px]">
-                                          <i className="fas fa-check-circle"></i> <span>No Commitment</span>
+                                          <CircleCheck className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> <span>No Commitment</span>
                                       </div>
                                   </div>
 
                                   <div className="flex items-center gap-3 px-3 py-3 sm:px-4">
                                       <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-50 text-green-500 max-[359px]:hidden">
-                                          <i className="fas fa-broom text-[10px]"></i>
+                                          <BrushCleaning className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
                                       </div>
                                       <div className="min-w-0">
-                                          <span className="block truncate text-[13px] font-bold text-gray-800 sm:text-sm">{isThanksgiving ? 'Holiday deep clean' : isOneTime ? 'Deep Clean Reset' : `${formData.frequency} cleaning`}</span>
-                                          <span className="block truncate text-[11px] font-medium text-gray-500">{formData.bedrooms} bed &middot; {formData.bathrooms} bath &middot; {isThanksgiving ? preferredTiming : `${formData.sqft.toLocaleString("en-US")} sq ft`}</span>
+                                          <span className="block truncate text-[13px] font-bold text-gray-800 sm:text-sm">{isHoliday ? 'Holiday deep clean' : isOneTime ? 'Deep Clean Reset' : `${formData.frequency} cleaning`}</span>
+                                          <span className="block truncate text-[11px] font-medium text-gray-500">{formData.bedrooms} bed &middot; {formData.bathrooms} bath &middot; {isHoliday ? preferredTiming : `${formData.sqft.toLocaleString("en-US")} sq ft`}</span>
                                       </div>
                                   </div>
 
-                                  {isThanksgiving && (
+                                  {isHoliday && (
                                       <>
                                           <div className="h-px w-full bg-gray-100"></div>
                                           <div className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#fdf3e6] to-white px-3 py-3 sm:px-4">
                                               <div className="flex min-w-0 items-center gap-3">
-                                                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#c47331] text-white max-[359px]:hidden">
-                                                      <i className="fas fa-gift text-[10px]"></i>
+                                                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#b3263a] text-white max-[359px]:hidden">
+                                                      <Gift className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
                                                   </div>
                                                   <div className="min-w-0">
-                                                      <span className="block truncate text-[13px] font-bold text-gray-800 sm:text-sm">Thanksgiving discount</span>
+                                                      <span className="block truncate text-[13px] font-bold text-gray-800 sm:text-sm">Holiday discount</span>
                                                       <span className="block truncate text-[11px] font-medium text-gray-500">Code {promoCode}, reserved for you</span>
                                                   </div>
                                               </div>
-                                              <span className="shrink-0 rounded-lg bg-[#c47331] px-2.5 py-1 text-xs font-black text-white">{THANKSGIVING_OFFER.discount} OFF</span>
+                                              <span className="shrink-0 rounded-lg bg-[#b3263a] px-2.5 py-1 text-xs font-black text-white">{HOLIDAY_OFFER.discount} OFF</span>
                                           </div>
                                       </>
                                   )}
@@ -905,7 +907,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                   <div className="flex items-center justify-between gap-3 bg-gray-50/70 px-3 py-3 sm:px-4">
                                       <div className="flex min-w-0 items-center gap-3">
                                           <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-star-blue max-[359px]:hidden">
-                                              <i className="fas fa-lock text-[10px]"></i>
+                                              <Lock className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
                                           </div>
                                           <div className="min-w-0">
                                               <span className="block truncate text-[13px] font-bold text-gray-800 sm:text-sm">Your exact price</span>
@@ -922,7 +924,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                               <div className="bg-blue-50/50 px-3 py-3 border-b border-blue-50 flex justify-between items-center gap-2">
                                   <h4 className="font-bold text-[13px] sm:text-sm text-blue-900 leading-none whitespace-nowrap">{showPricing ? 'Your Estimate' : 'Your Personalized Plan'}</h4>
                                   <div className="flex gap-1.5 text-green-600 font-bold text-[9px] sm:text-[10px] items-center uppercase tracking-wider leading-none whitespace-nowrap">
-                                      <i className="fas fa-check-circle"></i> <span>No Commitment</span>
+                                      <CircleCheck className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> <span>No Commitment</span>
                                   </div>
                               </div>
                               
@@ -931,7 +933,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                   <div className="flex justify-between items-center px-3 sm:px-4 py-3 gap-2">
                                       <div className="flex items-center gap-2 sm:gap-3 overflow-hidden">
                                           <div className="w-6 h-6 rounded-full bg-blue-50 text-blue-500 flex items-center justify-center shrink-0 max-[359px]:hidden">
-                                              <i className="fas fa-broom text-[10px]"></i>
+                                              <BrushCleaning className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
                                           </div>
                                           <div className="min-w-0">
                                               <span className="block font-bold text-gray-800 text-[13px] sm:text-sm truncate">
@@ -963,7 +965,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                           <div className="flex justify-between items-center px-3 sm:px-4 py-3 bg-gray-50/50 gap-2">
                                               <div className="flex items-center gap-2 sm:gap-3 overflow-hidden">
                                                   <div className="w-6 h-6 rounded-full bg-green-50 text-green-500 flex items-center justify-center shrink-0 max-[359px]:hidden">
-                                                      <i className="fas fa-redo-alt text-[10px]"></i>
+                                                      <RotateCw className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
                                                   </div>
                                                   <div className="min-w-0">
                                                       <span className="block font-bold text-gray-800 text-[13px] sm:text-sm truncate">{showPricing ? `Then ${formData.frequency}` : `Ongoing ${formData.frequency}`}</span>
@@ -997,8 +999,8 @@ const BookingForm: React.FC<BookingFormProps> = ({
                               )}
 
                               <div className="bg-gray-50 px-2 py-2 border-t border-gray-100 flex justify-center gap-4 sm:gap-6 items-center text-[9px] sm:text-[10px] font-medium text-gray-500 whitespace-nowrap">
-                                  <span className="flex items-center gap-1.5"><i className="fas fa-shield-alt text-green-500"></i> No Hidden Fees</span>
-                                  <span className="flex items-center gap-1.5"><i className="fas fa-calendar-check text-blue-400"></i> Cancel Anytime</span>
+                                  <span className="flex items-center gap-1.5"><ShieldHalf className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-green-500" aria-hidden="true" /> No Hidden Fees</span>
+                                  <span className="flex items-center gap-1.5"><CalendarCheck className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-blue-400" aria-hidden="true" /> Cancel Anytime</span>
                               </div>
                           </div>
                           )}
@@ -1011,9 +1013,9 @@ const BookingForm: React.FC<BookingFormProps> = ({
                           
                           <div className="bg-green-50 border border-green-100 rounded-2xl p-6 text-center shadow-sm mb-6 animate-zoom-in">
                               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center text-green-500 text-3xl mx-auto mb-4 animate-zoom-in">
-                                  <i className={showPricing ? 'fas fa-file-invoice-dollar' : 'fas fa-check'}></i>
+                                  {showPricing ? <ReceiptText className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> : <Check className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />}
                               </div>
-                              <h3 className="text-xl font-black text-gray-900 mb-1">{isThanksgiving ? (firstName ? `Your spot is reserved, ${firstName}!` : "Your spot is reserved!") : showPricing ? (firstName ? `You're all set, ${firstName}!` : "You're all set!") : (firstName ? `Got it, ${firstName}!` : "Got it!")}</h3>
+                              <h3 className="text-xl font-black text-gray-900 mb-1">{isHoliday ? (firstName ? `Your spot is reserved, ${firstName}!` : "Your spot is reserved!") : showPricing ? (firstName ? `You're all set, ${firstName}!` : "You're all set!") : (firstName ? `Got it, ${firstName}!` : "Got it!")}</h3>
                               <div className="text-sm text-gray-600">
                                  {showPricing && (
                                     <>
@@ -1023,9 +1025,9 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                     </>
                                  )}
                                  {!showPricing && (
-                                    isThanksgiving ? (
+                                    isHoliday ? (
                                     <>
-                                      <span className="block font-bold text-[#a9541f]">Your {THANKSGIVING_OFFER.discount} Thanksgiving discount is locked in.</span>
+                                      <span className="block font-bold text-[#8e1b2b]">Your {HOLIDAY_OFFER.discount} holiday discount is locked in.</span>
                                       <span className="mt-1.5 block text-xs font-medium text-gray-500">Someone from our team will text or call <span className="font-bold text-star-blue">{formData.phone}</span> with your exact price, usually within the hour.</span>
                                     </>
                                     ) : (
@@ -1052,7 +1054,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                             className="w-full bg-gradient-to-r from-[#00b4db] to-[#0083b0] text-white font-black py-4 rounded-xl shadow-lg shadow-blue-200 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 flex justify-center items-center gap-3 text-lg group touch-manipulation"
                                           >
                                               <span>See Availability</span>
-                                              <i className="fas fa-calendar-alt group-hover:rotate-12 transition-transform"></i>
+                                              <CalendarDays className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] group-hover:rotate-12 transition-transform" aria-hidden="true" />
                                           </button>
 
                                           <button 
@@ -1084,7 +1086,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                       )}
                                       {!showPricing && (
                                           <a href="sms:+18432979935" className="inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-bold text-star-blue">
-                                              <i className="fas fa-comment-dots text-xs"></i>
+                                              <MessageCircleMore className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />
                                               <span className="max-[359px]:hidden">Need it sooner? </span>Text (843) 297-9935
                                           </a>
                                       )}
@@ -1106,7 +1108,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                       <div className="space-y-4">
                             <div className="bg-blue-50 border border-blue-100 p-3 rounded-xl flex items-center gap-3">
                                 <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center text-green-500 shadow-sm shrink-0">
-                                    <i className="fas fa-clock"></i>
+                                    <Clock className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
                                 </div>
                                 <div>
                                     <p className="text-xs font-bold text-blue-900 uppercase">15-Min Walkthrough</p>
@@ -1145,7 +1147,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                     
                                     {isLoadingSlots ? (
                                         <div className="py-6 text-center text-xs font-bold text-gray-400 animate-pulse">
-                                            <i className="fas fa-spinner fa-spin mr-2"></i> Loading slots...
+                                            <Loader2 className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] animate-spin mr-2" aria-hidden="true" /> Loading slots...
                                         </div>
                                     ) : (
                                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
@@ -1169,7 +1171,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                                     >
                                                         <div className="flex justify-between items-center">
                                                             <span className={`text-sm font-black ${isBooked ? 'text-gray-400 line-through' : isSelected ? 'text-green-700' : 'text-gray-900'}`}>{slot.time}</span>
-                                                            {!isBooked && isSelected && <i className="fas fa-check-circle text-green-500 text-xs animate-zoom-in"></i>}
+                                                            {!isBooked && isSelected && <CircleCheck className="inline-block shrink-0 align-[-0.125em] h-3 w-3 text-green-500 animate-zoom-in" aria-hidden="true" />}
                                                             {isBooked && <span className="text-[9px] font-bold text-red-400 bg-red-50 px-1.5 rounded uppercase">Full</span>}
                                                         </div>
                                                         <span className={`text-[9px] font-medium block ${isBooked ? 'text-gray-300' : 'text-gray-500 group-hover:text-gray-700'}`}>{slot.label}</span>
@@ -1188,7 +1190,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
               </AnimatePresence>
 
               {/* Navigation Buttons */}
-              <div className={`${isThanksgiving ? 'mt-5' : 'mt-3'} flex items-center gap-3`}>
+              <div className={`${isHoliday ? 'mt-5' : 'mt-3'} flex items-center gap-3`}>
                 {step > 1 && step < 4 && (
                     <button 
                         type="button"
@@ -1196,7 +1198,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                         className="w-12 h-12 rounded-xl font-bold text-gray-400 hover:text-gray-600 bg-gray-50 hover:bg-gray-100 transition-all text-sm active:scale-95 touch-manipulation flex items-center justify-center shrink-0"
                         aria-label="Go Back"
                     >
-                        <i className="fas fa-arrow-left"></i>
+                        <ArrowLeft className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
                     </button>
                 )}
                 
@@ -1206,8 +1208,8 @@ const BookingForm: React.FC<BookingFormProps> = ({
                         onClick={nextStep}
                         className="flex-grow py-3.5 rounded-xl font-black text-white bg-gradient-to-r from-blue-900 to-blue-800 shadow-lg shadow-blue-900/20 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2 text-base active:scale-95 group touch-manipulation"
                     >
-                        <span>{isThanksgiving ? 'Continue' : 'Next Step'}</span>
-                        <i className="fas fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                        <span>{isHoliday ? 'Continue' : 'Next Step'}</span>
+                        <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                     </button>
                 )}
                 
@@ -1222,11 +1224,11 @@ const BookingForm: React.FC<BookingFormProps> = ({
                         <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:animate-[shimmer_1.5s_infinite]"></div>
                         
                         {isSubmitting ? (
-                            <i className="fas fa-spinner fa-spin relative z-10"></i>
+                            <Loader2 className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] animate-spin relative z-10" aria-hidden="true" />
                         ) : (
                             <div className="relative z-10 flex items-center gap-2 whitespace-nowrap">
-                                <span className="max-[359px]:text-sm">{isThanksgiving ? `Claim My ${THANKSGIVING_OFFER.discount} Off` : 'Get My Exact Price'}</span>
-                                <span className="max-[359px]:hidden"><i className="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i></span>
+                                <span className="max-[359px]:text-sm">{isHoliday ? `Claim My ${HOLIDAY_OFFER.discount} Off` : 'Get My Exact Price'}</span>
+                                <span className="max-[359px]:hidden"><ArrowRight className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] group-hover:translate-x-1 transition-transform" aria-hidden="true" /></span>
                             </div>
                         )}
                     </button>
@@ -1239,7 +1241,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                             onClick={() => setStep(4)}
                             className="w-12 h-12 rounded-xl font-bold text-gray-400 hover:text-gray-600 bg-gray-50 hover:bg-gray-100 transition-all text-sm active:scale-95 touch-manipulation flex items-center justify-center shrink-0"
                         >
-                            <i className="fas fa-arrow-left"></i>
+                            <ArrowLeft className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
                         </button>
                         <button 
                             type="button"
@@ -1248,11 +1250,11 @@ const BookingForm: React.FC<BookingFormProps> = ({
                             className="flex-grow py-3.5 rounded-xl font-black text-white bg-green-500 hover:bg-green-600 shadow-xl shadow-green-200/50 transform lg:hover:-translate-y-1 transition-all flex items-center justify-center gap-2 text-base relative overflow-hidden active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed group touch-manipulation"
                         >
                             {isSubmitting ? (
-                                <i className="fas fa-spinner fa-spin"></i>
+                                <Loader2 className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] animate-spin" aria-hidden="true" />
                             ) : (
                                 <>
                                     <span>Confirm Booking</span>
-                                    <i className="fas fa-check-circle group-hover:scale-110 transition-transform"></i>
+                                    <CircleCheck className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] group-hover:scale-110 transition-transform" aria-hidden="true" />
                                 </>
                             )}
                         </button>
@@ -1262,7 +1264,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
               </div>
               {step === 3 && !showPricing && (
                   <p className="mt-2.5 text-center text-[11px] font-medium text-gray-500">
-                      {isThanksgiving
+                      {isHoliday
                           ? <>Free <span className="text-gray-300">&middot;</span> No obligation <span className="text-gray-300">&middot;</span> No credit card</>
                           : <>Free <span className="text-gray-300">&middot;</span> No hidden fees <span className="text-gray-300">&middot;</span> Cancel anytime</>}
                   </p>
@@ -1279,17 +1281,17 @@ const BookingForm: React.FC<BookingFormProps> = ({
                     target="_blank" 
                     rel="noopener noreferrer" 
                     className="flex items-center gap-1.5 bg-white shadow-md border border-gray-100 hover:border-star-blue/40 px-3.5 py-1.5 rounded-full transition-colors"
-                    title="View 50+ verified reviews on Google Maps"
+                    title={`View ${BUSINESS_CONFIG.reviewCountDisplay} verified reviews on Google Maps`}
                 >
-                    <i className="fas fa-star text-yellow-400 text-xs"></i>
-                    <span className="text-[10px] font-bold text-gray-700 hover:text-star-blue uppercase tracking-wider whitespace-nowrap">4.9 (50+ Reviews)</span>
+                    <Star className="inline-block shrink-0 align-[-0.125em] h-3 w-3 fill-current text-yellow-400" aria-hidden="true" />
+                    <span className="text-[10px] font-bold text-gray-700 hover:text-star-blue uppercase tracking-wider whitespace-nowrap">{BUSINESS_CONFIG.ratingValue} ({BUSINESS_CONFIG.reviewCountDisplay} Reviews)</span>
                 </a>
                 <div className="flex items-center gap-1.5 bg-white shadow-md border border-gray-100 px-3.5 py-1.5 rounded-full">
-                    <i className="fas fa-user-shield text-star-blue text-xs"></i>
+                    <ShieldUser className="inline-block shrink-0 align-[-0.125em] h-3 w-3 text-star-blue" aria-hidden="true" />
                     <span className="text-[10px] font-bold text-gray-700 uppercase tracking-wider whitespace-nowrap">Background-Checked</span>
                 </div>
                 <div className="flex items-center gap-1.5 bg-white shadow-md border border-gray-100 px-3.5 py-1.5 rounded-full">
-                    <i className="fas fa-shield-alt text-green-500 text-xs"></i>
+                    <ShieldHalf className="inline-block shrink-0 align-[-0.125em] h-3 w-3 text-green-500" aria-hidden="true" />
                     <span className="text-[10px] font-bold text-gray-700 uppercase tracking-wider whitespace-nowrap">100% Guaranteed</span>
                 </div>
             </div>
@@ -1316,11 +1318,11 @@ const BookingForm: React.FC<BookingFormProps> = ({
                       onClick={resetForm} 
                       className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full text-gray-400 hover:text-gray-600 transition-colors"
                   >
-                    <i className="fas fa-times"></i>
+                    <X className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
                 </button>
                 
                 <div className="w-20 h-20 bg-green-100 text-green-500 rounded-full flex items-center justify-center text-4xl mx-auto mb-6 shadow-inner animate-zoom-in">
-                    <i className="fas fa-check-circle"></i>
+                    <CircleCheck className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
                 </div>
                 
                 <h3 className="text-2xl font-black text-gray-900 mb-2 font-heading">
@@ -1366,26 +1368,33 @@ const StepIndicator: React.FC<{ current: number, num: number, label: string }> =
     return (
         <div className={`flex items-center gap-3 transition-all duration-300 ${isActive ? 'opacity-100 translate-x-1' : 'opacity-60'}`}>
             <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border transition-colors ${isActive || isCompleted ? 'bg-blue-300 border-blue-300 text-blue-900' : 'bg-transparent border-white/30 text-white'}`}>
-                {isCompleted ? <i className="fas fa-check"></i> : num}
+                {isCompleted ? <Check className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> : num}
             </div>
             <span className="text-sm font-bold tracking-wide text-white">{label}</span>
         </div>
     );
 };
 
-// compact: label is visually hidden and the placeholder carries it (used by the Thanksgiving theme)
-const InputGroup: React.FC<any> = ({ label, type = "text", icon, compact = false, className = '', ...props }) => (
+// compact: label is visually hidden and the placeholder carries it (used by the holiday theme)
+type InputGroupProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'className'> & {
+  label: string;
+  icon?: LucideIcon;
+  compact?: boolean;
+  className?: string;
+};
+
+const InputGroup: React.FC<InputGroupProps> = ({ label, type = "text", icon: Icon, compact = false, className = '', ...props }) => (
   <div className={`flex flex-col group w-full ${compact ? '' : 'mb-3'} ${className}`}>
     <label htmlFor={compact ? props.name : undefined} className={compact ? 'sr-only' : 'text-[10px] font-bold text-gray-500 uppercase mb-1.5 ml-1 tracking-wider group-focus-within:text-[#00b4db] transition-colors'}>{label}</label>
     <div className="relative">
-        {icon && (
+        {Icon && (
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
-                <i className={`fas ${icon}`}></i>
+                <Icon className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
             </div>
         )}
         <input 
           type={type}
-          className={`w-full ${icon ? 'pl-11' : 'pl-4'} pr-4 ${compact ? 'py-4 text-base placeholder-gray-400 border border-gray-200/70' : 'py-3.5 text-sm placeholder-gray-300 border-transparent'} bg-gray-50 text-gray-900 rounded-xl focus:ring-2 focus:ring-[#00b4db]/20 focus:border-[#00b4db] block shadow-sm transition-all focus:bg-white font-semibold touch-manipulation`}
+          className={`w-full ${Icon ? 'pl-11' : 'pl-4'} pr-4 ${compact ? 'py-4 text-base placeholder-gray-400 border border-gray-200/70' : 'py-3.5 text-sm placeholder-gray-300 border-transparent'} bg-gray-50 text-gray-900 rounded-xl focus:ring-2 focus:ring-[#00b4db]/20 focus:border-[#00b4db] block shadow-sm transition-all focus:bg-white font-semibold touch-manipulation`}
           {...(compact ? { id: props.name } : {})}
           {...props}
         />
@@ -1398,23 +1407,23 @@ const Counter: React.FC<{ label: string, value: number, onMinus: () => void, onP
         <label className="text-[10px] font-bold text-gray-500 uppercase mb-2">{label}</label>
         <div className="flex items-center gap-4">
             <button type="button" onClick={onMinus} className="w-8 h-8 rounded-full bg-white border border-gray-300 text-gray-600 flex items-center justify-center hover:bg-gray-100 active:scale-90 transition-transform touch-manipulation">
-                <i className="fas fa-minus text-[10px]"></i>
+                <Minus className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
             </button>
             <span className="text-xl font-black text-gray-900 w-6 text-center">{value}</span>
             <button type="button" onClick={onPlus} className="w-8 h-8 rounded-full bg-white border border-star-blue text-star-blue flex items-center justify-center hover:bg-blue-50 active:scale-90 transition-transform shadow-sm touch-manipulation">
-                <i className="fas fa-plus text-[10px]"></i>
+                <Plus className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
             </button>
         </div>
     </div>
 );
 
-const PetToggle: React.FC<{ label: string, icon: string, active: boolean, onClick: () => void }> = ({ label, icon, active, onClick }) => (
+const PetToggle: React.FC<{ label: string, icon: LucideIcon, active: boolean, onClick: () => void }> = ({ label, icon: Icon, active, onClick }) => (
     <div 
         onClick={onClick}
         className={`flex-1 cursor-pointer rounded-xl border-2 p-4 flex flex-col items-center gap-3 transition-all duration-200 transform active:scale-95 ${active ? 'border-star-blue bg-blue-50 scale-105 shadow-sm' : 'border-gray-200 bg-gray-50 hover:bg-gray-100 hover:border-gray-300'} touch-manipulation`}
     >
         <div className={`w-12 h-12 rounded-full flex items-center justify-center transition-colors ${active ? 'bg-star-blue text-white' : 'bg-white text-gray-400'}`}>
-            <i className={`fas ${icon} text-xl`}></i>
+            <Icon className="inline-block shrink-0 align-[-0.125em] h-5 w-5" aria-hidden="true" />
         </div>
         <span className={`text-sm font-bold ${active ? 'text-star-blue' : 'text-gray-500'}`}>{label}</span>
     </div>

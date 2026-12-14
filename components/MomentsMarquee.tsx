@@ -1,5 +1,6 @@
 import React from 'react';
 import Image from 'next/image';
+import { Heart } from 'lucide-react';
 
 const moments = [
   {
@@ -46,7 +47,7 @@ const MomentsMarquee: React.FC = () => {
               </div>
               <figcaption className="mt-3.5 flex items-center gap-2 text-[13px] font-bold text-slate-700 sm:gap-2.5 sm:text-base">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-star-blue text-white sm:h-8 sm:w-8">
-                  <i className="fas fa-heart text-[10px] sm:text-xs"></i>
+                  <Heart className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] sm:h-3 sm:w-3 fill-current" aria-hidden="true" />
                 </span>
                 <span className="whitespace-nowrap leading-tight">{moment.caption}</span>
               </figcaption>

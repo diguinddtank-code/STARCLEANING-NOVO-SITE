@@ -1,4 +1,6 @@
 import React from 'react';
+import { Star, House } from 'lucide-react';
+import { FacebookIcon, YelpIcon } from './BrandIcons';
 
 export interface ReviewCardProps {
   text: string;
@@ -23,26 +25,28 @@ const renderSourceIcon = (src: string, isDark: boolean) => {
     );
   }
 
-  let iconClass = '';
+  let Icon: React.ComponentType<{ className?: string }> = Star;
   let colorClass = '';
+  let fill = '';
   switch (src) {
     case 'facebook':
-      iconClass = 'fab fa-facebook-f';
+      Icon = FacebookIcon;
       colorClass = isDark ? 'text-blue-400' : 'text-blue-700';
       break;
     case 'nextdoor':
-      iconClass = 'fas fa-home';
+      Icon = House;
       colorClass = isDark ? 'text-green-400' : 'text-green-600';
       break;
     case 'yelp':
-      iconClass = 'fab fa-yelp';
+      Icon = YelpIcon;
       colorClass = isDark ? 'text-red-400' : 'text-red-600';
       break;
     default:
-      iconClass = 'fas fa-star';
+      Icon = Star;
       colorClass = 'text-yellow-400';
+      fill = ' fill-current';
   }
-  return <i className={`${iconClass} ${colorClass} text-lg opacity-80`}></i>;
+  return <Icon className={`inline-block shrink-0 align-[-0.125em] h-[18px] w-[18px]${fill} ${colorClass} opacity-80`} aria-hidden="true" />;
 };
 
 const ReviewCard: React.FC<ReviewCardProps> = ({
@@ -72,7 +76,7 @@ const ReviewCard: React.FC<ReviewCardProps> = ({
         <div className="flex justify-between items-center mb-4">
           <div className="flex gap-1 text-yellow-400 text-sm">
             {[...Array(rating)].map((_, i) => (
-              <i key={i} className="fas fa-star"></i>
+              <Star key={i} className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] fill-current" aria-hidden="true" />
             ))}
           </div>
           {date && (

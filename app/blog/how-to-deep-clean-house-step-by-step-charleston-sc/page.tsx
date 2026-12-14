@@ -582,7 +582,7 @@ const BlogPostHowToDeepClean = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose text-sm">
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
-                <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200">🍳 Kitchen</h4>
+                <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200">Kitchen</h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Degrease range hood &amp; stove</li>
                   <li>&bull; Clean inside microwave</li>
@@ -594,7 +594,7 @@ const BlogPostHowToDeepClean = () => {
               </div>
 
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
-                <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200">🚿 Bathrooms</h4>
+                <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200">Bathrooms</h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Descale shower tile &amp; grout</li>
                   <li>&bull; Streak-free shower glass polish</li>
@@ -606,7 +606,7 @@ const BlogPostHowToDeepClean = () => {
               </div>
 
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
-                <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200">🛏️ Living &amp; Bedrooms</h4>
+                <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200">Living &amp; Bedrooms</h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Dust ceiling fan blades</li>
                   <li>&bull; Hand-wipe baseboards &amp; doors</li>

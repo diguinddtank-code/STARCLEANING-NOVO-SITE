@@ -3,6 +3,7 @@ import Link from 'next/link';
 import ScrollReveal from './ScrollReveal';
 import MomentsMarquee from './MomentsMarquee';
 import MomentsDeck from './MomentsDeck';
+import { ArrowRight, Phone } from 'lucide-react';
 
 // Quotes are verbatim excerpts of real Google reviews (see data/reviews.ts).
 const gains = [
@@ -67,13 +68,13 @@ const MoreThanClean: React.FC = () => {
                 className="inline-flex shrink-0 items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-star-blue px-8 py-4 text-base font-black text-white shadow-[0_12px_28px_-8px_rgba(0,74,173,0.55)] transition-all hover:-translate-y-0.5 hover:bg-star-dark max-sm:w-full"
               >
                 Reclaim My Weekend
-                <i className="fas fa-arrow-right text-sm"></i>
+                <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" />
               </Link>
               <a
                 href="tel:+18432979935"
                 className="inline-flex items-center gap-2 whitespace-nowrap text-sm font-bold text-star-blue transition-colors hover:text-star-dark max-sm:mx-auto"
               >
-                <i className="fas fa-phone-alt text-xs"></i>
+                <Phone className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />
                 Or text or call (843) 297-9935
               </a>
             </div>

@@ -16,6 +16,7 @@ import BookingForm from '../components/BookingForm';
 import Footer from '../components/Footer';
 import ScrollReveal from '../components/ScrollReveal';
 import ServiceAreas from '../components/ServiceAreas';
+import { Phone } from 'lucide-react';
 
 const Home = () => {
   const [prefilledData, setPrefilledData] = useState<any>(null);
@@ -36,7 +37,7 @@ const Home = () => {
       {/* Top contact bar */}
       <a href="tel:+18432979935" className="relative z-50 block bg-gradient-to-r from-star-dark via-star-blue to-star-dark py-2 text-center text-white shadow-sm transition-opacity hover:opacity-95 lg:py-2.5">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-2 whitespace-nowrap px-4 text-[11px] font-bold uppercase tracking-wider sm:text-xs lg:text-sm">
-          <i className="fas fa-phone-alt text-[10px] lg:text-xs"></i>
+          <Phone className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] lg:h-3 lg:w-3" aria-hidden="true" />
           <span>Text or call</span>
           <span className="font-black">(843) 297-9935</span>
           <span className="hidden opacity-60 sm:inline">&bull;</span>

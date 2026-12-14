@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import ScrollReveal from './ScrollReveal';
+import { ChevronDown } from 'lucide-react';
 
 const FAQ: React.FC = () => {
   const faqs = [
@@ -73,7 +74,7 @@ const FAQItem: React.FC<{ question: string; answer: string }> = ({ question, ans
       >
         <span className="font-bold text-gray-900 text-base sm:text-lg pr-6 group-hover:text-star-blue transition-colors">{question}</span>
         <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${isOpen ? 'bg-star-blue text-white rotate-180 shadow-sm' : 'bg-gray-100 text-gray-500 group-hover:bg-blue-50 group-hover:text-star-blue'}`}>
-            <i className="fas fa-chevron-down text-xs"></i>
+            <ChevronDown className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />
         </div>
       </button>
       <div 

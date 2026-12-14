@@ -7,6 +7,7 @@ import Footer from '@/components/Footer';
 import CareersForm from '@/components/CareersForm';
 import Image from 'next/image';
 import Script from 'next/script';
+import { BadgeCheck, CalendarCheck, CalendarDays, Check, Flag, TrendingUp, Users, Wallet } from 'lucide-react';
 
 const translations = {
   es: {
@@ -100,13 +101,13 @@ export default function CareersClient() {
               {/* Quick Perks Pill Tags */}
               <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-8">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-200 text-xs font-semibold">
-                  <i className="fas fa-check text-[#38bdf8] text-[10px]"></i> {t.schedTitle}
+                  <Check className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] text-[#38bdf8]" aria-hidden="true" /> {t.schedTitle}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-200 text-xs font-semibold">
-                  <i className="fas fa-check text-[#38bdf8] text-[10px]"></i> {t.payTitle}
+                  <Check className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] text-[#38bdf8]" aria-hidden="true" /> {t.payTitle}
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-200 text-xs font-semibold">
-                  <i className="fas fa-check text-[#38bdf8] text-[10px]"></i> {t.growTitle}
+                  <Check className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] text-[#38bdf8]" aria-hidden="true" /> {t.growTitle}
                 </span>
               </div>
               
@@ -122,7 +123,7 @@ export default function CareersClient() {
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-950 via-slate-900/80 to-transparent p-5 z-20">
                       <div className="flex items-center gap-3">
                           <div className="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white shadow-lg shrink-0">
-                              <i className="fas fa-check"></i>
+                              <Check className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
                           </div>
                           <div>
                               <p className="text-white font-bold whitespace-nowrap text-sm sm:text-base">{t.joinTeam}</p>
@@ -145,17 +146,17 @@ export default function CareersClient() {
       <div className="w-full bg-[#004aad] text-white py-4 shadow-inner relative z-20">
           <div className="container mx-auto px-4 flex flex-wrap justify-center items-center gap-4 md:gap-12 text-[10px] md:text-sm font-black uppercase tracking-widest text-center">
               <div className="flex items-center gap-1.5 md:gap-2">
-                  <i className="fas fa-calendar-check text-yellow-400 text-base md:text-lg"></i>
+                  <CalendarCheck className="inline-block shrink-0 align-[-0.125em] h-4 w-4 md:h-[18px] md:w-[18px] text-yellow-400" aria-hidden="true" />
                   <span>{t.exp}</span>
               </div>
               <div className="hidden sm:block text-blue-300">|</div>
               <div className="flex items-center gap-1.5 md:gap-2">
-                  <i className="fas fa-flag-usa text-yellow-400 text-base md:text-lg"></i>
+                  <Flag className="inline-block shrink-0 align-[-0.125em] h-4 w-4 md:h-[18px] md:w-[18px] text-yellow-400" aria-hidden="true" />
                   <span>{t.veteran}</span>
               </div>
               <div className="hidden sm:block text-blue-300">|</div>
               <div className="flex items-center gap-1.5 md:gap-2 flex-grow sm:flex-grow-0 justify-center w-full sm:w-auto">
-                  <i className="fas fa-users text-yellow-400 text-base md:text-lg"></i>
+                  <Users className="inline-block shrink-0 align-[-0.125em] h-4 w-4 md:h-[18px] md:w-[18px] text-yellow-400" aria-hidden="true" />
                   <span>{t.rated}</span>
               </div>
           </div>
@@ -177,7 +178,7 @@ export default function CareersClient() {
                   {/* Card 1 */}
                   <div className="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-center md:text-left">
                       <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-6 font-black text-2xl mx-auto md:mx-0">
-                          📅
+                          <CalendarDays className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
                       </div>
                       <h3 className="text-xl font-bold text-gray-900 mb-3">{t.schedTitle}</h3>
                       <p className="text-gray-500 font-medium text-sm">{t.schedDesc}</p>
@@ -186,7 +187,7 @@ export default function CareersClient() {
                   {/* Card 2 */}
                   <div className="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-center md:text-left">
                       <div className="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center text-green-600 mb-6 font-black text-2xl mx-auto md:mx-0">
-                          💰
+                          <Wallet className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
                       </div>
                       <h3 className="text-xl font-bold text-gray-900 mb-3">{t.payTitle}</h3>
                       <p className="text-gray-500 font-medium text-sm">{t.payDesc}</p>
@@ -195,7 +196,7 @@ export default function CareersClient() {
                   {/* Card 3 */}
                   <div className="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-center md:text-left">
                       <div className="w-14 h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-6 font-black text-2xl mx-auto md:mx-0">
-                          ✅
+                          <BadgeCheck className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
                       </div>
                       <h3 className="text-xl font-bold text-gray-900 mb-3">{t.checkTitle}</h3>
                       <p className="text-gray-500 font-medium text-sm">{t.checkDesc}</p>
@@ -204,7 +205,7 @@ export default function CareersClient() {
                   {/* Card 4 */}
                   <div className="bg-white border border-gray-100 rounded-3xl p-6 md:p-8 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 text-center md:text-left">
                       <div className="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600 mb-6 font-black text-2xl mx-auto md:mx-0">
-                          📈
+                          <TrendingUp className="h-7 w-7" strokeWidth={2} aria-hidden="true" />
                       </div>
                       <h3 className="text-xl font-bold text-gray-900 mb-3">{t.growTitle}</h3>
                       <p className="text-gray-500 font-medium text-sm">{t.growDesc}</p>

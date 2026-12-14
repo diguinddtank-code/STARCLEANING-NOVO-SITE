@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import ScrollReveal from './ScrollReveal';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight, Check, ChevronDown, ListChecks, SprayCan, Sparkles, PackageOpen, Luggage, Building2, HardHat, type LucideIcon } from 'lucide-react';
 
 const Services: React.FC = () => {
   const [activeCard, setActiveCard] = useState<number | null>(null);
@@ -16,7 +17,7 @@ const Services: React.FC = () => {
     {
       title: "Residential Cleaning",
       slug: "residential-cleaning",
-      icon: "fa-spray-can",
+      icon: SprayCan,
       description: "Keep your home consistently fresh with our weekly or bi-weekly plans.",
       image: "/images/residential.png",
       alt: "Star Cleaning SC team members wiping down a glass table in a client's living room",
@@ -26,7 +27,7 @@ const Services: React.FC = () => {
     {
       title: "Deep Cleaning",
       slug: "deep-cleaning",
-      icon: "fa-hand-sparkles",
+      icon: Sparkles,
       description: "Perfect for spring cleaning or first-time service. We touch every surface.",
       image: "/images/deep-cleaning.webp",
       alt: "Gloved hands deep cleaning a kitchen countertop and stovetop with cleaning spray",
@@ -35,7 +36,7 @@ const Services: React.FC = () => {
     {
       title: "Move In / Move Out",
       slug: "move-in-move-out-cleaning",
-      icon: "fa-box-open",
+      icon: PackageOpen,
       description: "Secure your deposit or prepare your new home. Empty home specialist.",
       image: "/images/move-in-out.webp",
       alt: "Moving boxes packed in a living room ready for a move-in or move-out clean",
@@ -44,7 +45,7 @@ const Services: React.FC = () => {
     {
       title: "Vacation Rental / Airbnb",
       slug: "vacation-rental-airbnb-cleaning",
-      icon: "fa-suitcase-rolling",
+      icon: Luggage,
       description: "Fast turnovers for 5-star host ratings. Linen service included.",
       image: "/images/airbnb.webp",
       alt: "Hand holding a phone with the Airbnb app open in a rental apartment kitchen",
@@ -53,7 +54,7 @@ const Services: React.FC = () => {
     {
       title: "Commercial Office",
       slug: "commercial-office-cleaning",
-      icon: "fa-building",
+      icon: Building2,
       description: "Office spaces, retail stores, and medical facilities. Flexible hours.",
       image: "/images/commercial.webp",
       alt: "Wiping down an office desk near a computer monitor",
@@ -62,7 +63,7 @@ const Services: React.FC = () => {
     {
       title: "Post-Construction",
       slug: "post-construction-cleaning",
-      icon: "fa-hard-hat",
+      icon: HardHat,
       description: "Removing dust and debris after renovation or new builds.",
       image: "/images/post-construction.webp",
       alt: "Room mid-renovation with construction dust and debris on the floor",
@@ -114,7 +115,7 @@ const Services: React.FC = () => {
 interface ServiceCardProps {
   title: string;
   slug: string;
-  icon: string;
+  icon: LucideIcon;
   description: string;
   image: string;
   alt: string;
@@ -124,7 +125,7 @@ interface ServiceCardProps {
   onClick: () => void;
 }
 
-const ServiceCard: React.FC<ServiceCardProps> = ({ title, slug, icon, description, image, alt, tag, details, isOpen, onClick }) => {
+const ServiceCard: React.FC<ServiceCardProps> = ({ title, slug, icon: Icon, description, image, alt, tag, details, isOpen, onClick }) => {
   return (
     <div 
       onClick={onClick}
@@ -149,7 +150,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, slug, icon, descriptio
       
       <div className="p-6 lg:p-8 flex-grow flex flex-col relative">
         <div className={`w-12 h-12 lg:w-14 lg:h-14 rounded-2xl -mt-12 lg:-mt-14 relative z-20 flex items-center justify-center shadow-lg transition-colors duration-300 mb-3 lg:mb-4 ${isOpen ? 'bg-star-blue text-white' : 'bg-white text-star-blue'}`}>
-             <i className={`fas ${icon} text-xl lg:text-2xl`}></i>
+             <Icon className="inline-block shrink-0 align-[-0.125em] h-5 w-5 lg:h-6 lg:w-6" aria-hidden="true" />
         </div>
 
         {/* H3 for SEO relevance */}
@@ -164,7 +165,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, slug, icon, descriptio
           <div className="overflow-hidden min-h-0">
              <div className="bg-blue-50/50 rounded-2xl p-5 border border-blue-100 mt-2">
                 <h4 className="text-xs font-bold uppercase text-star-blue mb-4 tracking-wider flex items-center gap-2">
-                    <i className="fas fa-tasks"></i> Service Checklist:
+                    <ListChecks className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> Service Checklist:
                 </h4>
                 
                 <ul className="space-y-3 mb-6">
@@ -175,7 +176,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, slug, icon, descriptio
                       style={{ transitionDelay: isOpen ? `${idx * 50}ms` : '0ms' }}
                     >
                       <div className="w-5 h-5 rounded-full bg-white border border-green-200 text-green-500 flex items-center justify-center mr-3 shadow-sm mt-0.5 shrink-0">
-                          <i className="fas fa-check text-[10px]"></i>
+                          <Check className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
                       </div>
                       <span className="leading-snug">{detail}</span>
                     </li>
@@ -189,7 +190,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, slug, icon, descriptio
                     className={`w-full bg-star-blue hover:bg-star-dark text-white font-black py-4 rounded-xl shadow-lg shadow-blue-200 flex items-center justify-center gap-3 transition-all duration-500 transform hover:-translate-y-1 active:scale-95 ${isOpen ? 'translate-y-0 opacity-100 delay-300' : 'translate-y-4 opacity-0'}`}
                 >
                     <span className="uppercase tracking-wide text-sm">Learn More</span>
-                    <i className="fas fa-arrow-right animate-pulse"></i>
+                    <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] animate-pulse" aria-hidden="true" />
                 </Link>
              </div>
           </div>
@@ -200,7 +201,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, slug, icon, descriptio
               {isOpen ? 'Close Checklist' : 'View Checklist'}
           </span>
           <div className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${isOpen ? 'bg-gray-100 border-gray-200 rotate-180' : 'border-blue-100 bg-blue-50 text-star-blue group-hover:bg-star-blue group-hover:text-white group-hover:border-transparent'}`}>
-            <i className="fas fa-chevron-down text-xs"></i>
+            <ChevronDown className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />
           </div>
         </div>
       </div>

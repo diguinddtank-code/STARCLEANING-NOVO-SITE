@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
+import { ArrowRight, ChevronDown, CircleCheck, Loader2, Lock } from 'lucide-react';
 
 const HERO_ALT = 'A family laughing with their golden retriever in a bright, spotless living room';
 
@@ -104,7 +105,7 @@ const Hero: React.FC<HeroProps> = ({ onStartQuote }) => {
             className="hero-rise inline-flex w-full max-w-[21rem] items-center justify-center gap-2.5 whitespace-nowrap rounded-full border border-white/25 bg-star-blue px-8 py-4 text-lg font-black text-white shadow-[0_12px_32px_rgba(0,74,173,0.6)] transition-all hover:-translate-y-0.5 hover:bg-blue-600"
           >
             Reclaim My Weekend
-            <i className="fas fa-arrow-right text-sm"></i>
+            <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" />
           </Link>
           <p style={{ ["--d" as string]: "1100ms" }} className="hero-rise text-xs font-semibold text-white/85">Free estimate &bull; No obligation &bull; Takes 60 seconds</p>
         </div>
@@ -133,14 +134,14 @@ const Hero: React.FC<HeroProps> = ({ onStartQuote }) => {
                 className={fieldClass}
               />
               {isCheckingZip && (
-                <i className="fas fa-circle-notch fa-spin absolute right-[0.9em] top-1/2 -translate-y-1/2 text-[0.85em] text-white/80"></i>
+                <Loader2 className="inline-block shrink-0 align-[-0.125em] h-[0.85em] w-[0.85em] animate-spin absolute right-[0.9em] top-1/2 -translate-y-1/2 text-white/80" aria-hidden="true" />
               )}
             </div>
           </div>
 
           {city && (
             <div className="flex items-center gap-2 rounded-[0.85em] border border-emerald-300/30 bg-emerald-400/20 px-[0.9em] py-[0.6em]">
-              <i className="fas fa-check-circle text-[1em] text-emerald-300"></i>
+              <CircleCheck className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-emerald-300" aria-hidden="true" />
               <p className="text-[0.88em] font-semibold text-emerald-50">We serve <span className="font-bold">{city}</span>!</p>
             </div>
           )}
@@ -156,7 +157,7 @@ const Hero: React.FC<HeroProps> = ({ onStartQuote }) => {
               <option className="text-slate-900">Move In / Move Out</option>
               <option className="text-slate-900">Vacation Rental</option>
             </select>
-            <i className="fas fa-chevron-down pointer-events-none absolute right-[1.1em] top-1/2 -translate-y-1/2 text-[0.85em] text-white/70"></i>
+            <ChevronDown className="inline-block shrink-0 align-[-0.125em] h-[0.85em] w-[0.85em] pointer-events-none absolute right-[1.1em] top-1/2 -translate-y-1/2 text-white/70" aria-hidden="true" />
           </div>
 
           <button
@@ -165,17 +166,17 @@ const Hero: React.FC<HeroProps> = ({ onStartQuote }) => {
             className="mt-[0.3em] flex w-full items-center justify-center gap-2 whitespace-nowrap rounded-[0.85em] border border-white/25 bg-star-blue py-[1em] text-[1.08em] font-bold text-white shadow-lg shadow-blue-950/40 transition-all hover:bg-blue-600 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-70"
           >
             {isSubmitting ? (
-              <i className="fas fa-spinner fa-spin"></i>
+              <Loader2 className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] animate-spin" aria-hidden="true" />
             ) : (
               <>
                 <span>Reclaim My Weekend</span>
-                <i className="fas fa-arrow-right text-sm"></i>
+                <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" />
               </>
             )}
           </button>
 
           <div className="flex items-center justify-center gap-1.5 pt-[0.2em]">
-            <i className="fas fa-lock text-[0.75em] text-white/60"></i>
+            <Lock className="inline-block shrink-0 align-[-0.125em] h-[0.75em] w-[0.75em] text-white/60" aria-hidden="true" />
             <span className="text-[0.78em] font-medium text-white/70">Your information is secure and never shared.</span>
           </div>
         </form>

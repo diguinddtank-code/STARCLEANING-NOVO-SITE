@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
+import { BrushCleaning, CircleCheck, Leaf, MousePointer, RotateCcw, Sparkles, Star, UserCheck } from 'lucide-react';
 
 const BeforeAfter: React.FC = () => {
   const [isCleaned, setIsCleaned] = useState(false);
@@ -29,7 +30,7 @@ const BeforeAfter: React.FC = () => {
             <div className="space-y-6">
                 <div className="flex gap-4 p-4 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
                     <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600 shrink-0">
-                        <i className="fas fa-leaf text-xl"></i>
+                        <Leaf className="inline-block shrink-0 align-[-0.125em] h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
                         <h4 className="font-bold text-gray-900 text-lg">Eco-Friendly & Safe</h4>
@@ -39,7 +40,7 @@ const BeforeAfter: React.FC = () => {
 
                 <div className="flex gap-4 p-4 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
                     <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center text-star-blue shrink-0">
-                        <i className="fas fa-user-check text-xl"></i>
+                        <UserCheck className="inline-block shrink-0 align-[-0.125em] h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
                         <h4 className="font-bold text-gray-900 text-lg">Consistent Cleaning Team</h4>
@@ -76,7 +77,7 @@ const BeforeAfter: React.FC = () => {
                         className="relative w-24 h-24 bg-white rounded-full shadow-[0_0_40px_rgba(255,255,255,0.6)] flex flex-col items-center justify-center group/btn animate-pulse-slow hover:animate-none hover:scale-110 transition-transform"
                     >
                         <div className="text-4xl text-star-blue mb-1 transform group-hover/btn:rotate-12 transition-transform">
-                             <i className="fas fa-broom"></i>
+                             <BrushCleaning className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
                         </div>
                         <span className="text-[10px] font-black uppercase text-gray-500 tracking-widest">Tap to<br/>Clean</span>
                         
@@ -87,9 +88,9 @@ const BeforeAfter: React.FC = () => {
                 
                 {/* Sparkles (Show when cleaned) */}
                 <div className={`absolute inset-0 pointer-events-none transition-opacity duration-500 ${isCleaned ? 'opacity-100' : 'opacity-0'}`}>
-                     <i className="fas fa-sparkles text-yellow-300 text-4xl absolute top-10 right-10 animate-bounce" style={{animationDelay: '0.1s'}}></i>
-                     <i className="fas fa-sparkles text-white text-2xl absolute bottom-20 left-10 animate-pulse" style={{animationDelay: '0.3s'}}></i>
-                     <i className="fas fa-star text-white text-xl absolute top-1/2 right-1/4 animate-ping" style={{animationDelay: '0.5s'}}></i>
+                     <Sparkles className="inline-block shrink-0 align-[-0.125em] h-9 w-9 text-yellow-300 absolute top-10 right-10 animate-bounce" style={{animationDelay: '0.1s'}} aria-hidden="true" />
+                     <Sparkles className="inline-block shrink-0 align-[-0.125em] h-6 w-6 text-white absolute bottom-20 left-10 animate-pulse" style={{animationDelay: '0.3s'}} aria-hidden="true" />
+                     <Star className="inline-block shrink-0 align-[-0.125em] h-5 w-5 fill-current text-white absolute top-1/2 right-1/4 animate-ping" style={{animationDelay: '0.5s'}} aria-hidden="true" />
                 </div>
 
                 {/* Reset Button (Tiny, bottom corner) */}
@@ -97,15 +98,15 @@ const BeforeAfter: React.FC = () => {
                     onClick={(e) => { e.stopPropagation(); setIsCleaned(false); }}
                     className={`absolute bottom-4 right-4 bg-black/50 hover:bg-black/70 text-white px-3 py-1 rounded-full text-xs font-bold backdrop-blur-md transition-all ${isCleaned ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}
                 >
-                    <i className="fas fa-undo mr-1"></i> Reset
+                    <RotateCcw className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] mr-1" aria-hidden="true" /> Reset
                 </button>
 
              </div>
 
              <p className="text-center text-xs text-gray-400 mt-6 italic animate-fade-in">
                 {isCleaned 
-                    ? <span className="text-green-600 font-bold"><i className="fas fa-check-circle mr-1"></i> Spotless! That's the Star Standard.</span>
-                    : <span><i className="fas fa-mouse-pointer mr-1"></i> Tap the button to clean the room!</span>
+                    ? <span className="text-green-600 font-bold"><CircleCheck className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] mr-1" aria-hidden="true" /> Spotless! That's the Star Standard.</span>
+                    : <span><MousePointer className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] mr-1" aria-hidden="true" /> Tap the button to clean the room!</span>
                 }
             </p>
 

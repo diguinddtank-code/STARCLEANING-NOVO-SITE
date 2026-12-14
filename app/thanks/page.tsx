@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
 export const metadata = {
   title: 'Thank You | Star Cleaning SC',
@@ -64,7 +65,7 @@ export default function ThanksPage() {
           href="/" 
           className="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-6 py-3 md:px-8 md:py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:-translate-y-1 shadow-lg text-sm md:text-base"
         >
-          <i className="fas fa-arrow-left"></i>
+          <ArrowLeft className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
           Back to Home
         </Link>
       </div>

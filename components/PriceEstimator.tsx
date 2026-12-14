@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { SIZE_RANGES, FREQUENCIES, planEstimate, high, money, type Frequency } from '@/lib/pricing';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 
 const pill = (active: boolean) =>
   `whitespace-nowrap rounded-xl border px-2 py-3 text-[13px] font-bold transition-all ${
@@ -57,7 +58,7 @@ const PriceEstimator: React.FC = () => {
                     </option>
                   ))}
                 </select>
-                <i className="fas fa-chevron-down pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-slate-400"></i>
+                <ChevronDown className="inline-block shrink-0 align-[-0.125em] h-3 w-3 pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
               </div>
             </div>
 
@@ -137,7 +138,7 @@ const PriceEstimator: React.FC = () => {
                 className="mt-5 inline-flex w-full items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-white px-6 py-3.5 text-base font-black text-star-blue shadow-[0_12px_28px_rgba(0,0,0,0.25)] transition-all hover:-translate-y-0.5 hover:bg-blue-50"
               >
                 Get my exact quote
-                <i className="fas fa-arrow-right text-sm"></i>
+                <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>

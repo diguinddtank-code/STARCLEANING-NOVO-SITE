@@ -4,6 +4,7 @@ import Footer from '../../components/Footer';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
+import { ArrowRight } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Cleaning Tips & Local Guides Blog | Star Cleaning SC',
@@ -290,7 +291,7 @@ const BlogIndex = () => {
                     className="inline-flex items-center text-blue-600 font-semibold hover:text-blue-800 transition-colors mt-auto text-sm"
                   >
                     Read Article 
-                    <i className="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                    <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] ml-2 transform group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                   </Link>
                 </div>
               </article>

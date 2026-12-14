@@ -640,7 +640,7 @@ const BlogPostHowToCleanAfterConstruction = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose text-sm">
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
                 <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">
-                  <span>🔨 Rough Phase</span>
+                  <span>Rough Phase</span>
                 </h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Remove contractor trash &amp; wood scraps</li>
@@ -654,7 +654,7 @@ const BlogPostHowToCleanAfterConstruction = () => {
 
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
                 <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">
-                  <span>✨ Detail Dusting Phase</span>
+                  <span>Detail Dusting Phase</span>
                 </h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Vacuum ceiling can lights &amp; fixtures</li>
@@ -669,7 +669,7 @@ const BlogPostHowToCleanAfterConstruction = () => {
 
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
                 <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">
-                  <span>🧼 Final Polish Phase</span>
+                  <span>Final Polish Phase</span>
                 </h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Scrape paint specks from window glass</li>

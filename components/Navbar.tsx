@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight, ChevronDown, Phone } from 'lucide-react';
 
 const Navbar: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -65,7 +66,7 @@ const Navbar: React.FC = () => {
               {/* Services Dropdown */}
               <div className="relative group py-2">
                 <button className="flex items-center gap-1 hover:text-star-blue transition-colors duration-300">
-                  Services <i className="fas fa-chevron-down text-[10px]"></i>
+                  Services <ChevronDown className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
                 </button>
                 <div className="absolute top-full left-0 w-64 bg-white shadow-xl rounded-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 overflow-hidden">
                   <div className="py-2">
@@ -85,7 +86,7 @@ const Navbar: React.FC = () => {
               {/* Locations Dropdown */}
               <div className="relative group py-2">
                 <button className="flex items-center gap-1 hover:text-star-blue transition-colors duration-300">
-                  Locations <i className="fas fa-chevron-down text-[10px]"></i>
+                  Locations <ChevronDown className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
                 </button>
                 <div className="absolute top-full left-0 w-56 bg-white shadow-xl rounded-xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 z-50 overflow-hidden">
                   <div className="py-2">
@@ -131,7 +132,7 @@ const Navbar: React.FC = () => {
               </div>
               <Link prefetch={false} href="/#quote" className="btn-cta bg-star-blue hover:bg-star-dark text-white px-7 py-3 rounded-full font-bold shadow-lg shadow-blue-200 flex items-center gap-2 transform hover:-translate-y-1 transition-all duration-300">
                 <span>Get Free Quote</span>
-                <i className="fas fa-arrow-right text-xs"></i>
+                <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -171,7 +172,7 @@ const Navbar: React.FC = () => {
                 className="flex items-center justify-between w-full py-2 hover:text-star-blue transition-colors"
               >
                 Services
-                <i className={`fas fa-chevron-down text-sm transition-transform duration-300 ${servicesOpen ? 'rotate-180' : ''}`}></i>
+                <ChevronDown className={`inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5 transition-transform duration-300 ${servicesOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
               <div className={`flex flex-col gap-3 pl-4 overflow-hidden transition-all duration-300 ${servicesOpen ? 'max-h-96 opacity-100 mt-3' : 'max-h-0 opacity-0'}`}>
                 <Link prefetch={false} href="/services/residential-cleaning" onClick={() => setIsMobileMenuOpen(false)} className="text-base text-gray-600 font-medium">Residential Cleaning</Link>
@@ -191,7 +192,7 @@ const Navbar: React.FC = () => {
                 className="flex items-center justify-between w-full py-2 hover:text-star-blue transition-colors"
               >
                 Locations
-                <i className={`fas fa-chevron-down text-sm transition-transform duration-300 ${locationsOpen ? 'rotate-180' : ''}`}></i>
+                <ChevronDown className={`inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5 transition-transform duration-300 ${locationsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
               <div className={`flex flex-col gap-3 pl-4 overflow-hidden transition-all duration-300 ${locationsOpen ? 'max-h-96 opacity-100 mt-3' : 'max-h-0 opacity-0'}`}>
                 <Link prefetch={false} href="/locations/charleston" onClick={() => setIsMobileMenuOpen(false)} className="text-base text-gray-600 font-medium">Charleston</Link>
@@ -214,7 +215,7 @@ const Navbar: React.FC = () => {
             <div className="mt-6">
               <p className="text-xs text-gray-500 uppercase tracking-widest mb-2">Call or Text:</p>
               <a href="tel:+18432979935" className="text-3xl font-black text-star-blue flex items-center gap-3">
-                <i className="fas fa-phone-alt text-xl"></i> (843) 297-9935
+                <Phone className="inline-block shrink-0 align-[-0.125em] h-5 w-5" aria-hidden="true" /> (843) 297-9935
               </a>
             </div>
           </nav>

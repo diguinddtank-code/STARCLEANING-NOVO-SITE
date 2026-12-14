@@ -663,7 +663,7 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose text-sm">
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
                 <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">
-                  <span>🍽️ Kitchen &amp; Pantry</span>
+                  <span>Kitchen &amp; Pantry</span>
                 </h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Vacuum crumbs inside all cabinets</li>
@@ -678,7 +678,7 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
 
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
                 <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">
-                  <span>🚿 Bathrooms</span>
+                  <span>Bathrooms</span>
                 </h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Descale shower tiles &amp; grout lines</li>
@@ -693,7 +693,7 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
 
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
                 <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">
-                  <span>🏡 Whole House &amp; Bedrooms</span>
+                  <span>Whole House &amp; Bedrooms</span>
                 </h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Disinfect front &amp; back entry locks</li>

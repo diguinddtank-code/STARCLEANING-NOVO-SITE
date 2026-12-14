@@ -8,12 +8,12 @@ import dynamic from 'next/dynamic';
 import TrustBar from '../../components/TrustBar';
 import OwnerMessage from '../../components/OwnerMessage';
 import TeamPreview from '../../components/TeamPreview';
-import { ShieldCheck, Star, UserCheck, RotateCcw } from 'lucide-react';
+import { ShieldCheck, Star, UserCheck, RotateCcw, Phone, ShieldHalf, Clock, Lock, ArrowRight, ArrowLeft } from 'lucide-react';
 
 const BookingForm = dynamic(() => import('../../components/BookingForm'));
 
 export default function PromoClient() {
-  const promoCode = "THANKS";
+  const promoCode = "HOLIDAYS";
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans text-gray-800 selection:bg-amber-200 selection:text-star-blue">
@@ -44,36 +44,36 @@ export default function PromoClient() {
                     />
                 </Link>
                 <a href="tel:+18432979935" className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors shadow-lg backdrop-blur-sm">
-                    <i className="fas fa-phone-alt text-sm md:text-base"></i>
+                    <Phone className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden="true" />
                 </a>
             </div>
 
-            {/* Headlines - Clean Thanksgiving focus */}
+            {/* Headlines - holiday focus */}
             <div className="text-center mb-4 sm:mb-8 max-w-3xl mx-auto px-2">
                 <h1 className="font-serif text-[1.7rem] min-[380px]:text-3xl min-[440px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium text-white mb-2 sm:mb-4 tracking-tight leading-tight drop-shadow-lg text-center">
-                    Thanksgiving <span className="text-yellow-300">Cleaning.</span>
+                    Holiday <span className="text-yellow-300">Cleaning.</span>
                 </h1>
                 
                 {/* Highlights - Kept in a single line on mobile */}
                 <div className="flex flex-nowrap items-center justify-center gap-2 sm:gap-6 text-white/95 text-[11px] min-[380px]:text-xs sm:text-base font-bold drop-shadow-md">
-                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><i className="fas fa-star text-yellow-400 text-[10px] sm:text-sm"></i> 4.9-Star Rated</span>
+                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><Star className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] sm:h-3.5 sm:w-3.5 fill-current text-yellow-400" aria-hidden="true" /> 4.9-Star Rated</span>
                     <span className="opacity-40">•</span>
-                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><i className="fas fa-shield-alt text-green-400 text-[10px] sm:text-sm"></i> 100% Guaranteed</span>
+                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><ShieldHalf className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] sm:h-3.5 sm:w-3.5 text-green-400" aria-hidden="true" /> 100% Guaranteed</span>
                     <span className="opacity-40">•</span>
-                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><i className="fas fa-clock text-blue-300 text-[10px] sm:text-sm"></i> 60-Sec Quote</span>
+                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><Clock className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] sm:h-3.5 sm:w-3.5 text-blue-300" aria-hidden="true" /> 60-Sec Quote</span>
                 </div>
             </div>
 
             {/* The Form Component */}
             <div className="w-full animate-slide-up-fade" style={{ animationDuration: '0.8s' }}>
-                <BookingForm hideSidebar={true} variant="glass" showPricing={false} showScheduling={false} isPromo={true} promoCode={promoCode} theme="thanksgiving" />
+                <BookingForm hideSidebar={true} variant="glass" showPricing={false} showScheduling={false} isPromo={true} promoCode={promoCode} theme="holiday" />
                 
                 {/* Trust Badges Below Form */}
                 <div className="flex flex-col items-center justify-center gap-2 mt-5 sm:mt-6 px-2">
                     <div className="inline-flex items-center justify-center text-center gap-2 text-xs sm:text-sm font-bold text-white/85 bg-black/35 backdrop-blur-sm px-4 py-2 rounded-full border border-white/10 shadow-sm max-w-full">
-                        <i className="fas fa-lock text-green-400 shrink-0 text-xs sm:text-sm"></i>
+                        <Lock className="inline-block shrink-0 align-[-0.125em] h-3 w-3 sm:h-3.5 sm:w-3.5 text-green-400 shrink-0" aria-hidden="true" />
                         <span className="text-center leading-snug">
-                            No credit card required &bull; 20% Thanksgiving discount
+                            No credit card required &bull; 20% holiday discount
                         </span>
                     </div>
                 </div>
@@ -211,7 +211,7 @@ export default function PromoClient() {
                   Discover our full range of services, read more customer reviews, and see why we are the top-rated cleaning company in Charleston and Summerville.
               </p>
               <Link href="/" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gray-50 hover:bg-gray-100 text-gray-900 font-bold rounded-xl border border-gray-200 transition-all hover:-translate-y-1 shadow-sm">
-                  Visit Our Main Website <i className="fas fa-arrow-right text-sm"></i>
+                  Visit Our Main Website <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" />
               </Link>
           </div>
       </section>
@@ -220,7 +220,7 @@ export default function PromoClient() {
       <footer className="bg-white border-t border-gray-100 py-10 text-center">
           <div className="container mx-auto px-4">
               <Link href="/" className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-blue-900 transition-colors font-bold uppercase tracking-widest mb-6">
-                  <i className="fas fa-arrow-left"></i> Back to Home
+                  <ArrowLeft className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> Back to Home
               </Link>
               <p className="text-xs text-gray-400 font-medium">
                   &copy; {new Date().getFullYear()} Star Cleaning LLC. All rights reserved.

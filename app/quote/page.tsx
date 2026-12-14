@@ -8,7 +8,8 @@ import OwnerMessage from '../../components/OwnerMessage';
 import TeamPreview from '../../components/TeamPreview';
 import ReviewCard from '../../components/ReviewCard';
 import { quoteReviews } from '@/data/reviews';
-import { ShieldCheck, Sparkles, Star, UserCheck, Award, CheckCircle2, RotateCcw, Lock, Phone } from 'lucide-react';
+import { ShieldCheck, Sparkles, Star, UserCheck, Award, CheckCircle2, RotateCcw, Lock, Phone, ShieldUser, Flag, Clock, ArrowRight, ArrowLeft } from 'lucide-react';
+import { BUSINESS_CONFIG } from '@/lib/businessConfig';
 
 export const metadata = {
   title: 'Get a Free Quote | Star Cleaning SC',
@@ -50,7 +51,7 @@ const QuoteLanding = () => {
                     />
                 </Link>
                 <a href="tel:+18432979935" className="w-10 h-10 md:w-12 md:h-12 rounded-full border border-white/20 bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors shadow-lg backdrop-blur-sm">
-                    <i className="fas fa-phone-alt text-sm md:text-base"></i>
+                    <Phone className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden="true" />
                 </a>
             </div>
 
@@ -69,11 +70,11 @@ const QuoteLanding = () => {
 
                 {/* Highlights - one line on phones */}
                 <div className="flex flex-nowrap sm:flex-wrap justify-center items-center gap-2 sm:gap-3 md:gap-6 text-white/95 text-[11px] min-[400px]:text-xs sm:text-sm md:text-base font-bold drop-shadow-md">
-                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><i className="fas fa-user-shield text-green-400 max-[399px]:hidden!"></i> Background-Checked</span>
+                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><ShieldUser className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-green-400 max-[399px]:hidden!" aria-hidden="true" /> Background-Checked</span>
                     <span className="opacity-50">•</span>
-                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><i className="fas fa-flag-usa text-red-400 max-[399px]:hidden!"></i> Veteran-Owned</span>
+                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><Flag className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-red-400 max-[399px]:hidden!" aria-hidden="true" /> Veteran-Owned</span>
                     <span className="opacity-50">•</span>
-                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><i className="fas fa-clock text-blue-300 max-[399px]:hidden!"></i> 60-Sec Quote</span>
+                    <span className="flex items-center gap-1 sm:gap-1.5 whitespace-nowrap"><Clock className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-blue-300 max-[399px]:hidden!" aria-hidden="true" /> 60-Sec Quote</span>
                 </div>
             </div>
 
@@ -84,7 +85,7 @@ const QuoteLanding = () => {
                 {/* Trust Badges Below Form */}
                 <div className="flex flex-col items-center justify-center gap-2 mt-6">
                     <div className="flex items-center gap-2 text-sm font-bold text-white/80 bg-black/30 backdrop-blur-sm px-4 py-2 rounded-full border border-white/10">
-                        <i className="fas fa-lock text-green-400"></i> No credit card required
+                        <Lock className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-green-400" aria-hidden="true" /> No credit card required
                     </div>
                 </div>
             </div>
@@ -119,7 +120,7 @@ const QuoteLanding = () => {
                 className="text-slate-500 hover:text-star-blue text-sm underline transition-colors"
                 title="View verified reviews on Google Maps"
               >
-                (50+ Google reviews)
+                ({BUSINESS_CONFIG.reviewCountDisplay} Google reviews)
               </a>
             </div>
           </div>
@@ -249,7 +250,7 @@ const QuoteLanding = () => {
                     className="hover:text-star-blue hover:underline"
                     title="Read live reviews on Google Business"
                   >
-                    <span className="font-semibold text-slate-800">Google Reviews Rating</span> &bull; 50+ verified reviews
+                    <span className="font-semibold text-slate-800">Google Reviews Rating</span> &bull; {BUSINESS_CONFIG.reviewCountDisplay} verified reviews
                   </a>
                 </p>
               </div>
@@ -291,7 +292,7 @@ const QuoteLanding = () => {
                   Discover our full range of services, read more customer reviews, and see why we are the top-rated cleaning company in Charleston and Summerville.
               </p>
               <Link href="/" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gray-50 hover:bg-gray-100 text-gray-900 font-bold rounded-xl border border-gray-200 transition-all hover:-translate-y-1 shadow-sm">
-                  Visit Our Main Website <i className="fas fa-arrow-right text-sm"></i>
+                  Visit Our Main Website <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" />
               </Link>
           </div>
       </section>
@@ -300,7 +301,7 @@ const QuoteLanding = () => {
       <footer className="bg-white border-t border-gray-100 py-10 text-center">
           <div className="container mx-auto px-4">
               <Link href="/" className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-blue-900 transition-colors font-bold uppercase tracking-widest mb-6">
-                  <i className="fas fa-arrow-left"></i> Back to Home
+                  <ArrowLeft className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> Back to Home
               </Link>
               <p className="text-xs text-gray-400 font-medium">
                   &copy; {new Date().getFullYear()} Star Cleaning LLC. All rights reserved.

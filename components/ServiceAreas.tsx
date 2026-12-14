@@ -1,4 +1,5 @@
 import React from 'react';
+import { BrushCleaning, MapPin, Star, Truck, User } from 'lucide-react';
 
 const ServiceAreas: React.FC = () => {
   const locations = [
@@ -53,7 +54,7 @@ const ServiceAreas: React.FC = () => {
                     <div className="absolute top-[25%] left-[20%] flex flex-col items-center">
                         <div className="bg-white px-3 py-2 rounded-xl shadow-xl border border-gray-100 text-[10px] text-gray-700 mb-1.5 transition-all duration-300 max-w-[140px] animate-fade-in-up">
                             <div className="flex gap-0.5 text-yellow-400 mb-0.5">
-                                <i className="fas fa-star"></i><i className="fas fa-star"></i><i className="fas fa-star"></i><i className="fas fa-star"></i><i className="fas fa-star"></i>
+                                <Star className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] fill-current" aria-hidden="true" /><Star className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] fill-current" aria-hidden="true" /><Star className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] fill-current" aria-hidden="true" /><Star className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] fill-current" aria-hidden="true" /><Star className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] fill-current" aria-hidden="true" />
                             </div>
                             <span className="font-bold block">"Impeccable!"</span>
                             <span className="text-[9px] text-gray-500">- Sarah, Summerville</span>
@@ -69,7 +70,7 @@ const ServiceAreas: React.FC = () => {
                     {/* Client 2 Area */}
                     <div className="absolute top-[45%] right-[15%] flex flex-col items-center">
                         <div className="bg-white px-3 py-1.5 rounded-lg shadow-xl border border-gray-100 text-[10px] font-bold text-gray-700 mb-1 flex items-center gap-1.5 whitespace-nowrap animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-                            <i className="fas fa-map-pin text-green-500 text-[9px]"></i> Star Cleaning client
+                            <MapPin className="inline-block shrink-0 align-[-0.125em] h-[9px] w-[9px] text-green-500" aria-hidden="true" /> Star Cleaning client
                         </div>
                         <div className="relative flex justify-center items-center">
                             <div className="absolute w-6 h-6 bg-green-400 rounded-full animate-ping opacity-40" style={{ animationDelay: '0.5s' }}></div>
@@ -81,7 +82,7 @@ const ServiceAreas: React.FC = () => {
                     <div className="absolute bottom-[35%] left-[35%] flex flex-col items-center">
                         <div className="bg-white px-3 py-1.5 rounded-lg shadow-xl border border-gray-100 text-[10px] font-bold text-gray-700 mb-1 flex items-center gap-2 whitespace-nowrap animate-fade-in-up" style={{ animationDelay: '0.6s' }}>
                             <div className="flex -space-x-1">
-                                <div className="w-4 h-4 rounded-full bg-blue-100 border border-white flex items-center justify-center"><i className="fas fa-user text-[7px] text-blue-600"></i></div>
+                                <div className="w-4 h-4 rounded-full bg-blue-100 border border-white flex items-center justify-center"><User className="inline-block shrink-0 align-[-0.125em] h-[7px] w-[7px] text-blue-600" aria-hidden="true" /></div>
                             </div>
                             <span>Coverage Area</span>
                         </div>
@@ -104,8 +105,8 @@ const ServiceAreas: React.FC = () => {
                         </div>
                     </div>
                     <div className="flex -space-x-2">
-                      <div className="w-6 h-6 rounded-full border-2 border-white bg-blue-100 flex items-center justify-center z-20 shadow-sm"><i className="fas fa-truck text-[8px] text-blue-600"></i></div>
-                      <div className="w-6 h-6 rounded-full border-2 border-white bg-green-100 flex items-center justify-center z-10 shadow-sm"><i className="fas fa-broom text-[8px] text-green-600"></i></div>
+                      <div className="w-6 h-6 rounded-full border-2 border-white bg-blue-100 flex items-center justify-center z-20 shadow-sm"><Truck className="inline-block shrink-0 align-[-0.125em] h-[8px] w-[8px] text-blue-600" aria-hidden="true" /></div>
+                      <div className="w-6 h-6 rounded-full border-2 border-white bg-green-100 flex items-center justify-center z-10 shadow-sm"><BrushCleaning className="inline-block shrink-0 align-[-0.125em] h-[8px] w-[8px] text-green-600" aria-hidden="true" /></div>
                     </div>
                 </div>
             </div>
@@ -114,7 +115,7 @@ const ServiceAreas: React.FC = () => {
             <div className="flex flex-col">
                 <div className="bg-blue-50 p-8 rounded-3xl border border-blue-100">
                     <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-                        <i className="fas fa-truck text-star-blue"></i>
+                        <Truck className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-star-blue" aria-hidden="true" />
                         We come to you
                     </h3>
                     <p className="text-gray-600 mb-6 text-sm leading-relaxed">
@@ -143,7 +144,7 @@ const ServiceAreas: React.FC = () => {
                                     href={linkHref}
                                     className="px-3 py-1.5 bg-white text-gray-650 rounded-lg text-xs font-bold border border-gray-200 shadow-sm hover:border-star-blue hover:text-star-blue hover:shadow-md transition-all duration-200"
                                 >
-                                    <i className="fas fa-map-pin text-[10px] mr-1 opacity-50 text-blue-500"></i>
+                                    <MapPin className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] mr-1 opacity-50 text-blue-500" aria-hidden="true" />
                                     {city}
                                 </a>
                             );

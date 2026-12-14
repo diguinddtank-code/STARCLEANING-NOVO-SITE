@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
+import { ArrowRight, X } from 'lucide-react';
 
 const FloatingAssistant: React.FC = () => {
   // Stages manage the lifecycle of the assistant
@@ -100,7 +101,7 @@ const FloatingAssistant: React.FC = () => {
                         onClick={handleClose}
                         className="absolute top-2 right-2 w-6 h-6 bg-gray-50 hover:bg-gray-100 rounded-full flex items-center justify-center text-gray-400 transition-colors z-20"
                     >
-                        <i className="fas fa-times text-[10px]"></i>
+                        <X className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
                     </button>
                 )}
 
@@ -122,12 +123,12 @@ const FloatingAssistant: React.FC = () => {
                          {/* Body */}
                          <div className="p-4">
                             <p className="text-gray-800 text-sm leading-relaxed mb-3">
-                                Hi there! 👋 Claim your <span className="font-bold text-star-blue bg-blue-50 px-1 rounded">20% OFF</span> discount code for your first deep clean today!
+                                Hi there! Claim your <span className="font-bold text-star-blue bg-blue-50 px-1 rounded">20% OFF</span> discount code for your first deep clean today!
                             </p>
                             
                             <div className="w-full bg-star-blue hover:bg-star-dark text-white text-center py-2.5 rounded-xl text-xs font-bold shadow-md shadow-blue-200 transition-all transform group-hover:scale-[1.02] flex items-center justify-center gap-2">
                                 <span>Get My Code</span>
-                                <i className="fas fa-arrow-right text-[10px]"></i>
+                                <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
                             </div>
                          </div>
                     </a>

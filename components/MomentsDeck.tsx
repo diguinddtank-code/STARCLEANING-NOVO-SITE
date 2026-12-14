@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { Heart } from 'lucide-react';
 
 const moments = [
   {
@@ -129,7 +130,7 @@ const MomentsDeck: React.FC = () => {
               className="flex items-center gap-3 whitespace-nowrap text-base font-bold text-star-dark"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-star-blue text-white">
-                <i className="fas fa-heart text-xs"></i>
+                <Heart className="inline-block shrink-0 align-[-0.125em] h-3 w-3 fill-current" aria-hidden="true" />
               </span>
               {moments[top].caption}
             </motion.p>

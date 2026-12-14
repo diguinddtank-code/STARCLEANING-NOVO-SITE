@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { formatDistanceToNow, isToday, format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { supabase } from '@/lib/supabase';
+import { Archive, ArrowRight, Briefcase, CalendarCheck, CircleX, ExternalLink, Eye, Inbox, Layers, Loader2, MapPin, Phone, Search, ShieldHalf, ShieldUser, Star, Trash2, X, Zap, EyeOff, RefreshCw, Car, Ban, IdCard, TriangleAlert } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/BrandIcons';
 
 // Data de corte: Leads criados antes de 01/09/2026 são considerados "Antigos (Até Agosto)"
 const CUTOFF_DATE = new Date('2026-09-01T00:00:00');
@@ -238,7 +240,7 @@ export default function RecruitingDashboard() {
           </Link>
 
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold mb-3 border border-blue-100">
-            <i className="fas fa-user-shield text-[11px]"></i>
+            <ShieldUser className="inline-block shrink-0 align-[-0.125em] h-[11px] w-[11px]" aria-hidden="true" />
             <span>Painel de Recrutamento</span>
           </div>
 
@@ -264,7 +266,7 @@ export default function RecruitingDashboard() {
                 className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-slate-400 hover:text-slate-600 transition-colors"
                 title={showPassword ? "Ocultar senha" : "Ver senha"}
               >
-                <i className={`fas ${showPassword ? 'fa-eye-slash' : 'fa-eye'} text-sm`}></i>
+                {showPassword ? <EyeOff className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" /> : <Eye className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" />}
               </button>
             </div>
             
@@ -279,11 +281,11 @@ export default function RecruitingDashboard() {
               className="w-full bg-blue-600 hover:bg-blue-700 active:scale-[0.98] text-white font-bold py-3.5 rounded-2xl transition-all shadow-lg shadow-blue-600/25 text-sm sm:text-base flex items-center justify-center gap-2"
             >
               <span>Entrar no Painel</span>
-              <i className="fas fa-arrow-right text-xs"></i>
+              <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />
             </button>
           </form>
           <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-2 text-xs text-slate-400">
-            <i className="fas fa-shield-alt text-emerald-500"></i>
+            <ShieldHalf className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-emerald-500" aria-hidden="true" />
             <span>Star Cleaning SC &bull; Portal Seguro</span>
           </div>
         </div>
@@ -376,7 +378,7 @@ export default function RecruitingDashboard() {
               className="p-2 sm:px-3 sm:py-2 bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-600 font-bold text-xs sm:text-sm rounded-xl transition-all border border-slate-200/80 flex items-center gap-1.5 touch-manipulation"
               title="Abrir página pública de /careers em nova aba"
             >
-              <i className="fas fa-external-link-alt text-xs text-slate-400"></i>
+              <ExternalLink className="inline-block shrink-0 align-[-0.125em] h-3 w-3 text-slate-400" aria-hidden="true" />
               <span className="hidden md:inline">Ver /careers</span>
             </Link>
 
@@ -386,7 +388,7 @@ export default function RecruitingDashboard() {
               className="p-2 sm:px-3 sm:py-2 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition-all flex items-center gap-1.5 touch-manipulation"
               title="Atualizar lista"
             >
-              <i className={`fas fa-sync-alt ${isRefreshing ? 'fa-spin text-blue-600' : ''}`}></i>
+              <RefreshCw className={`inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] ${isRefreshing ? 'animate-spin text-blue-600' : ''}`} aria-hidden="true" />
               <span className="hidden sm:inline">Atualizar</span>
             </button>
 
@@ -395,7 +397,7 @@ export default function RecruitingDashboard() {
               className="p-2 sm:px-3 sm:py-2 bg-red-50 hover:bg-red-100 active:scale-95 text-red-600 font-bold text-xs sm:text-sm rounded-xl transition-all border border-red-100 flex items-center gap-1.5 touch-manipulation"
               title="Limpar registros desta tela"
             >
-              <i className="fas fa-trash-alt"></i>
+              <Trash2 className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
               <span className="hidden lg:inline">Limpar Tela</span>
             </button>
           </div>
@@ -417,7 +419,7 @@ export default function RecruitingDashboard() {
                 : 'text-slate-600 hover:text-slate-900 active:bg-slate-300/60'
             }`}
           >
-            <i className="fas fa-inbox text-xs"></i>
+            <Inbox className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />
             <span className="truncate">Novos Leads</span>
             <span className={`text-[10px] sm:text-xs px-1.5 py-0.5 rounded-full font-black ${
               viewSection === 'new' ? 'bg-white/25 text-white' : 'bg-slate-300 text-slate-700'
@@ -435,7 +437,7 @@ export default function RecruitingDashboard() {
                 : 'text-slate-600 hover:text-slate-900 active:bg-slate-300/60'
             }`}
           >
-            <i className="fas fa-archive text-xs"></i>
+            <Archive className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />
             <span className="truncate">Arquivo (Até Ago)</span>
             <span className={`text-[10px] sm:text-xs px-1.5 py-0.5 rounded-full font-black ${
               viewSection === 'archive' ? 'bg-white/25 text-white' : 'bg-slate-300 text-slate-700'
@@ -454,7 +456,7 @@ export default function RecruitingDashboard() {
             }`}
             title="Todos os registros"
           >
-            <i className="fas fa-layer-group text-xs"></i>
+            <Layers className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />
             <span className="hidden sm:inline">Todos</span>
             <span className={`text-[10px] sm:text-xs px-1.5 py-0.5 rounded-full font-black ${
               viewSection === 'all' ? 'bg-white/25 text-white' : 'bg-slate-300 text-slate-700'
@@ -467,7 +469,7 @@ export default function RecruitingDashboard() {
 
         {/* Search Bar Mobile-Friendly */}
         <div className="relative mb-4">
-          <i className="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+          <Search className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" aria-hidden="true" />
           <input
             type="text"
             value={searchQuery}
@@ -480,7 +482,7 @@ export default function RecruitingDashboard() {
               onClick={() => setSearchQuery('')}
               className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center text-slate-400 hover:text-slate-600 active:scale-95"
             >
-              <i className="fas fa-times-circle text-base"></i>
+              <CircleX className="inline-block shrink-0 align-[-0.125em] h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </div>
@@ -542,7 +544,7 @@ export default function RecruitingDashboard() {
                 : 'bg-white text-slate-600 border border-slate-200 hover:bg-blue-50 hover:text-blue-600 active:bg-slate-100'
             }`}
           >
-            <i className="fas fa-bolt text-[10px] text-amber-300"></i>
+            <Zap className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] text-amber-300" aria-hidden="true" />
             <span>Hoje</span>
             <span className="opacity-70 text-[11px]">({todayCandidatesNum})</span>
           </button>
@@ -555,7 +557,7 @@ export default function RecruitingDashboard() {
                 : 'bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-700 active:bg-slate-100'
             }`}
           >
-            <i className="fas fa-star text-[10px] text-amber-300"></i>
+            <Star className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px] fill-current text-amber-300" aria-hidden="true" />
             <span>Top (&gt;80)</span>
             <span className="opacity-70 text-[11px]">({topCandidatesNum})</span>
           </button>
@@ -575,14 +577,14 @@ export default function RecruitingDashboard() {
         {/* Loading State */}
         {isLoading ? (
           <div className="text-center py-16 text-slate-400">
-            <i className="fas fa-spinner fa-spin text-3xl mb-3 text-blue-600"></i>
+            <Loader2 className="inline-block shrink-0 align-[-0.125em] h-[30px] w-[30px] animate-spin mb-3 text-blue-600" aria-hidden="true" />
             <p className="text-sm font-semibold text-slate-600">Carregando candidatos...</p>
           </div>
         ) : filteredApplicants.length === 0 ? (
           /* Empty State */
           <div className="bg-white rounded-3xl border border-slate-200/80 p-8 sm:p-12 text-center shadow-2xs my-4">
             <div className="w-16 h-16 bg-slate-100 rounded-2xl flex items-center justify-center mx-auto mb-3 text-slate-400 text-2xl">
-              <i className={`fas ${searchQuery ? 'fa-search' : viewSection === 'new' ? 'fa-inbox' : 'fa-archive'}`}></i>
+              {searchQuery ? <Search className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> : viewSection === 'new' ? <Inbox className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" /> : <Archive className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />}
             </div>
             <h3 className="text-lg font-bold text-slate-900 mb-1">
               {searchQuery ? 'Nenhum lead encontrado' : 'Nenhum candidato nesta fila'}
@@ -655,7 +657,7 @@ export default function RecruitingDashboard() {
                       {/* City, Date and Phone */}
                       <div className="flex items-center gap-2 text-xs text-slate-500 flex-wrap">
                         <span className="flex items-center gap-1 text-slate-600 font-medium">
-                          <i className="fas fa-map-marker-alt text-slate-400 text-[11px]"></i>
+                          <MapPin className="inline-block shrink-0 align-[-0.125em] h-[11px] w-[11px] text-slate-400" aria-hidden="true" />
                           <span className="truncate max-w-[120px]">{app.city || 'Charleston/SC'}</span>
                         </span>
                         <span>&bull;</span>
@@ -691,7 +693,7 @@ export default function RecruitingDashboard() {
                       
                       {/* Experiência */}
                       <div className="bg-slate-50 p-2 rounded-xl flex items-center gap-2 border border-slate-100">
-                        <i className="fas fa-briefcase text-blue-500 text-xs shrink-0"></i>
+                        <Briefcase className="inline-block shrink-0 align-[-0.125em] h-3 w-3 text-blue-500 shrink-0" aria-hidden="true" />
                         <span className="text-slate-700 truncate font-medium">{tVal(app.experience)}</span>
                       </div>
 
@@ -701,7 +703,7 @@ export default function RecruitingDashboard() {
                           ? 'bg-emerald-50/70 border-emerald-100 text-emerald-800' 
                           : 'bg-red-50/70 border-red-100 text-red-700'
                       }`}>
-                        <i className={`fas text-xs shrink-0 ${app.has_transport ? 'fa-car text-emerald-600' : 'fa-ban text-red-500'}`}></i>
+                        {app.has_transport ? <Car className="inline-block shrink-0 align-[-0.125em] h-3 w-3 text-emerald-600" aria-hidden="true" /> : <Ban className="inline-block shrink-0 align-[-0.125em] h-3 w-3 text-red-500" aria-hidden="true" />}
                         <span className="truncate font-medium">{app.has_transport ? 'Carro Próprio' : 'Sem Carro'}</span>
                       </div>
 
@@ -711,13 +713,13 @@ export default function RecruitingDashboard() {
                           ? 'bg-blue-50/60 border-blue-100 text-blue-900' 
                           : 'bg-amber-50/70 border-amber-100 text-amber-800'
                       }`}>
-                        <i className={`fas text-xs shrink-0 ${app.work_auth ? 'fa-id-card text-blue-600' : 'fa-exclamation-triangle text-amber-500'}`}></i>
+                        {app.work_auth ? <IdCard className="inline-block shrink-0 align-[-0.125em] h-3 w-3 text-blue-600" aria-hidden="true" /> : <TriangleAlert className="inline-block shrink-0 align-[-0.125em] h-3 w-3 text-amber-500" aria-hidden="true" />}
                         <span className="truncate font-medium">{app.work_auth ? 'Autorizado EUA' : 'Sem Autorização'}</span>
                       </div>
 
                       {/* Início */}
                       <div className="bg-slate-50 p-2 rounded-xl flex items-center gap-2 border border-slate-100">
-                        <i className="fas fa-calendar-check text-slate-400 text-xs shrink-0"></i>
+                        <CalendarCheck className="inline-block shrink-0 align-[-0.125em] h-3 w-3 text-slate-400 shrink-0" aria-hidden="true" />
                         <span className="text-slate-700 truncate font-medium">{tVal(app.start_date)}</span>
                       </div>
 
@@ -739,7 +741,7 @@ export default function RecruitingDashboard() {
                       onClick={() => setSelectedApplicant(app)}
                       className="flex-1 py-2.5 px-3 bg-white hover:bg-slate-100 active:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm rounded-xl border border-slate-200 transition-colors flex items-center justify-center gap-1.5 touch-manipulation"
                     >
-                      <i className="fas fa-eye text-slate-400 text-xs"></i>
+                      <Eye className="inline-block shrink-0 align-[-0.125em] h-3 w-3 text-slate-400" aria-hidden="true" />
                       <span>Detalhes</span>
                     </button>
 
@@ -750,7 +752,7 @@ export default function RecruitingDashboard() {
                       rel="noopener noreferrer"
                       className="flex-1 py-2.5 px-3 bg-[#25D366] hover:bg-[#1ebd5a] active:scale-98 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-xs shadow-green-600/20 flex items-center justify-center gap-1.5 touch-manipulation"
                     >
-                      <i className="fab fa-whatsapp text-sm"></i>
+                      <WhatsAppIcon className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" />
                       <span>WhatsApp</span>
                     </a>
 
@@ -760,7 +762,7 @@ export default function RecruitingDashboard() {
                       className="w-10 h-10 bg-blue-50 text-blue-600 hover:bg-blue-100 active:scale-95 rounded-xl border border-blue-100 flex items-center justify-center shrink-0 touch-manipulation"
                       title="Ligar para candidato"
                     >
-                      <i className="fas fa-phone-alt text-xs"></i>
+                      <Phone className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />
                     </a>
 
                     {/* Botão Excluir */}
@@ -769,7 +771,7 @@ export default function RecruitingDashboard() {
                       className="w-10 h-10 bg-red-50 text-red-500 hover:bg-red-100 active:scale-95 rounded-xl border border-red-100 flex items-center justify-center shrink-0 touch-manipulation"
                       title="Apagar candidato"
                     >
-                      <i className="fas fa-trash-alt text-xs"></i>
+                      <Trash2 className="inline-block shrink-0 align-[-0.125em] h-3 w-3" aria-hidden="true" />
                     </button>
 
                   </div>
@@ -840,7 +842,7 @@ export default function RecruitingDashboard() {
                 onClick={() => setSelectedApplicant(null)}
                 className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-500 flex items-center justify-center shrink-0 transition-colors touch-manipulation"
               >
-                <i className="fas fa-times text-sm"></i>
+                <X className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
 
@@ -944,7 +946,7 @@ export default function RecruitingDashboard() {
                 href={getTelLink(selectedApplicant.phone)}
                 className="py-3 px-3.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-bold rounded-2xl transition-all flex items-center justify-center gap-2 text-xs sm:text-sm touch-manipulation"
               >
-                <i className="fas fa-phone-alt"></i>
+                <Phone className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
                 <span className="hidden xs:inline">Ligar</span>
               </a>
 
@@ -954,7 +956,7 @@ export default function RecruitingDashboard() {
                 rel="noopener noreferrer"
                 className="flex-1 py-3 px-4 bg-[#25D366] hover:bg-[#1ebd5a] active:scale-98 text-white font-bold text-center rounded-2xl transition-all shadow-md shadow-green-600/20 flex items-center justify-center gap-2 text-xs sm:text-sm touch-manipulation"
               >
-                <i className="fab fa-whatsapp text-lg"></i>
+                <WhatsAppIcon className="inline-block shrink-0 align-[-0.125em] h-[18px] w-[18px]" aria-hidden="true" />
                 <span>Chamar no WhatsApp</span>
               </a>
 
@@ -963,7 +965,7 @@ export default function RecruitingDashboard() {
                 className="w-12 h-12 bg-red-50 hover:bg-red-100 active:scale-95 text-red-500 font-bold rounded-2xl border border-red-100 flex items-center justify-center shrink-0 transition-colors touch-manipulation"
                 title="Apagar este candidato"
               >
-                <i className="fas fa-trash-alt text-sm"></i>
+                <Trash2 className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" />
               </button>
 
             </div>

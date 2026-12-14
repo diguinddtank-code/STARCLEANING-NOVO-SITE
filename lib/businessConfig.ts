@@ -10,9 +10,27 @@ export const BUSINESS_CONFIG = {
   email: "admin@starcleaningsc.com",
   ratingValue: "4.9",
   bestRating: "5",
-  reviewCount: 50,
-  reviewCountDisplay: "50+",
+  // Update both when the Google profile changes (checked 2026-12-14: 4.9, 79 reviews)
+  reviewCount: 79,
+  reviewCountDisplay: "79",
+  reviewsVerifiedOn: "2026-12-14",
   googleMapsShareUrl: "https://share.google/udkA7cxV0VCC39Ag2",
+  // Service-area business: the Google profile shows the service area (Charleston metro), the
+  // street address of the office in Nexton is not public. Keep the same city/ZIP everywhere.
+  office: {
+    neighborhood: "Nexton",
+    locality: "Summerville",
+    region: "SC",
+    postalCode: "29486",
+    country: "US",
+  },
+  // Public profiles. Add Yelp, BBB, Bing Places, Apple Business, Angi, Thumbtack here once they exist.
+  profiles: [
+    "https://share.google/udkA7cxV0VCC39Ag2",
+    "https://www.facebook.com/profile.php?id=100068655907779",
+    "https://instagram.com/star.cleaningsc",
+    "https://nextdoor.com/pages/star-cleaning-sc-charleston-sc",
+  ],
   hours: {
     displayWeekday: "Mon–Fri: 9:00 AM – 5:00 PM",
     displaySaturday: "Sat: 9:00 AM – 3:00 PM",

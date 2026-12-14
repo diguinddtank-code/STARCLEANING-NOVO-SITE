@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight, Phone, Quote } from 'lucide-react';
 
 interface OwnerMessageProps {
   quoteHref?: string;
@@ -25,7 +26,7 @@ const OwnerMessage: React.FC<OwnerMessageProps> = ({ quoteHref = '/#quote' }) =>
             <div className="hidden lg:block absolute -top-8 -right-12 z-20 animate-float pointer-events-none">
                <div className="bg-white text-star-blue p-6 rounded-3xl rounded-bl-none shadow-[0_10px_30px_rgba(0,0,0,0.15)] max-w-[240px] relative border border-gray-100 transform rotate-2 group-hover:rotate-0 transition-transform duration-500">
                   <p className="font-bold text-sm leading-snug italic font-heading">
-                    <i className="fas fa-quote-left text-star-blue mr-2 text-lg"></i>
+                    <Quote className="inline-block shrink-0 align-[-0.125em] h-[18px] w-[18px] fill-current text-star-blue mr-2" aria-hidden="true" />
                     I promise cleaning day will be the best day of the week!
                   </p>
                   {/* Bubble Tail */}
@@ -109,11 +110,11 @@ const OwnerMessage: React.FC<OwnerMessageProps> = ({ quoteHref = '/#quote' }) =>
                     <div className="mt-8 lg:mt-10 flex flex-col sm:flex-row gap-4 lg:gap-5 items-center">
                         <Link href={quoteHref} className="w-full sm:w-auto bg-white hover:bg-blue-50 text-star-blue px-8 py-3.5 lg:py-4 rounded-xl font-black shadow-[0_10px_20px_rgba(0,0,0,0.2)] transform hover:-translate-y-1 transition-all duration-300 flex justify-center items-center gap-3">
                             <span>Get Your Free Quote</span>
-                            <i className="fas fa-arrow-right"></i>
+                            <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em]" aria-hidden="true" />
                         </Link>
                         <a href="tel:+18432979935" className="group flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-white/10 transition">
                              <div className="w-8 h-8 lg:w-10 lg:h-10 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition">
-                                <i className="fas fa-phone text-blue-200 text-sm lg:text-base"></i>
+                                <Phone className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5 lg:h-4 lg:w-4 text-blue-200" aria-hidden="true" />
                              </div>
                              <div className="flex flex-col">
                                  <span className="text-[10px] font-bold opacity-70 uppercase tracking-wider">Call or Text</span>

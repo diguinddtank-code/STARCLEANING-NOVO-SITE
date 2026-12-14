@@ -619,7 +619,7 @@ const BlogPostShowerGlassGrout = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-8 not-prose text-sm">
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
                 <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">
-                  <span>⏱️ Daily (30 Seconds)</span>
+                  <span>Daily (30 Seconds)</span>
                 </h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Squeegee glass after last shower</li>
@@ -631,7 +631,7 @@ const BlogPostShowerGlassGrout = () => {
 
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
                 <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">
-                  <span>🧼 Weekly (10 Minutes)</span>
+                  <span>Weekly (10 Minutes)</span>
                 </h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Mist glass with light maintenance spray</li>
@@ -643,7 +643,7 @@ const BlogPostShowerGlassGrout = () => {
 
               <div className="bg-slate-50 border border-slate-200 p-5 rounded-xl">
                 <h4 className="font-bold text-slate-900 mb-3 pb-2 border-b border-slate-200 flex items-center gap-2">
-                  <span>🛡️ Semi-Annual (1 Hour)</span>
+                  <span>Semi-Annual (1 Hour)</span>
                 </h4>
                 <ul className="space-y-1.5 text-slate-600">
                   <li>&bull; Deep acid descaling soak</li>

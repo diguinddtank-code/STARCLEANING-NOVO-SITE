@@ -1,6 +1,7 @@
 import React from 'react';
 import Motion from '@/components/motion/Motion';
 import { Eyebrow, Title } from './ui';
+import { PAGES_UPDATED, formatDate } from '@/lib/site';
 
 /**
  * Answer-first block: a direct, quotable answer (what search engines and AI assistants lift into
@@ -10,11 +11,12 @@ export default function QuickAnswer({
   question,
   answer,
   facts,
-  updated = 'November 2026',
+  updated = PAGES_UPDATED,
 }: {
   question: string;
   answer: string;
   facts: { label: string; value: string }[];
+  /** ISO date (YYYY-MM-DD) */
   updated?: string;
 }) {
   return (
@@ -24,7 +26,7 @@ export default function QuickAnswer({
           <Eyebrow>The short answer</Eyebrow>
           <Title id="quick-answer" lead={question} />
           <p data-anim="up" className="mt-5 text-sm text-slate-500">
-            Updated {updated} · Written by the Star Cleaning SC team
+            Updated <time dateTime={updated}>{formatDate(updated)}</time> · Written by the Star Cleaning SC team
           </p>
         </div>
         <div className="lg:col-span-7">
