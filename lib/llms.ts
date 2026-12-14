@@ -3,6 +3,7 @@ import { BUSINESS_SUMMARY, FACTS, SITE_URL } from './site';
 import { servicesData, SERVICE_ORDER } from './servicesData';
 import { locationsData, LOCATION_ORDER, inPlace } from './locationsData';
 import { blogIndex } from './blogIndex';
+import { PRICES_PATH, PRICES_UPDATED, PRICE_ANSWER, RECURRING_ROWS, range } from './pricesPage';
 
 /** Text for /llms.txt and /llms-full.txt (llmstxt.org format), built from the same data as the pages. */
 const u = (p: string) => `${SITE_URL}${p === '/' ? '' : p}`;
@@ -17,7 +18,7 @@ const keyFacts = () => `Key facts:
 - Insurance: ${FACTS.insurance}, licensed and bonded. Every team member is background-checked.
 - Guarantee: ${FACTS.guarantee}.
 - Supplies: the team brings all equipment and products (HEPA vacuums, color-coded microfiber, pH-neutral and pet-safe products).
-- Pricing: flat rate by home size (square feet, bedrooms, bathrooms) and type of clean, not by the hour. Free estimate in about a minute at ${u('/quote')}; the team texts or calls back with the exact price.
+- Pricing: flat rate by home size (square feet, bedrooms, bathrooms) and type of clean, not by the hour. Full price tables: ${u(PRICES_PATH)}. Free estimate in about a minute at ${u('/quote')}; the team texts or calls back with the exact price.
 - Hours: ${BUSINESS_CONFIG.hours.displayWeekday}; ${BUSINESS_CONFIG.hours.displaySaturday}; ${BUSINESS_CONFIG.hours.displaySunday} (Eastern Time).
 - Contact: phone and text ${FACTS.phone}, email ${FACTS.email}.`;
 
@@ -56,6 +57,11 @@ ${keyFacts()}
 ${serviceList()}
 - [All services and comparison table](${u('/services')})
 - [Free estimate](${u('/quote')})
+
+## Prices (updated ${PRICES_UPDATED})
+${PRICE_ANSWER}
+Bi-weekly price per visit by home size: ${RECURRING_ROWS.map((r) => `${r.size}: ${range(r.biweekly)}`).join('; ')}.
+- [House cleaning prices in Charleston, SC: every size and type of clean](${u(PRICES_PATH)})
 
 ## Service areas
 ${areaList()}

@@ -493,7 +493,7 @@ const BlogPostHouseCleaningCost = () => {
               <div className="flex items-start gap-3">
                 <Sparkles className="w-5 h-5 text-star-blue shrink-0 mt-0.5" />
                 <div className="text-sm text-slate-700 leading-relaxed">
-                  <strong>Pro Tip:</strong> Rates above include all standard recurring discounts (15% off bi-weekly). At Star Cleaning SC, you get an exact binding dollar quote online with zero guesswork. Check your exact home pricing instantly in our <Link href="/quote" className="text-star-blue font-bold hover:underline">Instant Booking Calculator</Link>.
+                  <strong>Our own prices:</strong> the table above is a Lowcountry average. Star Cleaning SC&apos;s flat rates for every home size (weekly, bi-weekly, monthly, deep and move-in / move-out) are on our <Link href="/house-cleaning-prices-charleston-sc" className="text-star-blue font-bold hover:underline">house cleaning prices page</Link>. For your exact price, use the <Link href="/quote" className="text-star-blue font-bold hover:underline">free quote form</Link>.
                 </div>
               </div>
             </div>

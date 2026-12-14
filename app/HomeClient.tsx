@@ -18,7 +18,8 @@ import ScrollReveal from '../components/ScrollReveal';
 import ServiceAreas from '../components/ServiceAreas';
 import { Phone } from 'lucide-react';
 
-const Home = () => {
+// facts: the server-rendered "At a glance" block (components/HomeFacts), passed in by app/page.tsx
+const Home = ({ facts }: { facts?: React.ReactNode }) => {
   const [prefilledData, setPrefilledData] = useState<any>(null);
 
   const handleStartQuote = (data: any) => {
@@ -65,6 +66,8 @@ const Home = () => {
         <Testimonials />
 
         <Services />
+
+        {facts}
         
         <ScrollReveal direction="up" delay={50}>
           <BeforeAfter />

@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import HomeClient from './HomeClient';
+import HomeFacts from '@/components/HomeFacts';
 import { homeReviews } from '@/data/reviews';
 
 export const metadata: Metadata = {
@@ -83,7 +84,7 @@ const jsonLd = {
 export default function Page() {
   return (
     <>
-      <HomeClient />
+      <HomeClient facts={<HomeFacts />} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { locationsData } from '@/lib/locationsData';
 import { PAGES_UPDATED } from '@/lib/site';
+import { PRICES_PATH, PRICES_UPDATED } from '@/lib/pricesPage';
 
 // Bump this only when you actually edit a page's content — it is used as the
 // lastModified date sent to search engines. Using `new Date()` here would
@@ -62,6 +63,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: PAGES_REWORKED,
       changeFrequency: 'monthly' as const,
       priority: 0.9,
+    },
+    {
+      // Price page: not in the nav (ad visitors fill the form first), but indexed for search and AI answers
+      url: `${baseUrl}${PRICES_PATH}`,
+      lastModified: new Date(PRICES_UPDATED),
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/blog`,

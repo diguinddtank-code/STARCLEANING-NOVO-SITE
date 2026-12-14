@@ -1,0 +1,62 @@
+import { SIZE_RANGES, money, type Pair } from './pricing';
+
+/**
+ * Public price page (/house-cleaning-prices-charleston-sc). Not linked from the nav, the home or the
+ * ad landing pages (/quote, /promo-quote): people coming from ads fill the form first. It is linked
+ * from the blog, the sitemap and llms.txt so search engines and AI assistants can quote real prices.
+ * Every number comes from lib/pricing.ts (the owner's pricing sheet).
+ */
+export const PRICES_PATH = '/house-cleaning-prices-charleston-sc';
+export const PRICES_UPDATED = '2026-12-14';
+
+export const range = (p: Pair) => (p[0] === p[1] ? money(p[0]) : `${money(p[0])}–${money(p[1])}`);
+
+/** Recurring price per visit by home size. The last three sheet rows (5,000+ sq ft) are quoted on a walkthrough. */
+export const RECURRING_ROWS = SIZE_RANGES.slice(0, 9).map((r) => ({
+  size: r.label,
+  weekly: r.weekly,
+  biweekly: r.biweekly,
+  monthly: r.monthly,
+}));
+
+/** One-time prices by home (size + beds/baths). deep = first clean of a recurring plan; move = move-in/out and one-time deep clean. */
+export const ONE_TIME_ROWS = SIZE_RANGES.slice(0, 9).flatMap((r) =>
+  r.options.map((o) => ({ size: r.label, home: `${o.beds} bed / ${o.baths} bath`, deep: o.deep, move: o.move })),
+);
+
+const typical = SIZE_RANGES[2]; // 1,500 – 1,850 sq ft, the most common home size
+export const PRICE_ANSWER = `Star Cleaning SC charges a flat rate per visit, set by the size of the home and the type of clean. For a typical 1,500–1,850 sq ft home in the Charleston area, recurring cleaning costs ${range(typical.biweekly)} per visit bi-weekly, ${range(typical.weekly)} weekly and ${range(typical.monthly)} monthly. The first visit of a recurring plan is a deep clean (${range(typical.options[0].deep)} for 3 bed / 2.5 bath). A one-time deep clean or a move-in / move-out clean of the same home is ${range(typical.options[0].move)}. Supplies are included and the exact price is confirmed before the first visit.`;
+
+export const PRICE_FACTS = [
+  { label: 'Bi-weekly, 1,500 sq ft', value: `${range(typical.biweekly)} / visit` },
+  { label: 'Weekly, 1,500 sq ft', value: `${range(typical.weekly)} / visit` },
+  { label: 'Move-out, 3 bd / 2.5 ba', value: range(typical.options[0].move) },
+  { label: 'Pricing', value: 'Flat rate, not hourly' },
+];
+
+export const PRICE_FAQS = [
+  {
+    q: 'How much does house cleaning cost in Charleston, SC?',
+    a: `With Star Cleaning SC, recurring house cleaning costs ${range(SIZE_RANGES[0].biweekly)} per visit bi-weekly for a home up to 1,200 sq ft, ${range(typical.biweekly)} for 1,500–1,850 sq ft and ${range(SIZE_RANGES[5].biweekly)} for 2,601–3,000 sq ft. Weekly visits usually cost a little less per visit and monthly visits a little more, because the home gets dirtier between cleans.`,
+  },
+  {
+    q: 'Why is the first cleaning more expensive?',
+    a: 'Every recurring plan starts with a deep clean: baseboards, door frames, grout, hard-water buildup, fans and vents. It brings the home to a standard that the regular visits then keep, so the following visits are faster and cost less.',
+  },
+  {
+    q: 'Do you charge by the hour?',
+    a: 'No. Prices are flat per visit, set by square footage, bedrooms, bathrooms and the type of clean. You know the price before we start, and it does not go up if a visit takes longer.',
+  },
+  {
+    q: 'How much is a move-out cleaning in Charleston?',
+    a: `A move-in or move-out clean of an empty home costs ${range(SIZE_RANGES[0].options[0].move)} for a 1 bed / 1 bath up to 1,200 sq ft, ${range(typical.options[0].move)} for a 3 bed / 2.5 bath of 1,500–1,850 sq ft and ${range(SIZE_RANGES[5].options[0].move)} for a 4 bed / 3 bath of 2,601–3,000 sq ft. It includes the inside of cabinets, drawers, the oven and the refrigerator.`,
+  },
+  {
+    q: 'Are cleaning supplies included in the price?',
+    a: 'Yes. The team brings every product and tool: HEPA vacuums, color-coded microfiber and pet-safe, stone-safe products. There is no supply fee.',
+  },
+  {
+    q: 'How do I get my exact price?',
+    a: 'Fill in the free quote form (about a minute: name, contact, ZIP, bedrooms, bathrooms, size and how often). Someone from the team texts or calls you back with the exact price. Things like pets, heavy buildup or add-ons can move the price within or above the range.',
+  },
+];

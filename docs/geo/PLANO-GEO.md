@@ -107,6 +107,10 @@ Respostas (2026-12-14):
 
 ### Fase 2: conteúdo no site (eu faço, em partes)
 
+Status 2026-12-14:
+- 2.1 pronto: a página de preços ficou em /house-cleaning-prices-charleston-sc, fora do menu, da home, do /quote e do /promo-quote. Os links para ela estão no post de custo, no sitemap e no llms.txt.
+- 2.2 pronto: a home ganhou o bloco "At a glance", sem preço.
+
 1. **Página /pricing**: tabela de preços por tamanho e serviço (recorrente semanal/quinzenal/mensal, deep, move in/out), o que muda o preço e o que está incluído. Frase-resposta no topo: "A bi-weekly cleaning for a 1,500 sq ft home in Charleston costs $150-$165 with Star Cleaning SC."
 2. **Home**: bloco factual curto logo após o hero (quem somos, onde, a partir de quanto, nota no Google, seguro, garantia), sem perder o tom atual.
 3. **Páginas de serviço**: resposta no topo, tabela do que está incluído, quanto tempo leva, faixa de preço, FAQ e data de atualização.
