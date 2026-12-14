@@ -25,6 +25,14 @@ const BlogIndex = () => {
   };
   const posts = [
     {
+      title: "How to Choose a House Cleaning Company in Charleston SC: 10 Questions to Ask",
+      slug: "how-to-choose-house-cleaning-company-charleston-sc",
+      excerpt: "Insurance, background checks, same team, flat rate vs hourly, the written checklist, the guarantee and reviews: the 10 questions to ask before you hire, and the red flags to walk away from.",
+      date: "December 14, 2026",
+      category: "Hiring Guide",
+      image: "/images/clean-living-room.jpg"
+    },
+    {
       title: "How to Clean Your House Before Selling in Charleston SC (Listing-Ready Checklist)",
       slug: "how-to-clean-house-before-selling-checklist-charleston-sc",
       excerpt: "The 3 cleans of a home sale, when to deep clean before listing photos, what Lowcountry buyers notice first, a room-by-room checklist, and real 2026 deep clean vs. move-out clean prices.",

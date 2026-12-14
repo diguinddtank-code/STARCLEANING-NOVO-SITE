@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { Metadata } from 'next';
 import { 
   CheckCircle2, 
+  X,
   Star, 
   Clock, 
   Sparkles, 
@@ -25,13 +26,13 @@ import {
 
 export const metadata: Metadata = {
   title: "How Much Does House Cleaning Cost in Charleston, SC? 2026 Pricing Guide",
-  description: "Complete 2026 pricing guide for house cleaning in Charleston, SC. Compare average rates by square footage, flat-rate vs hourly costs, recurring discounts, and hidden fees to avoid.",
+  description: "Complete 2026 pricing guide for house cleaning in Charleston, SC. Compare average rates by square footage, flat-rate vs hourly costs, weekly vs bi-weekly vs monthly prices, and hidden fees to avoid.",
   alternates: {
     canonical: "https://www.starcleaningsc.com/blog/how-much-does-house-cleaning-cost-in-charleston-sc",
   },
   openGraph: {
     title: "How Much Does House Cleaning Cost in Charleston, SC? 2026 Guide | Star Cleaning SC",
-    description: "Honest, transparent pricing breakdown for Charleston, Mount Pleasant, and Summerville homeowners. Compare square footage rates, recurring discounts, and flat-rate vs. hourly billing.",
+    description: "Honest, transparent pricing breakdown for Charleston, Mount Pleasant, and Summerville homeowners. Compare square footage rates, recurring visit prices, and flat-rate vs. hourly billing.",
     url: "https://www.starcleaningsc.com/blog/how-much-does-house-cleaning-cost-in-charleston-sc",
     siteName: "Star Cleaning SC",
     images: [
@@ -73,8 +74,8 @@ const BlogPostHouseCleaningCost = () => {
       }
     },
     "datePublished": "2026-10-07",
-    "dateModified": "2026-10-07",
-    "description": "Comprehensive 2026 cost guide for house cleaning in Charleston, Summerville, and Mount Pleasant, SC. Learn average costs by square foot, flat-rate vs. hourly billing, add-on pricing, and recurring discounts.",
+    "dateModified": "2026-12-14",
+    "description": "Comprehensive 2026 cost guide for house cleaning in Charleston, Summerville, and Mount Pleasant, SC. Learn average costs by square foot, flat-rate vs. hourly billing, add-on pricing, and weekly vs bi-weekly vs monthly prices.",
     "url": "https://www.starcleaningsc.com/blog/how-much-does-house-cleaning-cost-in-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/how-much-does-house-cleaning-cost-in-charleston-sc",
     "keywords": "how much does house cleaning cost charleston sc, house cleaning prices charleston, maid service cost mount pleasant, deep cleaning cost summerville sc, flat rate house cleaning charleston, biweekly cleaning cost",
@@ -103,7 +104,7 @@ const BlogPostHouseCleaningCost = () => {
       { "@type": "HowToSupply", "name": "Bathroom and bedroom count" }
     ],
     "tool": [
-      { "@type": "HowToTool", "name": "Star Cleaning SC Online Instant Quote Tool" }
+      { "@type": "HowToTool", "name": "Star Cleaning SC free quote form" }
     ],
     "step": [
       {
@@ -120,8 +121,8 @@ const BlogPostHouseCleaningCost = () => {
       },
       {
         "@type": "HowToStep",
-        "name": "Step 3: Select Your Service Frequency to Unlock Recurring Discounts",
-        "text": "Choose weekly (20% off), bi-weekly (15% off), or monthly (10% off) to lower your ongoing cost per clean.",
+        "name": "Step 3: Select Your Service Frequency",
+        "text": "Choose weekly, bi-weekly, or monthly. Each visit is a flat rate: weekly is the lowest price per visit, bi-weekly sits in the middle, and monthly is the highest because more buildup collects between visits. No contract is required.",
         "position": 3
       },
       {
@@ -261,7 +262,7 @@ const BlogPostHouseCleaningCost = () => {
               <span className="hidden sm:inline text-slate-300">•</span>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-slate-400" />
-                <span>October 7, 2026</span>
+                <span>Updated <time dateTime="2026-12-14">December 14, 2026</time></span>
               </div>
               <span className="hidden sm:inline text-slate-300">•</span>
               <div className="flex items-center gap-1.5">
@@ -323,7 +324,7 @@ const BlogPostHouseCleaningCost = () => {
               <li>
                 <a href="#recurring-savings" className="hover:text-star-blue transition-colors flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-star-blue shrink-0" />
-                  <span>How Recurring Discounts Save Up to 20%</span>
+                  <span>How Recurring Schedules Lower Your Per-Visit Price</span>
                 </a>
               </li>
               <li>
@@ -364,7 +365,7 @@ const BlogPostHouseCleaningCost = () => {
                   <div className="bg-white/80 p-3.5 rounded-xl border border-emerald-200">
                     <span className="font-extrabold text-emerald-900 block mb-1">Standard Recurring</span>
                     <span className="text-emerald-700 font-extrabold text-base block">$155 – $195</span>
-                    <p className="text-slate-600 mt-1">Per clean on a bi-weekly schedule with recurring discounts applied.</p>
+                    <p className="text-slate-600 mt-1">Per clean on a bi-weekly schedule, at a flat rate per visit.</p>
                   </div>
                   <div className="bg-white/80 p-3.5 rounded-xl border border-emerald-200">
                     <span className="font-extrabold text-emerald-900 block mb-1">Initial Deep Clean</span>
@@ -518,15 +519,15 @@ const BlogPostHouseCleaningCost = () => {
                 </div>
                 <ul className="space-y-3 text-sm text-slate-600">
                   <li className="flex items-start gap-2">
-                    <span className="text-rose-500 font-bold">✕</span>
+                    <X className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                     <span><strong>You bear 100% of the risk:</strong> If the cleaner moves slowly, answers phone calls, or takes smoke breaks, your bill increases.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-rose-500 font-bold">✕</span>
+                    <X className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                     <span><strong>Unfinished work:</strong> If you set a 3-hour budget cap, cleaners stop mid-job when the timer rings, leaving floors unmopped or showers half-scrubbed.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-rose-500 font-bold">✕</span>
+                    <X className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
                     <span><strong>Surprise invoices:</strong> An estimate of &ldquo;3 to 4 hours&rdquo; easily turns into 6 hours on the day of service, turning a $150 expectation into a $300 charge.</span>
                   </li>
                 </ul>
@@ -539,15 +540,15 @@ const BlogPostHouseCleaningCost = () => {
                 </div>
                 <ul className="space-y-3 text-sm text-slate-700">
                   <li className="flex items-start gap-2">
-                    <span className="text-emerald-600 font-bold">✓</span>
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <span><strong>100% predictable budgeting:</strong> You know the exact total down to the cent before our team even steps foot in your door.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-emerald-600 font-bold">✓</span>
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <span><strong>Guaranteed scope of work:</strong> Our team stays until every item on our 50-point checklist is completed to perfection, regardless of how long it takes.</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-emerald-600 font-bold">✓</span>
+                    <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <span><strong>No clock-watching:</strong> Cleaners are incentivized by quality, thoroughness, and customer satisfaction—not stretching out the clock.</span>
                   </li>
                 </ul>
@@ -623,20 +624,20 @@ const BlogPostHouseCleaningCost = () => {
           <section id="recurring-savings" className="mb-14 scroll-mt-24">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4 flex items-center gap-3">
               <span className="w-8 h-8 rounded-full bg-blue-100 text-star-blue flex items-center justify-center text-sm font-bold">5</span>
-              <span>How Recurring Schedules Save You Up to 20%</span>
+              <span>How Recurring Schedules Lower Your Per-Visit Price</span>
             </h2>
 
             <p className="text-slate-700 leading-relaxed text-base sm:text-lg mb-6">
-              Booking cleanings as irregular &ldquo;one-offs&rdquo; is the most expensive way to hire cleaners because the team must perform a heavy reset every time. Committing to a recurring maintenance cadence unlocks significant volume discounts:
+              Booking cleanings as irregular &ldquo;one-offs&rdquo; is the most expensive way to hire cleaners because the team must perform a heavy reset every time. On a recurring schedule, each visit is a flat rate with no contract: weekly is the lowest price per visit, bi-weekly sits in the middle, and monthly is the highest because more buildup collects between visits. Star Cleaning SC per-visit prices for a typical 1,500&ndash;1,850 sq ft home:
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
               <div className="bg-white border border-blue-200 rounded-3xl p-6 text-center shadow-xs">
                 <div className="inline-block px-3 py-1 rounded-full bg-blue-100 text-star-blue text-xs font-bold mb-3">
-                  Maximum Discount
+                  Lowest Per-Visit Price
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-1">Weekly Cleaning</h3>
-                <div className="text-3xl font-black text-star-blue mb-2">20% OFF</div>
+                <div className="text-3xl font-black text-star-blue mb-2">$150 – $165</div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Lowest rate per clean. Perfect for large families and busy professionals who want 100% chore-free weekends.
                 </p>
@@ -647,7 +648,7 @@ const BlogPostHouseCleaningCost = () => {
                   #1 Best Value (78% of Clients)
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-1">Bi-Weekly Cleaning</h3>
-                <div className="text-3xl font-black text-emerald-700 mb-2">15% OFF</div>
+                <div className="text-3xl font-black text-emerald-700 mb-2">$165 – $195</div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   The Lowcountry gold standard. Keeps bathrooms, kitchens, and floors pristine before soap scum or grease hardens.
                 </p>
@@ -658,7 +659,7 @@ const BlogPostHouseCleaningCost = () => {
                   Monthly Reset
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-1">Monthly Cleaning</h3>
-                <div className="text-3xl font-black text-slate-800 mb-2">10% OFF</div>
+                <div className="text-3xl font-black text-slate-800 mb-2">$211 – $228</div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Ideal for single occupants, frequent travelers, or low-traffic secondary vacation homes.
                 </p>
@@ -671,14 +672,14 @@ const BlogPostHouseCleaningCost = () => {
                   Get Your Transparent Flat-Rate Quote
                 </h3>
                 <p className="text-slate-300 text-sm max-w-xl">
-                  Select your home size and instantly see your weekly, bi-weekly, or monthly price. No waiting, no phone calls, and no high-pressure sales reps.
+                  Fill in the free quote form in about a minute and our team texts or calls you back with your exact weekly, bi-weekly, or monthly price. No high-pressure sales reps.
                 </p>
               </div>
               <Link
                 href="/quote"
                 className="shrink-0 inline-flex items-center gap-2 bg-star-gold hover:bg-yellow-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition-transform active:scale-95"
               >
-                <span>Calculate Your Instant Quote</span>
+                <span>Get a Free Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -799,10 +800,10 @@ const BlogPostHouseCleaningCost = () => {
 
               <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
                 <h3 className="font-bold text-slate-900 text-base sm:text-lg mb-2">
-                  Do I have to sign a long-term contract to get recurring discounts?
+                  Do I have to sign a long-term contract for recurring cleaning?
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  No! Star Cleaning SC does not believe in locking clients into rigid contracts. You receive full recurring discounts (up to 20% off) with zero commitments. You can pause, reschedule, or cancel anytime with simple 48 hours notice.
+                  No! Star Cleaning SC does not believe in locking clients into rigid contracts. Recurring plans are a flat rate per visit with zero commitments. You can pause, reschedule, or cancel anytime with simple 48 hours notice.
                 </p>
               </div>
 
@@ -897,14 +898,14 @@ const BlogPostHouseCleaningCost = () => {
                 Ready to Know Your Exact Home Cleaning Rate?
               </h2>
               <p className="text-blue-100 text-sm sm:text-base leading-relaxed mb-8">
-                Join hundreds of satisfied homeowners across Charleston, Summerville, and Mount Pleasant. Get an instant, customized flat-rate estimate online in under 60 seconds with zero sales pressure.
+                Join hundreds of satisfied homeowners across Charleston, Summerville, and Mount Pleasant. Fill in the free quote form in about a minute and our team texts or calls you back with your exact flat-rate price, with zero sales pressure.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
                   href="/quote"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-star-gold hover:bg-yellow-400 text-slate-950 font-extrabold text-base px-8 py-4 rounded-2xl shadow-xl transition-transform active:scale-95"
                 >
-                  <span>Calculate Your Instant Quote</span>
+                  <span>Get a Free Quote</span>
                   <ArrowRight className="w-5 h-5" />
                 </Link>
                 <a

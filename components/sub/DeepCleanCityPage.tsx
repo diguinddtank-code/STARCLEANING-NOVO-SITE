@@ -7,9 +7,6 @@ import Ticker from './Ticker';
 import QuickAnswer from './QuickAnswer';
 import LocalStory from './LocalStory';
 import RoomChecklist from './RoomChecklist';
-import ScrubStatement from './ScrubStatement';
-import CompareTable from './CompareTable';
-import Steps from './Steps';
 import ReviewWall from './ReviewWall';
 import Faq from './Faq';
 import LinkHub from './LinkHub';
@@ -46,6 +43,8 @@ export function deepCityMetadata(slug: string): Metadata {
   };
 }
 
+// The generic deep-clean sections (statement, compare table, steps) live on /services/deep-cleaning only,
+// so the eight city pages stay mostly local content instead of near-copies of each other.
 export default function DeepCleanCityPage({ slug }: { slug: string }) {
   const l = locationsData[slug];
   const idx = LOCATION_ORDER.indexOf(slug);
@@ -58,7 +57,8 @@ export default function DeepCleanCityPage({ slug }: { slug: string }) {
   ];
   const review = homeReviews.find((r) => r.author === 'Amanda Weatherford');
   const answer = `A deep clean ${where} is a one-time, top-to-bottom reset of your home. It includes everything in a regular clean plus hand-wiped baseboards, door frames and sills, scrubbed grout, hard-water and soap-scum removal, ceiling fans, vents and blinds, and cleaning under light furniture. For ${l.name} homes we add: ${l.checklistExtra.deep.toLowerCase()}. It usually takes two to three times longer than a regular visit.`;
-  const faqs = [...deep.faqs.slice(0, 4), ...l.faqs.filter((f) => /deep|historic|pollen|sand|salt|clay|stone|mildew|construction|humid/i.test(f.q)).slice(0, 2)];
+  const localFaqs = l.faqs.filter((f) => /deep|historic|pollen|sand|salt|clay|stone|mildew|construction|humid/i.test(f.q));
+  const faqs = [...localFaqs.slice(0, 3), ...deep.faqs.slice(0, Math.max(2, 5 - localFaqs.length))];
 
   const schema = jsonLd([
     webPageSchema({ path, name: titles(slug).title, description: titles(slug).description, image: deep.heroImage.src, about: [cityAreaServed(l)] }),
@@ -112,10 +112,7 @@ export default function DeepCleanCityPage({ slug }: { slug: string }) {
           extra={l.checklistExtra.deep}
           notIncluded={deep.notIncluded}
         />
-        <ScrubStatement text={deep.statement} />
-        <CompareTable highlight={1} />
-        <Steps steps={deep.steps} />
-        <ReviewWall authors={deep.reviewAuthors} />
+        <ReviewWall count={5} start={idx * 3} />
         <Faq faqs={faqs} title="Deep cleaning" accent={`${where}.`} />
         <LinkHub
           title="Deep cleaning"

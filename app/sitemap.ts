@@ -72,6 +72,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/reviews`,
+      lastModified: new Date('2026-12-14'),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/blog`,
       lastModified: CONTENT_LAST_MODIFIED,
       changeFrequency: 'weekly' as const,
@@ -143,6 +149,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Blog posts
   const blogPosts = [
+    'how-to-choose-house-cleaning-company-charleston-sc',
     'how-to-clean-house-before-selling-checklist-charleston-sc',
     'how-to-clean-plantation-shutters-baseboards-charleston-sc',
     'how-to-clean-granite-quartz-marble-countertops-charleston-sc',
@@ -173,7 +180,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogRoutes = blogPosts.map((slug) => ({
     url: `${baseUrl}/blog/${slug}`,
-    lastModified: CONTENT_LAST_MODIFIED,
+    // Every post was reviewed on this date (short answer, visible updated date, facts and price links)
+    lastModified: new Date('2026-12-14'),
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }));

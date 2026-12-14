@@ -73,7 +73,7 @@ const BlogPostShowerGlassGrout = () => {
       }
     },
     "datePublished": "2026-09-30",
-    "dateModified": "2026-09-30",
+    "dateModified": "2026-12-14",
     "description": "Learn how to dissolve stubborn calcium deposits from glass shower doors and eradicate recurring black mildew from bathroom tile grout with this comprehensive wikiHow-style guide tailored for Charleston and Summerville, SC homeowners.",
     "url": "https://www.starcleaningsc.com/blog/how-to-remove-hard-water-stains-shower-glass-grout-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/how-to-remove-hard-water-stains-shower-glass-grout-charleston-sc",
@@ -204,7 +204,7 @@ const BlogPostShowerGlassGrout = () => {
         "name": "How much does professional bathroom deep cleaning cost in Charleston & Summerville, SC?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A comprehensive primary bathroom restoration—including glass descaling, grout scrub, tile sanitization, and chrome polishing—typically costs between $120 and $220 as a standalone service, or is included in a whole-home residential deep clean starting at $280 to $480."
+          "text": "A comprehensive primary bathroom restoration—including glass descaling, grout scrub, tile sanitization, and chrome polishing—typically costs between $120 and $220 as a standalone service. At Star Cleaning SC it is included in a whole-home deep clean, priced at a flat rate by home size: for a typical 1,500–1,850 sq ft home, the first deep clean of a recurring plan is $356–$375 and a one-time deep clean is $508–$525."
         }
       }
     ]
@@ -251,7 +251,7 @@ const BlogPostShowerGlassGrout = () => {
               <span className="text-slate-500 text-xs sm:text-sm flex items-center">
                 <Clock className="w-4 h-4 mr-1.5 text-slate-400" /> 8 min read
               </span>
-              <span className="text-slate-400 text-xs sm:text-sm">&bull; Published September 30, 2026</span>
+              <span className="text-slate-400 text-xs sm:text-sm">&bull; Updated <time dateTime="2026-12-14">December 14, 2026</time></span>
             </div>
             
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-medium text-slate-900 mb-6 leading-tight tracking-tight">
@@ -284,6 +284,14 @@ const BlogPostShowerGlassGrout = () => {
               className="object-cover"
               referrerPolicy="no-referrer"
             />
+          </div>
+
+          {/* Short Answer */}
+          <div className="bg-cyan-50 border-l-4 border-cyan-600 p-5 rounded-r-xl mb-10">
+            <h2 className="text-base font-bold text-slate-900 mb-1">Short answer</h2>
+            <p className="text-sm text-slate-700 leading-relaxed">
+              Household vinegar is too weak for coastal South Carolina scale: spray a citric or sulfamic acid descaler on the glass, let it dwell 15 minutes, then scrub with a white non-scratch pad (never green pads or a dry razor blade). For grout, let a baking soda and 3% hydrogen peroxide paste bubble for 20 minutes before brushing, rinse with cold water, squeegee dry, and finish with a hydrophobic glass sealant and a penetrating grout sealer so the stains do not come back.
+            </p>
           </div>
 
           {/* Content Body */}
@@ -710,7 +718,7 @@ const BlogPostShowerGlassGrout = () => {
               <div className="border-b border-slate-200 pb-5">
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">How much does professional bathroom deep cleaning cost in Charleston &amp; Summerville, SC?</h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  A comprehensive primary bathroom restoration—including glass descaling, grout scrub, tile sanitization, and chrome polishing—typically costs between $120 and $220 as a standalone service, or is included in a whole-home residential deep clean starting at $280 to $480.
+                  A comprehensive primary bathroom restoration—including glass descaling, grout scrub, tile sanitization, and chrome polishing—typically costs between $120 and $220 as a standalone service. At Star Cleaning SC it is included in a whole-home deep clean, priced at a flat rate by home size: for a typical 1,500–1,850 sq ft home, the first deep clean of a recurring plan is $356–$375 and a one-time deep clean is $508–$525. See <Link href="/house-cleaning-prices-charleston-sc" className="underline font-semibold">our flat-rate prices by home size</Link>.
                 </p>
               </div>
             </div>
@@ -732,7 +740,7 @@ const BlogPostShowerGlassGrout = () => {
                     href="/quote"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-8 py-3.5 rounded-xl transition-all shadow-md text-sm sm:text-base"
                   >
-                    <span>Get Instant Bathroom Clean Quote</span>
+                    <span>Get a Free Bathroom Clean Quote</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a

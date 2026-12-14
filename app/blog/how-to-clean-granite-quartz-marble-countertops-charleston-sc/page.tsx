@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'article',
     publishedTime: '2026-11-16T09:00:00.000Z',
-    modifiedTime: '2026-11-16T09:00:00.000Z',
+    modifiedTime: '2026-12-14T09:00:00.000Z',
     authors: ['Star Cleaning Operations Team'],
   },
   twitter: {
@@ -72,7 +72,6 @@ export const metadata: Metadata = {
 };
 
 export default function StoneCountertopGuidePage() {
-  const publishDate = 'November 16, 2026';
   const readTime = '8 min read';
 
   const schemaJson = {
@@ -95,7 +94,7 @@ export default function StoneCountertopGuidePage() {
         image:
           'https://www.starcleaningsc.com/images/blog/how-to-clean-granite-quartz-marble-countertops-charleston-sc.jpg',
         datePublished: '2026-11-16T09:00:00.000Z',
-        dateModified: '2026-11-16T09:00:00.000Z',
+        dateModified: '2026-12-14T09:00:00.000Z',
         inLanguage: 'en-US',
         mainEntityOfPage:
           'https://www.starcleaningsc.com/blog/how-to-clean-granite-quartz-marble-countertops-charleston-sc',
@@ -254,7 +253,10 @@ export default function StoneCountertopGuidePage() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 border-y border-slate-200 py-3.5">
             <span className="flex items-center gap-1.5 font-medium text-slate-700">
               <Calendar className="w-4 h-4 text-star-blue" />
-              {publishDate}
+              <span>
+                Updated <time dateTime="2026-12-14">December 14, 2026</time> &middot; By the Star
+                Cleaning SC team
+              </span>
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1.5">
@@ -697,14 +699,14 @@ export default function StoneCountertopGuidePage() {
                   <p className="text-sm text-slate-600 leading-relaxed">
                     100%. Whether you own an antebellum home Downtown or a modern kitchen in Mount
                     Pleasant, we match our chemistry to your exact finishes—never using steam mops
-                    on heart-pine or acids on marble. Check out our{' '}
+                    on heart-pine or acids on marble.{' '}
                     <Link
                       href="/promo-quote"
                       className="text-star-blue font-bold hover:underline"
                     >
-                      20% OFF Thanksgiving Special (Code: THANKS)
+                      Request your free quote
                     </Link>{' '}
-                    before holiday slots fill up!
+                    and tell us about your finishes.
                   </p>
                 </div>
               </div>
@@ -747,7 +749,7 @@ export default function StoneCountertopGuidePage() {
             <div className="p-8 rounded-3xl bg-gradient-to-br from-star-dark to-slate-900 text-white text-center space-y-5">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-yellow-300 text-xs font-bold uppercase tracking-wider border border-amber-400/30">
                 <Gift className="w-3.5 h-3.5 text-yellow-300" />
-                Surface-Safe Precision &bull; 20% Off Thanksgiving Clean
+                Surface-Safe Precision &bull; Free Quote
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight">
                 Trust Your Stonework &amp; Kitchen to Charleston&apos;s Surface-Safe Pros.
@@ -761,7 +763,7 @@ export default function StoneCountertopGuidePage() {
                   href="/promo-quote"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 text-sm"
                 >
-                  Claim 20% Off Holiday Clean <ArrowRight className="w-4 h-4" />
+                  Get a Free Quote <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="tel:+18432979935"

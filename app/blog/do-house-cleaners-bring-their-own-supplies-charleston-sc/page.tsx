@@ -73,7 +73,7 @@ const BlogPostCleanerSupplies = () => {
       }
     },
     "datePublished": "2026-10-16",
-    "dateModified": "2026-10-16",
+    "dateModified": "2026-12-14",
     "description": "Comprehensive guide answering if house cleaners bring their own equipment in Charleston, SC. Explore commercial HEPA vacuums, color-coded microfiber cloths, pH-neutral stone cleaners, and items homeowners provide.",
     "url": "https://www.starcleaningsc.com/blog/do-house-cleaners-bring-their-own-supplies-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/do-house-cleaners-bring-their-own-supplies-charleston-sc",
@@ -246,7 +246,7 @@ const BlogPostCleanerSupplies = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-slate-400" />
-                <span>Updated October 16, 2026</span>
+                <span>Updated <time dateTime="2026-12-14">December 14, 2026</time></span>
               </div>
               <div className="flex items-center gap-1.5 text-emerald-600 font-medium ml-auto">
                 <ShieldCheck className="w-4 h-4" />
@@ -275,7 +275,7 @@ const BlogPostCleanerSupplies = () => {
           <div className="bg-gradient-to-br from-blue-50/80 via-white to-blue-50/50 rounded-2xl p-6 sm:p-8 border border-blue-200 shadow-sm mb-12">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-9 h-9 rounded-xl bg-star-blue text-white flex items-center justify-center font-bold text-lg shadow-sm">
-                ✓
+                <Check className="w-5 h-5" />
               </div>
               <div>
                 <h2 className="text-lg sm:text-xl font-bold text-slate-900">
@@ -738,7 +738,7 @@ const BlogPostCleanerSupplies = () => {
                   href="/quote"
                   className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-star-blue hover:bg-blue-600 text-white font-semibold shadow-lg shadow-star-blue/30 transition-all text-base"
                 >
-                  Get Instant Online Price &rarr;
+                  Get a Free Quote &rarr;
                 </Link>
                 <a
                   href="tel:8432979935"
@@ -812,7 +812,7 @@ const BlogPostCleanerSupplies = () => {
                   How Much Does House Cleaning Cost in Charleston? (2026 Guide)
                 </h4>
                 <p className="text-xs text-slate-500 line-clamp-2">
-                  Compare rates by square footage, flat-rate vs hourly billing, and recurring savings up to 20%.
+                  Compare rates by square footage, flat-rate vs hourly billing, and how visit frequency changes the per-visit price.
                 </p>
               </Link>
             </div>

@@ -77,7 +77,7 @@ const BlogPostTippingGuide = () => {
       }
     },
     "datePublished": "2026-10-14",
-    "dateModified": "2026-10-14",
+    "dateModified": "2026-12-14",
     "description": "The definitive homeowner etiquette guide to tipping house cleaners in Charleston, Summerville, and Mount Pleasant. How much to tip for standard vs. deep cleans, company vs. independent cleaners, holiday bonuses, and non-cash alternatives.",
     "url": "https://www.starcleaningsc.com/blog/do-you-tip-house-cleaners-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/do-you-tip-house-cleaners-charleston-sc",
@@ -250,7 +250,7 @@ const BlogPostTippingGuide = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Calendar className="w-4 h-4 text-slate-400" />
-                <span>Updated October 14, 2026</span>
+                <span>Updated <time dateTime="2026-12-14">December 14, 2026</time></span>
               </div>
               <div className="flex items-center gap-1.5 text-emerald-600 font-medium ml-auto">
                 <ShieldCheck className="w-4 h-4" />
@@ -769,14 +769,17 @@ const BlogPostTippingGuide = () => {
                 Experience the 5-Star Clean Lowcountry Families Trust
               </h2>
               <p className="text-slate-300 text-base leading-relaxed mb-8">
-                No hidden charges, no awkward tipping pressure, and 100% transparent flat-rate pricing. Whether you need a comprehensive deep clean or relaxing bi-weekly service in Charleston, Mount Pleasant, or Summerville, getting your personalized quote takes less than 60 seconds.
+                No hidden charges, no awkward tipping pressure, and 100% transparent{' '}
+                <Link href="/house-cleaning-prices-charleston-sc" className="text-white underline font-medium">
+                  flat-rate pricing
+                </Link>. Whether you need a comprehensive deep clean or relaxing bi-weekly service in Charleston, Mount Pleasant, or Summerville, fill in the free quote form in about a minute and our team texts or calls you back with your exact price.
               </p>
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <Link
                   href="/quote"
                   className="inline-flex items-center justify-center px-8 py-4 rounded-xl bg-star-blue hover:bg-blue-600 text-white font-semibold shadow-lg shadow-star-blue/30 transition-all text-base"
                 >
-                  Get Your Instant Online Quote &rarr;
+                  Get a Free Quote &rarr;
                 </Link>
                 <a
                   href="tel:8432979935"
@@ -805,7 +808,7 @@ const BlogPostTippingGuide = () => {
                   How Much Does House Cleaning Cost in Charleston? (2026 Guide)
                 </h4>
                 <p className="text-xs text-slate-500 line-clamp-2">
-                  Compare rates by square footage, flat-rate vs hourly billing, and recurring savings up to 20%.
+                  Compare rates by square footage, flat-rate vs hourly billing, and how visit frequency changes the per-visit price.
                 </p>
               </Link>
 

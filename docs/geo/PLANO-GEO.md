@@ -110,6 +110,15 @@ Respostas (2026-12-14):
 Status 2026-12-14:
 - 2.1 pronto: a página de preços ficou em /house-cleaning-prices-charleston-sc, fora do menu, da home, do /quote e do /promo-quote. Os links para ela estão no post de custo, no sitemap e no llms.txt.
 - 2.2 pronto: a home ganhou o bloco "At a glance", sem preço.
+- 2.3 serviços: já tinham resposta no topo, checklist, o que não está incluído, FAQ e data de atualização. Nada a mudar agora.
+- 2.4 cidades: cada página de cidade mostra um conjunto diferente de avaliações e mais perguntas locais. As páginas de deep cleaning por cidade perderam as seções genéricas, que ficam só em /services/deep-cleaning. Texto repetido entre duas cidades: deep cleaning de 75% para 47%, locations de 52% para 34%. Para baixar mais, só com conteúdo real de cada cidade (fotos de trabalhos, avaliações que citem o bairro).
+- 2.5 pronto: /reviews com as 13 avaliações do Google, palavra por palavra, e link para as 79. Link no rodapé.
+- 2.6 Sobre/Mariana: precisa de material seu (história, o veterano da família, fotos).
+- 2.7 pronto: guia "How to Choose a House Cleaning Company in Charleston SC: 10 Questions to Ask".
+- 2.8 blog: revisão dos 26 posts (resposta no topo, data visível, fatos corretos, link para os preços).
+- Rodapé: o endereço agora é igual ao do Google ("Office in Nexton, Summerville, SC 29486 · Serving the Charleston, SC metro").
+- Fase 3: textos prontos em `docs/geo/FORA-DO-SITE.md`.
+- Fase 4: passo a passo em `docs/geo/MEDICAO.md` e planilha `docs/geo/medicao-prompts.csv`.
 
 1. **Página /pricing**: tabela de preços por tamanho e serviço (recorrente semanal/quinzenal/mensal, deep, move in/out), o que muda o preço e o que está incluído. Frase-resposta no topo: "A bi-weekly cleaning for a 1,500 sq ft home in Charleston costs $150-$165 with Star Cleaning SC."
 2. **Home**: bloco factual curto logo após o hero (quem somos, onde, a partir de quanto, nota no Google, seguro, garantia), sem perder o tom atual.

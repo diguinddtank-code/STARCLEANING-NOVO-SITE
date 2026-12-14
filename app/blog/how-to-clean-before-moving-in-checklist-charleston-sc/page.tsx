@@ -67,7 +67,7 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
       }
     },
     "datePublished": "2026-09-25",
-    "dateModified": "2026-09-25",
+    "dateModified": "2026-12-14",
     "description": "Learn how to clean an empty home before moving in with this comprehensive, room-by-room wikiHow-style guide tailored for Charleston and Summerville, SC homeowners.",
     "url": "https://www.starcleaningsc.com/blog/how-to-clean-before-moving-in-checklist-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/how-to-clean-before-moving-in-checklist-charleston-sc",
@@ -245,7 +245,7 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
               <span className="text-slate-500 text-xs sm:text-sm flex items-center">
                 <Clock className="w-4 h-4 mr-1.5 text-slate-400" /> 8 min read
               </span>
-              <span className="text-slate-400 text-xs sm:text-sm">&bull; Published September 25, 2026</span>
+              <span className="text-slate-400 text-xs sm:text-sm">&bull; Updated <time dateTime="2026-12-14">December 14, 2026</time> &middot; By the Star Cleaning SC team</span>
             </div>
             
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-medium text-slate-900 mb-6 leading-tight tracking-tight">
@@ -294,6 +294,14 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
             <p>
               Whether you are moving into a historic downtown property in <Link href="/deep-cleaning-charleston-sc" className="font-semibold underline decoration-blue-300 hover:decoration-blue-600">Charleston</Link>, a new construction home in <Link href="/deep-cleaning-summerville-sc" className="font-semibold underline decoration-blue-300 hover:decoration-blue-600">Summerville</Link>, or a family neighborhood in <Link href="/deep-cleaning-mount-pleasant-sc" className="font-semibold underline decoration-blue-300 hover:decoration-blue-600">Mount Pleasant</Link>, this wikiHow-style step-by-step tutorial walks you through the exact protocol used by professional <Link href="/services/move-in-move-out-cleaning" className="font-semibold underline decoration-blue-300 hover:decoration-blue-600">move-in cleaning crews</Link>.
             </p>
+
+            {/* Short Answer */}
+            <div className="bg-blue-50 border-l-4 border-star-blue p-5 rounded-r-xl my-6 not-prose">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-2">Short answer</h2>
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Clean the empty house 24&ndash;48 hours before the moving trucks arrive, and clean cabinets and appliances before any boxes are unpacked. Work high-to-low and dry-to-wet: sanitize door hardware, scrub inside cabinets and drawers, detail the fridge, oven and dishwasher, disinfect and descale bathrooms, hand-wipe baseboards and trim, vacuum vents and replace the HVAC filter, then vacuum and mop the floors backing out toward the exit.
+              </p>
+            </div>
 
             {/* Quick Overview WikiHow Summary Box */}
             <div className="bg-slate-50 border-2 border-slate-200/80 rounded-2xl p-6 sm:p-8 my-10 not-prose shadow-sm">
@@ -763,7 +771,7 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
               <div className="border-b border-slate-200 pb-5">
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">How much does professional move-in deep cleaning cost in Summerville &amp; Charleston?</h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Depending on home size and whether interior appliances (refrigerator and oven) are requested, professional move-in cleaning in Summerville and Charleston typically runs between $320 and $650. It pays for itself in peace of mind and hours saved on moving day.
+                  Depending on home size and whether interior appliances (refrigerator and oven) are requested, professional move-in cleaning in Summerville and Charleston typically runs between $320 and $650. It pays for itself in peace of mind and hours saved on moving day. For Star Cleaning SC&apos;s own rates, see <Link href="/house-cleaning-prices-charleston-sc" className="underline font-semibold">our flat-rate prices by home size</Link>.
                 </p>
               </div>
             </div>
@@ -785,7 +793,7 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
                     href="/quote"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-8 py-3.5 rounded-xl transition-all shadow-md text-sm sm:text-base"
                   >
-                    <span>Get Instant Move-In Quote</span>
+                    <span>Get a Free Move-In Quote</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a

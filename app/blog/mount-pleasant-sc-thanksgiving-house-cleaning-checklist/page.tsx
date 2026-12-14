@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'article',
     publishedTime: '2026-11-02T09:00:00.000Z',
-    modifiedTime: '2026-11-02T09:00:00.000Z',
+    modifiedTime: '2026-12-14T09:00:00.000Z',
     authors: ['Star Cleaning Operations Team'],
   },
   twitter: {
@@ -68,7 +68,6 @@ export const metadata: Metadata = {
 };
 
 export default function MountPleasantThanksgivingGuidePage() {
-  const publishDate = 'November 2, 2026';
   const readTime = '8 min read';
 
   const schemaJson = {
@@ -87,7 +86,7 @@ export default function MountPleasantThanksgivingGuidePage() {
         description: 'Complete wikiHow-style Thanksgiving cleaning checklist for Mount Pleasant SC homeowners. Prepare kitchens, guest suites, and porches across Old Village, Park West, Dunes West, and Carolina Park.',
         image: 'https://www.starcleaningsc.com/images/blog/mount-pleasant-sc-thanksgiving-house-cleaning-checklist.jpg',
         datePublished: '2026-11-02T09:00:00.000Z',
-        dateModified: '2026-11-02T09:00:00.000Z',
+        dateModified: '2026-12-14T09:00:00.000Z',
         inLanguage: 'en-US',
         mainEntityOfPage: 'https://www.starcleaningsc.com/blog/mount-pleasant-sc-thanksgiving-house-cleaning-checklist',
         author: {
@@ -188,7 +187,7 @@ export default function MountPleasantThanksgivingGuidePage() {
             name: 'Is there a Thanksgiving special discount available for Mount Pleasant homeowners?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes! We have an exclusive Thanksgiving Special with 20% OFF your holiday clean using code THANKS on our dedicated reservation page at /promo-quote. Spots are strictly limited to ensure our veteran-backed technicians maintain white-glove quality standards.',
+              text: 'There is no Thanksgiving discount or promo code right now. Star Cleaning SC charges a flat rate per visit, set by home size, bedrooms and bathrooms, and type of clean. Fill in the free quote form in about a minute and our team texts or calls you back with your exact price.',
             },
           },
         ],
@@ -233,7 +232,11 @@ export default function MountPleasantThanksgivingGuidePage() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 border-y border-slate-200 py-3.5">
             <span className="flex items-center gap-1.5 font-medium text-slate-700">
               <Calendar className="w-4 h-4 text-star-blue" />
-              {publishDate}
+              Updated <time dateTime="2026-12-14">December 14, 2026</time>
+            </span>
+            <span className="hidden sm:inline">&bull;</span>
+            <span className="flex items-center gap-1.5">
+              By the Star Cleaning SC team
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1.5">
@@ -274,24 +277,24 @@ export default function MountPleasantThanksgivingGuidePage() {
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest bg-white/20 px-3 py-1 rounded-full border border-white/25">
                   <Gift className="w-3.5 h-3.5 text-yellow-300" />
-                  Thanksgiving Special &bull; Mount Pleasant
+                  Holiday Cleaning &bull; Mount Pleasant
                 </div>
                 <span className="text-xs font-bold bg-slate-900/80 px-2.5 py-0.5 rounded text-yellow-300">
-                  CODE: THANKS
+                  FREE QUOTE
                 </span>
               </div>
               <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-tight">
-                Claim 20% OFF Your Thanksgiving Holiday Clean
+                Get a Free Quote for Your Thanksgiving Holiday Clean
               </h2>
               <p className="text-amber-100 text-xs sm:text-sm leading-relaxed">
-                Hosting thanksgiving dinner or welcoming grandparents to your Lowcountry home? Lock in 20% off your initial deep clean. Only 12 holiday slots remain for Mount Pleasant (29464 &amp; 29466).
+                Hosting thanksgiving dinner or welcoming grandparents to your Lowcountry home? Fill in the free quote form in about a minute and our team texts or calls you back with your exact price. We serve all of Mount Pleasant (29464 &amp; 29466).
               </p>
               <div className="pt-1">
                 <Link
                   href="/promo-quote"
                   className="inline-flex items-center gap-2 bg-white text-slate-900 font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md hover:bg-yellow-300 transition-colors"
                 >
-                  Reserve Your 20% Off Holiday Clean &rarr;
+                  Request Your Free Quote &rarr;
                 </Link>
               </div>
             </div>
@@ -561,7 +564,7 @@ export default function MountPleasantThanksgivingGuidePage() {
                     How far in advance should I book my Thanksgiving clean in Mount Pleasant?
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Holiday weeks book completely full across the East Cooper area by the first week of November. We recommend reserving your date at least 2 to 3 weeks in advance. We have reserved dedicated Thanksgiving routes for 29464 and 29466 on our promo page.
+                    Holiday weeks book completely full across the East Cooper area by the first week of November. We recommend reserving your date at least 2 to 3 weeks in advance. Request your free quote for 29464 and 29466 and our team will confirm your date.
                   </p>
                 </div>
 
@@ -615,10 +618,10 @@ export default function MountPleasantThanksgivingGuidePage() {
             <div className="p-8 rounded-3xl bg-gradient-to-br from-star-dark to-slate-900 text-white text-center space-y-5">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-yellow-300 text-xs font-bold uppercase tracking-wider border border-amber-400/30">
                 <Gift className="w-3.5 h-3.5 text-yellow-300" />
-                Mount Pleasant Thanksgiving Special &bull; Code: THANKS
+                Mount Pleasant Holiday Cleaning &bull; Free Quote
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight">
-                Get Your Mount Pleasant Home Guest-Ready with 20% OFF.
+                Get Your Mount Pleasant Home Guest-Ready.
               </h2>
               <p className="text-slate-300 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
                 Enjoy your holiday without spending hours on your hands and knees scrubbing ovens and bathrooms. Star Cleaning SC delivers veteran-owned precision to Carolina Park, Park West, Dunes West, and Old Village.
@@ -628,7 +631,7 @@ export default function MountPleasantThanksgivingGuidePage() {
                   href="/promo-quote"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 text-sm"
                 >
-                  Claim 20% Off Thanksgiving Clean <ArrowRight className="w-4 h-4" />
+                  Get a Free Quote <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="tel:+18432979935"

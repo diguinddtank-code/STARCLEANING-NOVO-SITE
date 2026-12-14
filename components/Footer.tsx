@@ -100,7 +100,7 @@ const Footer: React.FC = () => {
               </span>
               <span className="location flex items-start gap-3">
                 <MapPin className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] mt-1 text-yellow-500" aria-hidden="true" /> 
-                <span>Serving Charleston, North Charleston & Summerville, SC</span>
+                <span>Office in Nexton, Summerville, SC 29486<br />Serving the Charleston, SC metro</span>
               </span>
             </div>
           </div>
@@ -109,7 +109,8 @@ const Footer: React.FC = () => {
         {/* FOOTER BOTTOM BAR */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-medium">
           <p>&copy; {new Date().getFullYear()} Star Cleaning SC. All Rights Reserved.</p>
-          <div className="flex gap-6 mt-4 md:mt-0">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 md:mt-0">
+            <Link prefetch={false} href="/reviews" className="hover:text-white transition-colors">Reviews</Link>
             <Link prefetch={false} href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link prefetch={false} href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
             <Link prefetch={false} href="/sitemap.xml" className="hover:text-white transition-colors">Sitemap</Link>

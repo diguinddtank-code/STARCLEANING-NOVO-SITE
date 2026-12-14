@@ -3,6 +3,11 @@ export interface BlogRef { slug: string; title: string; image: string }
 
 export const blogIndex: BlogRef[] = [
   {
+    slug: "how-to-choose-house-cleaning-company-charleston-sc",
+    title: "How to Choose a House Cleaning Company in Charleston SC: 10 Questions to Ask",
+    image: "/images/clean-living-room.jpg"
+  },
+  {
     slug: "how-to-clean-house-before-selling-checklist-charleston-sc",
     title: "How to Clean Your House Before Selling in Charleston SC (Listing-Ready Checklist)",
     image: "/images/blog/how-to-clean-house-before-selling-checklist-charleston-sc.jpg"

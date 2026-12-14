@@ -50,7 +50,7 @@ const BlogPostFirstRecurring = () => {
       }
     },
     "datePublished": "2026-09-23",
-    "dateModified": "2026-09-23",
+    "dateModified": "2026-12-14",
     "description": "Learn what to expect on your first recurring house cleaning in Charleston and Summerville, SC. Discover why the initial deep clean sets the foundation for effortless maintenance.",
     "url": "https://www.starcleaningsc.com/blog/first-recurring-clean-charleston-summerville-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/first-recurring-clean-charleston-summerville-sc",
@@ -148,7 +148,7 @@ const BlogPostFirstRecurring = () => {
               </div>
               <div className="text-left">
                 <p className="font-semibold text-slate-900 text-sm">Star Cleaning SC Editorial Team</p>
-                <p className="text-xs text-slate-500">Updated for 2026 &bull; Charleston & Summerville, SC</p>
+                <p className="text-xs text-slate-500">Updated <time dateTime="2026-12-14">December 14, 2026</time> &bull; Charleston & Summerville, SC</p>
               </div>
             </div>
           </header>
@@ -198,7 +198,7 @@ const BlogPostFirstRecurring = () => {
                 </li>
                 <li className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                  <span><strong>Long-Term Savings:</strong> After your initial clean, you lock in discounted recurring rates for <Link href="/services/residential-cleaning" className="text-blue-600 font-semibold underline">weekly, bi-weekly, or monthly cleaning services</Link>.</span>
+                  <span><strong>Flat Per-Visit Pricing:</strong> After your initial deep clean, regular visits are billed at a flat rate per visit for <Link href="/services/residential-cleaning" className="text-blue-600 font-semibold underline">weekly, bi-weekly, or monthly cleaning services</Link>, with weekly the lowest per visit and monthly the highest, and no contract (see <Link href="/house-cleaning-prices-charleston-sc" className="text-blue-600 font-semibold underline">our flat-rate prices by home size</Link>).</span>
                 </li>
               </ul>
             </div>
@@ -263,7 +263,7 @@ const BlogPostFirstRecurring = () => {
               For the <strong>first visit</strong>, many homeowners choose to greet the team at arrival, introduce their pets, show any special home quirks (like delicate antique furniture or preferred product instructions), and then depart. Others simply share a garage keypad code, smart lock PIN, or lockbox location through our secure onboarding notes.
             </p>
             <p>
-              Because <Link href="/about-us" className="font-semibold underline">Star Cleaning SC</Link> is a locally operated, veteran-owned cleaning provider with rigorous background vetting and $2,000,000 in liability bonding and insurance, your sanctuary is guarded with complete integrity.
+              Because <Link href="/about-us" className="font-semibold underline">Star Cleaning SC</Link> is a locally operated, veteran-owned cleaning provider with rigorous background vetting and $2,000,000 in general liability insurance, your sanctuary is guarded with complete integrity.
             </p>
 
             <h2 className="text-2xl sm:text-3xl mt-12 mb-6">What Happens After the First Visit? (Transitioning to Regular Maintenance)</h2>
@@ -316,7 +316,7 @@ const BlogPostFirstRecurring = () => {
               <div className="border-b border-slate-200 pb-5">
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">Can I schedule specialized add-ons like oven or fridge cleaning?</h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Absolutely! When booking your recurring service or submitting your online quote, you can request custom add-ons such as interior refrigerator cleaning, oven deep cleaning, interior cabinet detailing, or window washing.
+                  Absolutely! When booking your recurring service or filling in the free quote form, you can request custom add-ons such as interior refrigerator cleaning, oven deep cleaning, interior cabinet detailing, or window washing.
                 </p>
               </div>
             </div>
@@ -330,20 +330,20 @@ const BlogPostFirstRecurring = () => {
             <div className="bg-gradient-to-br from-slate-900 to-slate-950 text-white p-8 sm:p-10 rounded-2xl my-10 not-prose text-center relative overflow-hidden shadow-xl">
               <div className="relative z-10 max-w-xl mx-auto">
                 <span className="inline-block bg-yellow-400 text-slate-950 text-xs font-black uppercase tracking-wider px-3.5 py-1 rounded-full mb-4">
-                  Instant Online Estimate &bull; 60 Seconds
+                  Free Quote Form &bull; About a Minute
                 </span>
                 <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl font-medium mb-3 text-white">
                   Get Your Free Recurring Clean Quote
                 </h3>
                 <p className="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
-                  Transparent pricing tailored to your square footage, bedroom count, and desired cleaning frequency. No long-term contracts.
+                  Fill in the free quote form in about a minute and our team texts or calls you back with your exact price, tailored to your square footage, bedroom count, and desired cleaning frequency. No long-term contracts.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                   <Link
                     href="/quote"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-8 py-3.5 rounded-xl transition-all shadow-md text-sm sm:text-base"
                   >
-                    <span>Calculate Your Quote Now</span>
+                    <span>Get a Free Quote</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a

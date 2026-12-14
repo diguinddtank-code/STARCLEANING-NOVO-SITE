@@ -23,7 +23,8 @@ import {
   HelpCircle,
   TrendingDown,
   Repeat,
-  Compass
+  Compass,
+  X
 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -76,7 +77,7 @@ const BlogPostHowOftenHouseCleaned = () => {
       }
     },
     "datePublished": "2026-10-03",
-    "dateModified": "2026-10-03",
+    "dateModified": "2026-12-14",
     "description": "A comprehensive wikiHow-style guide helping homeowners decide how often to have their house cleaned. Compares weekly, bi-weekly, and monthly cleaning schedules, pricing, and coastal climate challenges in Charleston, Summerville, and Mount Pleasant, SC.",
     "url": "https://www.starcleaningsc.com/blog/how-often-should-you-have-your-house-cleaned-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/how-often-should-you-have-your-house-cleaned-charleston-sc",
@@ -106,7 +107,7 @@ const BlogPostHowOftenHouseCleaned = () => {
       { "@type": "HowToSupply", "name": "Monthly household maintenance budget" }
     ],
     "tool": [
-      { "@type": "HowToTool", "name": "Star Cleaning SC Instant Quote Calculator" }
+      { "@type": "HowToTool", "name": "Star Cleaning SC free quote form" }
     ],
     "step": [
       {
@@ -130,7 +131,7 @@ const BlogPostHowOftenHouseCleaned = () => {
       {
         "@type": "HowToStep",
         "name": "Step 4: Understand the Cost & Time Trade-Off",
-        "text": "Recognize why monthly cleaning costs more per single visit than bi-weekly cleaning due to heavy grime buildup, and factor in recurring frequency discounts.",
+        "text": "Recognize why monthly cleaning costs more per single visit than bi-weekly cleaning due to heavy grime buildup, and note that weekly visits have the lowest price per visit.",
         "position": 4
       },
       {
@@ -188,10 +189,10 @@ const BlogPostHowOftenHouseCleaned = () => {
       },
       {
         "@type": "Question",
-        "name": "How much can I save with recurring cleaning discounts?",
+        "name": "Does recurring cleaning cost less per visit?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Recurring cleaning offers substantial savings compared to booking one-off one-time cleans. In the Charleston market, Star Cleaning SC offers up to 20% off for weekly service, 15% off for bi-weekly service, and 10% off for monthly service, providing consistent budgeting and guaranteed calendar booking priority."
+          "text": "Star Cleaning SC charges a flat rate per visit (not hourly), set by home size, bedrooms and bathrooms, and type of clean, with no contract. Weekly visits have the lowest price per visit, bi-weekly sits in the middle, and monthly costs the most per visit because more buildup accumulates between cleans. For a typical 1,500-1,850 sq ft home, that is about $150-$165 per weekly visit, $165-$195 per bi-weekly visit, and $211-$228 per monthly visit. The first visit of a recurring plan is a deep clean."
         }
       }
     ]
@@ -264,7 +265,7 @@ const BlogPostHowOftenHouseCleaned = () => {
               <span className="hidden sm:inline text-slate-300">•</span>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-slate-400" />
-                <span>October 3, 2026</span>
+                <span>Updated <time dateTime="2026-12-14">December 14, 2026</time></span>
               </div>
               <span className="hidden sm:inline text-slate-300">•</span>
               <div className="flex items-center gap-1.5">
@@ -332,7 +333,7 @@ const BlogPostHowOftenHouseCleaned = () => {
               <li>
                 <a href="#cost-comparison" className="hover:text-star-blue transition-colors flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-star-blue shrink-0" />
-                  <span>Comparison Matrix: Pricing, Discounts &amp; Inclusions</span>
+                  <span>Comparison Matrix: Price Per Visit &amp; Inclusions</span>
                 </a>
               </li>
               <li>
@@ -516,13 +517,13 @@ const BlogPostHowOftenHouseCleaned = () => {
               <div className="bg-blue-50/70 p-4 rounded-2xl flex items-center justify-between flex-wrap gap-3">
                 <div className="flex items-center gap-2 text-star-blue font-bold text-sm">
                   <TrendingDown className="w-4 h-4" />
-                  <span>Maximum Savings: Up to 20% Discount per visit on recurring plans!</span>
+                  <span>Lowest per-visit price: weekly visits cost a little less per visit than bi-weekly or monthly.</span>
                 </div>
                 <Link
                   href="/quote"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-star-blue hover:bg-blue-700 px-3.5 py-2 rounded-xl transition-all shadow-xs"
                 >
-                  <span>See Weekly Rates</span>
+                  <span>Get a Free Quote</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -588,7 +589,7 @@ const BlogPostHowOftenHouseCleaned = () => {
                     <span>Balanced Monthly Budget</span>
                   </h4>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    You get 15% off standard rates, creating predictable monthly household overhead that easily fits typical family budgets.
+                    Bi-weekly visits are priced between weekly and monthly per visit, creating predictable monthly household overhead that easily fits typical family budgets.
                   </p>
                 </div>
               </div>
@@ -619,19 +620,19 @@ const BlogPostHowOftenHouseCleaned = () => {
                   </h3>
                   <ul className="space-y-2 text-sm text-slate-600">
                     <li className="flex items-start gap-2">
-                      <span className="text-emerald-600 font-bold">✓</span>
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <span>Single occupants or couples with no children or pets.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-emerald-600 font-bold">✓</span>
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <span>Homeowners who travel for work 2+ weeks every month.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-emerald-600 font-bold">✓</span>
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <span>Disciplined homeowners who don&rsquo;t mind doing light bathroom wipes and vacuuming on weekends in between.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-emerald-600 font-bold">✓</span>
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <span>Second homes or vacation properties in Mount Pleasant or Folly Beach.</span>
                     </li>
                   </ul>
@@ -644,16 +645,16 @@ const BlogPostHowOftenHouseCleaned = () => {
                   </h3>
                   <ul className="space-y-2 text-sm text-slate-600">
                     <li className="flex items-start gap-2">
-                      <span className="text-rose-600 font-bold">✕</span>
+                      <X className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                       <span><strong>Higher per-visit cost:</strong> Cleaners must scrub 30 days of buildup, requiring significantly more labor time.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-rose-600 font-bold">✕</span>
+                      <X className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                       <span><strong>The Week 3 Slump:</strong> By week 3 and 4, soap scum, toilet rings, and floor crumbs return fully, requiring you to clean yourself anyway.</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="text-rose-600 font-bold">✕</span>
-                      <span><strong>Lower discount:</strong> Monthly plans receive 10% off vs. 15% (bi-weekly) or 20% (weekly).</span>
+                      <X className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                      <span><strong>Highest price per visit of the three:</strong> Weekly visits cost the least per visit, bi-weekly sits in the middle, and monthly costs the most.</span>
                     </li>
                   </ul>
                 </div>
@@ -669,7 +670,7 @@ const BlogPostHowOftenHouseCleaned = () => {
             </h2>
 
             <p className="text-slate-700 leading-relaxed text-base sm:text-lg mb-6">
-              Here is how the three main recurring options compare across cost, effort required from you, and home condition in the Charleston market:
+              Here is how the three main recurring options compare across cost, effort required from you, and home condition in the Charleston market (for the full table, see <Link href="/house-cleaning-prices-charleston-sc" className="text-star-blue font-semibold hover:underline">our flat-rate prices by home size</Link>):
             </p>
 
             <div className="overflow-x-auto mb-8">
@@ -684,10 +685,10 @@ const BlogPostHowOftenHouseCleaned = () => {
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700 font-medium">
                   <tr>
-                    <td className="p-3.5 sm:p-4 font-bold text-slate-900">Per-Visit Discount</td>
-                    <td className="p-3.5 sm:p-4 text-star-blue font-bold">20% Off</td>
-                    <td className="p-3.5 sm:p-4 text-emerald-600 font-bold bg-blue-50/30">15% Off</td>
-                    <td className="p-3.5 sm:p-4 text-slate-600 font-bold">10% Off</td>
+                    <td className="p-3.5 sm:p-4 font-bold text-slate-900">Price Per Visit (typical 1,500–1,850 sq ft home)</td>
+                    <td className="p-3.5 sm:p-4 text-star-blue font-bold">$150–$165 (lowest)</td>
+                    <td className="p-3.5 sm:p-4 text-emerald-600 font-bold bg-blue-50/30">$165–$195</td>
+                    <td className="p-3.5 sm:p-4 text-slate-600 font-bold">$211–$228 (highest)</td>
                   </tr>
                   <tr>
                     <td className="p-3.5 sm:p-4 font-bold text-slate-900">Home Condition</td>
@@ -729,14 +730,14 @@ const BlogPostHowOftenHouseCleaned = () => {
                   Want to Know Your Exact Home Price?
                 </h3>
                 <p className="text-slate-300 text-sm max-w-xl">
-                  Get a transparent, flat-rate quote in under 60 seconds with your choice of weekly, bi-weekly, or monthly pricing. No sales calls or in-home visits required.
+                  Fill in the free quote form in about a minute and our team texts or calls you back with your exact flat-rate price for weekly, bi-weekly, or monthly cleaning. No in-home visit required.
                 </p>
               </div>
               <Link
                 href="/quote"
                 className="shrink-0 inline-flex items-center gap-2 bg-star-gold hover:bg-yellow-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition-transform active:scale-95"
               >
-                <span>Calculate Your Instant Quote</span>
+                <span>Get a Free Quote</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
@@ -1023,7 +1024,7 @@ const BlogPostHowOftenHouseCleaned = () => {
                 Ready to Reclaim Your Weekends?
               </h2>
               <p className="text-blue-100 text-sm sm:text-base leading-relaxed mb-8">
-                Join hundreds of happy families in Charleston, Summerville, and Mount Pleasant who never worry about bathrooms, floors, or dusting again. Get an instant, customized flat-rate quote in under 60 seconds.
+                Join hundreds of happy families in Charleston, Summerville, and Mount Pleasant who never worry about bathrooms, floors, or dusting again. Fill in the free quote form in about a minute and our team texts or calls you back with your exact flat-rate price.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link

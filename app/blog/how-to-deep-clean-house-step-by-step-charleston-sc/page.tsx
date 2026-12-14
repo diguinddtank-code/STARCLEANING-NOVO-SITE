@@ -66,7 +66,7 @@ const BlogPostHowToDeepClean = () => {
       }
     },
     "datePublished": "2026-09-24",
-    "dateModified": "2026-09-24",
+    "dateModified": "2026-12-14",
     "description": "Learn how to deep clean a house step by step with this comprehensive, room-by-room professional checklist crafted for coastal South Carolina homes.",
     "url": "https://www.starcleaningsc.com/blog/how-to-deep-clean-house-step-by-step-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/how-to-deep-clean-house-step-by-step-charleston-sc",
@@ -236,7 +236,7 @@ const BlogPostHowToDeepClean = () => {
               <span className="text-slate-500 text-xs sm:text-sm flex items-center">
                 <Clock className="w-4 h-4 mr-1.5 text-slate-400" /> 9 min read
               </span>
-              <span className="text-slate-400 text-xs sm:text-sm">&bull; Updated September 24, 2026</span>
+              <span className="text-slate-400 text-xs sm:text-sm">&bull; Updated <time dateTime="2026-12-14">December 14, 2026</time></span>
             </div>
             
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-medium text-slate-900 mb-6 leading-tight tracking-tight">
@@ -269,6 +269,14 @@ const BlogPostHowToDeepClean = () => {
               className="object-cover"
               referrerPolicy="no-referrer"
             />
+          </div>
+
+          {/* Short Answer */}
+          <div className="bg-blue-50 border-l-4 border-star-blue p-5 rounded-r-xl mb-10">
+            <h2 className="text-base font-bold text-slate-900 mb-1">Short answer</h2>
+            <p className="text-sm text-slate-700 leading-relaxed">
+              Always clean top-to-bottom and dry-to-wet: declutter first, dust from the ceiling down, let descaler dwell in the bathrooms before scrubbing, degrease the kitchen, hand-wipe baseboards and doors, vacuum edge to edge, and mop last, backing out toward the exit. In coastal South Carolina, plan a deep clean like this every 3 to 6 months.
+            </p>
           </div>
 
           {/* Content Body */}
@@ -620,7 +628,7 @@ const BlogPostHowToDeepClean = () => {
 
             {/* Deep Cleaning vs Maintenance Link */}
             <p className="my-6">
-              Once you have executed this massive baseline reset, maintaining your home becomes ten times easier. For more information on how often to schedule professional visits, read our breakdown of <Link href="/blog/deep-cleaning-vs-standard-cleaning-north-charleston" className="underline font-semibold">Deep Cleaning vs. Standard Cleaning</Link> or our guide on <Link href="/blog/first-recurring-clean-charleston-summerville-sc" className="underline font-semibold">What to Expect on Your First Recurring Clean</Link>.
+              Once you have executed this massive baseline reset, maintaining your home becomes ten times easier. For more information on how often to schedule professional visits, read our breakdown of <Link href="/blog/deep-cleaning-vs-standard-cleaning-north-charleston" className="underline font-semibold">Deep Cleaning vs. Standard Cleaning</Link> or our guide on <Link href="/blog/first-recurring-clean-charleston-summerville-sc" className="underline font-semibold">What to Expect on Your First Recurring Clean</Link>. To compare the cost of hiring it out, see <Link href="/house-cleaning-prices-charleston-sc" className="underline font-semibold">our flat-rate prices by home size</Link>.
             </p>
 
             {/* 4 Common Mistakes to Avoid */}
@@ -682,14 +690,14 @@ const BlogPostHowToDeepClean = () => {
                   Rather Have the Pros Handle It?
                 </h3>
                 <p className="text-slate-300 text-sm sm:text-base mb-6 leading-relaxed">
-                  Spend your weekend enjoying Folly Beach or strolling downtown Summerville instead of scrubbing baseboards. Get a tailored, instant deep cleaning quote in less than 60 seconds.
+                  Spend your weekend enjoying Folly Beach or strolling downtown Summerville instead of scrubbing baseboards. Fill in the free quote form in about a minute and our team texts or calls you back with your exact price.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                   <Link
                     href="/quote"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-8 py-3.5 rounded-xl transition-all shadow-md text-sm sm:text-base"
                   >
-                    <span>Get Instant Deep Clean Quote</span>
+                    <span>Get a Free Deep Clean Quote</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a

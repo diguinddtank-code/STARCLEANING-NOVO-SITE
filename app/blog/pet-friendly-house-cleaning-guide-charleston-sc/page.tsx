@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'article',
     publishedTime: '2026-10-29T09:00:00.000Z',
-    modifiedTime: '2026-10-29T09:00:00.000Z',
+    modifiedTime: '2026-12-14T09:00:00.000Z',
     authors: ['Star Cleaning Operations Team'],
   },
   twitter: {
@@ -67,7 +67,6 @@ export const metadata: Metadata = {
 };
 
 export default function PetFriendlyCleaningPage() {
-  const publishDate = 'October 29, 2026';
   const readTime = '8 min read';
 
   const schemaJson = {
@@ -86,7 +85,7 @@ export default function PetFriendlyCleaningPage() {
         description: 'Complete wikiHow-style Charleston pet owner guide: non-toxic pet-safe cleaners, managing heavy shedding and beach sand, door safety protocols, and where pets should stay during cleaning.',
         image: 'https://www.starcleaningsc.com/images/blog/pet-friendly-house-cleaning-guide-charleston-sc.jpg',
         datePublished: '2026-10-29T09:00:00.000Z',
-        dateModified: '2026-10-29T09:00:00.000Z',
+        dateModified: '2026-12-14T09:00:00.000Z',
         inLanguage: 'en-US',
         mainEntityOfPage: 'https://www.starcleaningsc.com/blog/pet-friendly-house-cleaning-guide-charleston-sc',
         author: {
@@ -232,7 +231,7 @@ export default function PetFriendlyCleaningPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 border-y border-slate-200 py-3.5">
             <span className="flex items-center gap-1.5 font-medium text-slate-700">
               <Calendar className="w-4 h-4 text-star-blue" />
-              {publishDate}
+              <span>Updated <time dateTime="2026-12-14">December 14, 2026</time>{' · '}By the Star Cleaning SC team</span>
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1.5">
@@ -624,7 +623,7 @@ export default function PetFriendlyCleaningPage() {
                   href="/book"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 text-sm"
                 >
-                  Get Instant Online Quote <ArrowRight className="w-4 h-4" />
+                  Get a Free Quote <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="tel:+18432979935"

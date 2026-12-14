@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'article',
     publishedTime: '2026-10-19T09:00:00.000Z',
-    modifiedTime: '2026-10-19T09:00:00.000Z',
+    modifiedTime: '2026-12-14T09:00:00.000Z',
     authors: ['Star Cleaning Operations Team'],
   },
   twitter: {
@@ -64,7 +64,6 @@ export const metadata: Metadata = {
 };
 
 export default function HouseCleaningTimeGuidePage() {
-  const publishDate = 'October 19, 2026';
   const readTime = '8 min read';
 
   const schemaJson = {
@@ -83,7 +82,7 @@ export default function HouseCleaningTimeGuidePage() {
         description: 'Complete wikiHow-style breakdown of how long professional house cleaning takes in Charleston, SC. Time charts by square footage, solo vs. team speed, and standard vs. deep clean estimates.',
         image: 'https://www.starcleaningsc.com/images/blog/how-long-does-house-cleaning-take-charleston-sc.jpg',
         datePublished: '2026-10-19T09:00:00.000Z',
-        dateModified: '2026-10-19T09:00:00.000Z',
+        dateModified: '2026-12-14T09:00:00.000Z',
         inLanguage: 'en-US',
         mainEntityOfPage: 'https://www.starcleaningsc.com/blog/how-long-does-house-cleaning-take-charleston-sc',
         author: {
@@ -229,7 +228,11 @@ export default function HouseCleaningTimeGuidePage() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 border-y border-slate-200 py-3.5">
             <span className="flex items-center gap-1.5 font-medium text-slate-700">
               <Calendar className="w-4 h-4 text-star-blue" />
-              {publishDate}
+              <span>Updated <time dateTime="2026-12-14">December 14, 2026</time></span>
+            </span>
+            <span className="hidden sm:inline">&bull;</span>
+            <span className="flex items-center gap-1.5">
+              By the Star Cleaning SC team
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1.5">
@@ -610,7 +613,10 @@ export default function HouseCleaningTimeGuidePage() {
                     Do you charge by the hour or by the job?
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    At Star Cleaning SC, we charge a flat, transparent rate based on your home&apos;s square footage, bedroom/bathroom count, and selected clean level. That means if your home requires extra attention on baseboards or shower glass, our team takes the time needed to get it pristine without surprise hourly overtime charges.
+                    At Star Cleaning SC, we charge a flat, transparent rate based on your home&apos;s square footage, bedroom/bathroom count, and selected clean level (see our{' '}
+                    <Link href="/house-cleaning-prices-charleston-sc" className="text-star-blue font-bold hover:underline">
+                      flat-rate prices by home size
+                    </Link>). That means if your home requires extra attention on baseboards or shower glass, our team takes the time needed to get it pristine without surprise hourly overtime charges.
                   </p>
                 </div>
 
@@ -677,7 +683,7 @@ export default function HouseCleaningTimeGuidePage() {
                   href="/book"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 text-sm"
                 >
-                  Get Instant Online Quote <ArrowRight className="w-4 h-4" />
+                  Get a Free Quote <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="tel:+18432979935"

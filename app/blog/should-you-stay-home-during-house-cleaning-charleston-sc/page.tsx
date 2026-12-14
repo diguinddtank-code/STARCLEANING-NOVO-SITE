@@ -24,7 +24,8 @@ import {
   Home,
   XCircle,
   EyeOff,
-  UserCheck
+  UserCheck,
+  X
 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -78,7 +79,7 @@ const BlogPostStayOrLeave = () => {
       }
     },
     "datePublished": "2026-10-17",
-    "dateModified": "2026-10-17",
+    "dateModified": "2026-12-14",
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https://www.starcleaningsc.com/blog/should-you-stay-home-during-house-cleaning-charleston-sc"
@@ -238,7 +239,7 @@ const BlogPostStayOrLeave = () => {
           <header className="mb-8">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold uppercase tracking-wider mb-4">
               <Sparkles className="w-3.5 h-3.5" />
-              wikiHow-Style Etiquette Guide &bull; Updated October 2026
+              wikiHow-Style Etiquette Guide
             </div>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
               Should You Stay Home During House Cleaning? The Charleston Homeowner Etiquette Guide
@@ -257,7 +258,7 @@ const BlogPostStayOrLeave = () => {
               </div>
               <div className="flex items-center gap-1.5">
                 <Calendar className="w-4 h-4 text-slate-400" />
-                <span>October 17, 2026</span>
+                <span>Updated <time dateTime="2026-12-14">December 14, 2026</time></span>
               </div>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-slate-400" />
@@ -639,11 +640,11 @@ const BlogPostStayOrLeave = () => {
               </div>
               <div className="mt-3 pt-3 border-t border-red-100 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-700">
                 <div className="flex items-start gap-2">
-                  <span className="text-red-500 font-bold">&times;</span>
+                  <X className="w-4 h-4 text-red-500 shrink-0" />
                   <span>Don&apos;t follow them from room to room inspecting every surface mid-clean.</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="text-emerald-600 font-bold">&check;</span>
+                  <Check className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>Do conduct a quick 3-minute walk-through when they announce they have finished.</span>
                 </div>
               </div>
@@ -818,7 +819,7 @@ const BlogPostStayOrLeave = () => {
                   href="/book"
                   className="w-full sm:w-auto px-7 py-3.5 bg-white text-blue-700 hover:bg-blue-50 font-bold rounded-xl transition text-center shadow-md flex items-center justify-center gap-2"
                 >
-                  <span>Book Your Clean Online</span>
+                  <span>Get a Free Quote</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link

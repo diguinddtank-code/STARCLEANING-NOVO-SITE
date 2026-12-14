@@ -8,11 +8,18 @@ import { BUSINESS_CONFIG } from '@/lib/businessConfig';
 import type { ReviewCardProps } from '@/components/ReviewCard';
 
 /** Verified Google reviews in two rows drifting in opposite directions (pause on hover). */
-export default function ReviewWall({ authors, place }: { authors?: string[]; place?: string }) {
+/**
+ * `count` + `start`: show only `count` reviews starting at `start` (wrapping around). City pages use a
+ * different slice each, so the eight area pages do not repeat the same block of review text.
+ */
+export default function ReviewWall({ authors, place, count, start = 0 }: { authors?: string[]; place?: string; count?: number; start?: number }) {
   const picked: ReviewCardProps[] = authors?.length
     ? [...authors.map((a) => homeReviews.find((r) => r.author === a)).filter(Boolean) as ReviewCardProps[], ...homeReviews.filter((r) => !authors.includes(r.author))]
     : homeReviews;
-  const strong = picked.filter((r) => r.text.length >= 60);
+  const allStrong = picked.filter((r) => r.text.length >= 60);
+  const strong = count && count < allStrong.length
+    ? Array.from({ length: count }, (_, i) => allStrong[(start + i) % allStrong.length])
+    : allStrong;
 
   const card = (r: ReviewCardProps, hidden: boolean) => (
     <figure key={`${r.author}-${hidden}`} aria-hidden={hidden || undefined} className="mx-2.5 flex w-[19rem] shrink-0 flex-col rounded-[1.5rem] bg-white p-6 shadow-[0_20px_50px_-30px_rgba(0,40,85,0.35)] ring-1 ring-star-dark/5 sm:w-[23rem] sm:p-7">

@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'article',
     publishedTime: '2026-11-07T09:00:00.000Z',
-    modifiedTime: '2026-11-07T09:00:00.000Z',
+    modifiedTime: '2026-12-14T09:00:00.000Z',
     authors: ['Star Cleaning Operations Team'],
   },
   twitter: {
@@ -66,7 +66,6 @@ export const metadata: Metadata = {
 };
 
 export default function MoveOutCleaningGuidePage() {
-  const publishDate = 'November 7, 2026';
   const readTime = '8 min read';
 
   const schemaJson = {
@@ -85,7 +84,7 @@ export default function MoveOutCleaningGuidePage() {
         description: 'Complete wikiHow-style move out cleaning guide for Charleston SC tenants & sellers. Guarantee your full security deposit refund in Downtown, Mount Pleasant, West Ashley & Summerville.',
         image: 'https://www.starcleaningsc.com/images/blog/move-out-cleaning-checklist-security-deposit-charleston-sc.jpg',
         datePublished: '2026-11-07T09:00:00.000Z',
-        dateModified: '2026-11-07T09:00:00.000Z',
+        dateModified: '2026-12-14T09:00:00.000Z',
         inLanguage: 'en-US',
         mainEntityOfPage: 'https://www.starcleaningsc.com/blog/move-out-cleaning-checklist-security-deposit-charleston-sc',
         author: {
@@ -231,7 +230,7 @@ export default function MoveOutCleaningGuidePage() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 border-y border-slate-200 py-3.5">
             <span className="flex items-center gap-1.5 font-medium text-slate-700">
               <Calendar className="w-4 h-4 text-star-blue" />
-              {publishDate}
+              <span>Updated <time dateTime="2026-12-14">December 14, 2026</time>{' · '}By the Star Cleaning SC team</span>
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1.5">
@@ -478,7 +477,10 @@ export default function MoveOutCleaningGuidePage() {
                   Average security deposits in Charleston range from <strong>$1,800 to $3,500</strong>. When a tenant attempts DIY cleaning after an exhausting moving day, they almost always overlook the oven interior, window tracks, or bathroom scale. The property manager then hires their preferred emergency turnover crew at an inflated rate of $450 to $650, deducting it directly from your refund.
                 </p>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Hiring a licensed, insured company like <strong>Star Cleaning SC</strong> costs less than typical landlord deduction fees, guarantees full compliance with the turnover checklist, and includes an official receipt that protects you legally.
+                  Hiring a licensed, insured company like <strong>Star Cleaning SC</strong> costs less than typical landlord deduction fees, guarantees full compliance with the turnover checklist, and includes an official receipt that protects you legally. To compare, see{' '}
+                  <Link href="/house-cleaning-prices-charleston-sc" className="text-star-blue font-bold hover:underline">
+                    our flat-rate prices by home size
+                  </Link>.
                 </p>
               </div>
             </section>
@@ -627,7 +629,7 @@ export default function MoveOutCleaningGuidePage() {
                   href="/book"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 text-sm"
                 >
-                  Get Instant Move-Out Quote <ArrowRight className="w-4 h-4" />
+                  Get a Free Move-Out Quote <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="tel:+18432979935"

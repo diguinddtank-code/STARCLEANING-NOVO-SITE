@@ -72,6 +72,7 @@ ${deepList()}
 
 ## Company
 - [About ${BUSINESS_CONFIG.name} (owner ${FACTS.owner}, veteran-owned, office in Nexton, Summerville)](${u('/about-us')})
+- [Reviews: ${FACTS.rating} stars from ${FACTS.reviewCount} Google reviews, real reviews word for word](${u('/reviews')})
 - [Our team](${u('/our-team')})
 - [Contact](${u('/contact')})
 - [Careers](${u('/careers')})

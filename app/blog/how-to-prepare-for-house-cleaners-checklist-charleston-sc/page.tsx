@@ -74,7 +74,7 @@ const BlogPostPrepareForCleaners = () => {
       }
     },
     "datePublished": "2026-10-02",
-    "dateModified": "2026-10-02",
+    "dateModified": "2026-12-14",
     "description": "Learn the simple 15-minute preparation routine before your house cleaner arrives. Covers clutter vs cleaning, pet safety, entry access, linen etiquette, and tipping in Charleston & Summerville, SC.",
     "url": "https://www.starcleaningsc.com/blog/how-to-prepare-for-house-cleaners-checklist-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/how-to-prepare-for-house-cleaners-checklist-charleston-sc",
@@ -270,7 +270,7 @@ const BlogPostPrepareForCleaners = () => {
               <span className="hidden sm:inline text-slate-300">•</span>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-slate-400" />
-                <span>October 2, 2026</span>
+                <span>Updated <time dateTime="2026-12-14">December 14, 2026</time></span>
               </div>
               <span className="hidden sm:inline text-slate-300">•</span>
               <div className="flex items-center gap-1.5">
@@ -297,6 +297,14 @@ const BlogPostPrepareForCleaners = () => {
               referrerPolicy="no-referrer"
             />
           </figure>
+
+          {/* Short Answer */}
+          <div className="mb-12 bg-amber-50 border-l-4 border-amber-400 p-5 rounded-r-2xl shadow-xs">
+            <h2 className="font-bold text-slate-900 text-base mb-1">Short answer</h2>
+            <p className="text-sm text-slate-700 leading-relaxed">
+              No, you do not need to scrub, vacuum, dust, or mop before professional cleaners arrive; that is exactly what you are paying for. Just tidy for about 15 minutes: pick up surface clutter, clear the sink, secure pets, put away valuables, lay out fresh linens, and share your access codes, so the team spends its time deep cleaning instead of organizing.
+            </p>
+          </div>
 
           {/* Table of Contents Box */}
           <div className="bg-blue-50/60 border border-blue-100 rounded-3xl p-6 sm:p-8 mb-12 shadow-xs">
@@ -628,7 +636,7 @@ const BlogPostPrepareForCleaners = () => {
                     <span>The 24-Hour 100% Satisfaction Guarantee</span>
                   </h4>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    When you get home, do a quick walkthrough! Check your baseboards, look behind bathroom faucets, and inspect kitchen appliances. At Star Cleaning SC, if any corner does not meet our uncompromising 5-star standard, <strong>call or text us within 24 hours at (843) 297-9935</strong>. We send a team back within 24 business hours to re-clean that specific area completely free of charge.
+                    When you get home, do a quick walkthrough! Check your baseboards, look behind bathroom faucets, and inspect kitchen appliances. At Star Cleaning SC, if any corner does not meet our uncompromising 5-star standard, <strong>call or text us within 24 hours at (843) 297-9935</strong>. We send a team back within 24 hours to re-clean that specific area completely free of charge.
                   </p>
                 </div>
               </div>
@@ -755,14 +763,14 @@ const BlogPostPrepareForCleaners = () => {
               Let Our Lowcountry Pros Handle the Deep Scrubbing
             </h2>
             <p className="text-blue-100 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed font-normal">
-              Background-checked cleaners, veteran-owned discipline, eco-friendly supplies, and our 100% 24-Hour Clean Guarantee. Calculate your rate in 60 seconds.
+              Background-checked cleaners, veteran-owned discipline, eco-friendly supplies, and our 100% 24-Hour Clean Guarantee. Fill in the free quote form in about a minute and our team texts or calls you back with your exact price.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href="/quote"
                 className="w-full sm:w-auto px-8 py-4 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-black rounded-xl text-base shadow-xl shadow-yellow-400/20 transform hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
               >
-                <span>Get Instant Free Quote</span>
+                <span>Get a Free Quote</span>
                 <ArrowRight className="w-5 h-5" />
               </Link>
               <a

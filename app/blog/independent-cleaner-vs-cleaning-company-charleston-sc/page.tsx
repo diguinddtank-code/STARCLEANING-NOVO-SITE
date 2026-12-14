@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'article',
     publishedTime: '2026-10-24T09:00:00.000Z',
-    modifiedTime: '2026-10-24T09:00:00.000Z',
+    modifiedTime: '2026-12-14T09:00:00.000Z',
     authors: ['Star Cleaning Operations Team'],
   },
   twitter: {
@@ -67,7 +67,6 @@ export const metadata: Metadata = {
 };
 
 export default function IndependentVsCompanyPage() {
-  const publishDate = 'October 24, 2026';
   const readTime = '9 min read';
 
   const schemaJson = {
@@ -86,7 +85,7 @@ export default function IndependentVsCompanyPage() {
         description: 'Detailed comparison of hiring an independent private cleaner vs. an insured cleaning company in Charleston SC. Explore worker comp liability, costs, vetting, and reliability.',
         image: 'https://www.starcleaningsc.com/images/blog/independent-cleaner-vs-cleaning-company-charleston-sc.jpg',
         datePublished: '2026-10-24T09:00:00.000Z',
-        dateModified: '2026-10-24T09:00:00.000Z',
+        dateModified: '2026-12-14T09:00:00.000Z',
         inLanguage: 'en-US',
         mainEntityOfPage: 'https://www.starcleaningsc.com/blog/independent-cleaner-vs-cleaning-company-charleston-sc',
         author: {
@@ -232,7 +231,11 @@ export default function IndependentVsCompanyPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 border-y border-slate-200 py-3.5">
             <span className="flex items-center gap-1.5 font-medium text-slate-700">
               <Calendar className="w-4 h-4 text-star-blue" />
-              {publishDate}
+              Updated <time dateTime="2026-12-14">December 14, 2026</time>
+            </span>
+            <span className="hidden sm:inline">&bull;</span>
+            <span className="flex items-center gap-1.5">
+              By the Star Cleaning SC team
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1.5">
@@ -569,7 +572,11 @@ export default function IndependentVsCompanyPage() {
                   <span className="w-6 h-6 rounded-full bg-blue-100 text-star-blue font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">6</span>
                   <div>
                     <h3 className="font-bold text-slate-900 text-sm">"Is your pricing flat-rate or open-ended hourly?"</h3>
-                    <p className="text-xs text-slate-600 mt-1">Flat-rate pricing protects you from cleaners moving slowly to pad their hours.</p>
+                    <p className="text-xs text-slate-600 mt-1">Flat-rate pricing protects you from cleaners moving slowly to pad their hours. You can{' '}
+                      <Link href="/house-cleaning-prices-charleston-sc" className="text-star-blue font-bold hover:underline">
+                        see our flat-rate prices by home size
+                      </Link>.
+                    </p>
                   </div>
                 </div>
 
@@ -666,7 +673,7 @@ export default function IndependentVsCompanyPage() {
                   href="/book"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 text-sm"
                 >
-                  Get Instant Online Quote <ArrowRight className="w-4 h-4" />
+                  Get a Free Quote <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="tel:+18432979935"

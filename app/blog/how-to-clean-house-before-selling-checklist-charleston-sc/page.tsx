@@ -33,6 +33,7 @@ const IMAGE_URL = `https://www.starcleaningsc.com${IMAGE}`;
 const IMAGE_ALT =
   'Bright, clutter-free Charleston SC living room with clean hardwood floors and open blinds, ready for real estate listing photos';
 const PUBLISHED = '2026-12-07T09:00:00.000Z';
+const UPDATED = '2026-12-14T09:00:00.000Z';
 
 const TITLE = 'How to Clean Your House Before Selling in Charleston SC (Listing-Ready Checklist)';
 const DESCRIPTION =
@@ -94,7 +95,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'article',
     publishedTime: PUBLISHED,
-    modifiedTime: PUBLISHED,
+    modifiedTime: UPDATED,
     authors: ['Star Cleaning Operations Team'],
   },
   twitter: {
@@ -107,7 +108,6 @@ export const metadata: Metadata = {
 };
 
 export default function CleanBeforeSellingGuidePage() {
-  const publishDate = 'December 7, 2026';
   const readTime = '9 min read';
 
   const schemaJson = {
@@ -126,7 +126,7 @@ export default function CleanBeforeSellingGuidePage() {
         description: DESCRIPTION,
         image: IMAGE_URL,
         datePublished: PUBLISHED,
-        dateModified: PUBLISHED,
+        dateModified: UPDATED,
         inLanguage: 'en-US',
         mainEntityOfPage: PAGE_URL,
         author: {
@@ -233,7 +233,10 @@ export default function CleanBeforeSellingGuidePage() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 border-y border-slate-200 py-3.5">
             <span className="flex items-center gap-1.5 font-medium text-slate-700">
               <Calendar className="w-4 h-4 text-star-blue" />
-              {publishDate}
+              <span>
+                Updated <time dateTime="2026-12-14">December 14, 2026</time> &middot; By the Star
+                Cleaning SC team
+              </span>
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1.5">
@@ -661,12 +664,19 @@ export default function CleanBeforeSellingGuidePage() {
               <p className="text-xs text-slate-500 leading-relaxed flex items-start gap-2">
                 <DollarSign className="w-3.5 h-3.5 text-star-blue shrink-0 mt-0.5" />
                 Final price depends on the exact bed/bath count and the home&apos;s condition.
-                Larger homes are quoted the same way; get an exact number in about a minute with
-                the{' '}
+                Larger homes are quoted the same way: fill in the{' '}
                 <Link href="/book" className="text-star-blue font-bold hover:underline">
-                  instant online quote
+                  free quote form
+                </Link>{' '}
+                in about a minute and our team texts or calls you back with your exact price. For
+                more detail, see{' '}
+                <Link
+                  href="/house-cleaning-prices-charleston-sc"
+                  className="text-star-blue font-bold hover:underline"
+                >
+                  our flat-rate prices by home size
                 </Link>
-                . For more detail, see{' '}
+                ,{' '}
                 <Link
                   href="/blog/how-much-does-house-cleaning-cost-in-charleston-sc"
                   className="text-star-blue font-bold hover:underline"
@@ -759,7 +769,7 @@ export default function CleanBeforeSellingGuidePage() {
                   href="/book"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 text-sm"
                 >
-                  Get My Instant Quote <ArrowRight className="w-4 h-4" />
+                  Get a Free Quote <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href={`tel:${FACTS.phoneRaw}`}

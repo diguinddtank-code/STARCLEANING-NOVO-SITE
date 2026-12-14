@@ -161,7 +161,7 @@ export default function LocationPage({ slug }: { slug: string }) {
           notIncluded={residential.notIncluded}
         />
         <Steps steps={residential.steps} />
-        <ReviewWall />
+        <ReviewWall count={5} start={idx * 3} />
         <Faq faqs={l.faqs} title={`${l.name} cleaning`} accent="questions." />
         <LinkHub
           title="More near"

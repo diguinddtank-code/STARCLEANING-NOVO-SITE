@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'article',
     publishedTime: '2026-11-06T09:00:00.000Z',
-    modifiedTime: '2026-11-06T09:00:00.000Z',
+    modifiedTime: '2026-12-14T09:00:00.000Z',
     authors: ['Star Cleaning Operations Team'],
   },
   twitter: {
@@ -65,7 +65,6 @@ export const metadata: Metadata = {
 };
 
 export default function HardwoodFloorGuidePage() {
-  const publishDate = 'November 6, 2026';
   const readTime = '8 min read';
 
   const schemaJson = {
@@ -84,7 +83,7 @@ export default function HardwoodFloorGuidePage() {
         description: 'Complete wikiHow-style Charleston homeowner guide to cleaning historic heart-pine, white oak, and engineered hardwood floors without water damage, cloudiness, or sand scratches.',
         image: 'https://www.starcleaningsc.com/images/blog/how-to-clean-hardwood-floors-charleston-sc-heart-pine.jpg',
         datePublished: '2026-11-06T09:00:00.000Z',
-        dateModified: '2026-11-06T09:00:00.000Z',
+        dateModified: '2026-12-14T09:00:00.000Z',
         inLanguage: 'en-US',
         mainEntityOfPage: 'https://www.starcleaningsc.com/blog/how-to-clean-hardwood-floors-charleston-sc-heart-pine',
         author: {
@@ -230,7 +229,11 @@ export default function HardwoodFloorGuidePage() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 border-y border-slate-200 py-3.5">
             <span className="flex items-center gap-1.5 font-medium text-slate-700">
               <Calendar className="w-4 h-4 text-star-blue" />
-              {publishDate}
+              Updated <time dateTime="2026-12-14">December 14, 2026</time>
+            </span>
+            <span className="hidden sm:inline">&bull;</span>
+            <span className="flex items-center gap-1.5">
+              By the Star Cleaning SC team
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1.5">
@@ -579,9 +582,9 @@ export default function HardwoodFloorGuidePage() {
                     Do you clean hardwood floors during holiday deep cleans?
                   </h3>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Yes! Every recurring and deep clean by Star Cleaning SC includes our multi-stage hardwood floor protocol: soft-bristle HEPA vacuuming followed by flat microfiber damp-mopping. Take advantage of our{' '}
+                    Yes! Every recurring and deep clean by Star Cleaning SC includes our multi-stage hardwood floor protocol: soft-bristle HEPA vacuuming followed by flat microfiber damp-mopping.{' '}
                     <Link href="/promo-quote" className="text-star-blue font-bold hover:underline">
-                      20% OFF Thanksgiving Holiday Special
+                      Request your free quote
                     </Link>{' '}
                     to have your floors and home immaculate for guests.
                   </p>
@@ -627,7 +630,7 @@ export default function HardwoodFloorGuidePage() {
                   href="/book"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-bold px-7 py-3.5 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5 text-sm"
                 >
-                  Get Instant Online Quote <ArrowRight className="w-4 h-4" />
+                  Get a Free Quote <ArrowRight className="w-4 h-4" />
                 </Link>
                 <a
                   href="tel:+18432979935"

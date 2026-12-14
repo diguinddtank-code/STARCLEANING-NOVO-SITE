@@ -75,7 +75,7 @@ const BlogPostHowToCleanAfterConstruction = () => {
       }
     },
     "datePublished": "2026-09-29",
-    "dateModified": "2026-09-29",
+    "dateModified": "2026-12-14",
     "description": "Comprehensive wikiHow-style guide on how to safely clean a house after construction or remodeling. Proven techniques for drywall dust eradication, HVAC duct protection, and haze-free floors in Charleston and Summerville, SC.",
     "url": "https://www.starcleaningsc.com/blog/how-to-clean-house-after-construction-checklist-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/how-to-clean-house-after-construction-checklist-charleston-sc",
@@ -254,7 +254,7 @@ const BlogPostHowToCleanAfterConstruction = () => {
               <span className="text-slate-500 text-xs sm:text-sm flex items-center">
                 <Clock className="w-4 h-4 mr-1.5 text-slate-400" /> 9 min read
               </span>
-              <span className="text-slate-400 text-xs sm:text-sm">&bull; Published September 29, 2026</span>
+              <span className="text-slate-400 text-xs sm:text-sm">&bull; Updated <time dateTime="2026-12-14">December 14, 2026</time> &middot; By the Star Cleaning SC team</span>
             </div>
             
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-medium text-slate-900 mb-6 leading-tight tracking-tight">
@@ -303,6 +303,14 @@ const BlogPostHowToCleanAfterConstruction = () => {
             <p>
               Whether you recently finished a historic Charleston single-home renovation in <Link href="/deep-cleaning-charleston-sc" className="font-semibold underline decoration-blue-300 hover:decoration-blue-600">Downtown Charleston</Link> or moved into a brand-new master-planned build in <Link href="/deep-cleaning-daniel-island-sc" className="font-semibold underline decoration-blue-300 hover:decoration-blue-600">Daniel Island</Link>, this wikiHow-style guide outlines the exact, methodical protocol professional <Link href="/services/post-construction-cleaning" className="font-semibold underline decoration-blue-300 hover:decoration-blue-600">post-construction cleaning crews</Link> use to restore clean air and pristine surfaces.
             </p>
+
+            {/* Short Answer */}
+            <div className="bg-amber-50 border-l-4 border-amber-600 p-5 rounded-r-xl my-6 not-prose">
+              <h2 className="text-sm font-bold uppercase tracking-wider text-slate-900 mb-2">Short answer</h2>
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                Wait 24&ndash;48 hours after work stops so the dust settles, then clean dry before wet and top to bottom: remove contractor trash, tape and protective films, dry-dust ceilings, walls and trim with a HEPA vacuum and a dry soot sponge, vacuum the vents and replace the HVAC filter, vacuum and wipe inside cabinets, detail the windows, and finish with HEPA vacuuming and two-bucket mopping with a neutral pH cleaner. Never use a standard household vacuum or a wet rag on heavy drywall dust.
+              </p>
+            </div>
 
             {/* Quick Overview WikiHow Summary Box */}
             <div className="bg-slate-50 border-2 border-slate-200/80 rounded-2xl p-6 sm:p-8 my-10 not-prose shadow-sm">
@@ -739,7 +747,7 @@ const BlogPostHowToCleanAfterConstruction = () => {
               <div className="border-b border-slate-200 pb-5">
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">How much does professional post-construction cleaning cost in Charleston &amp; Summerville?</h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  In Charleston, Summerville, and Mount Pleasant, professional post-construction cleaning typically ranges from $0.25 to $0.45 per square foot. For an average 2,200 sq ft home, comprehensive post-remodel cleaning costs between $500 and $850, which includes HEPA filtration vacuuming, inside/outside cabinet detailing, window track cleaning, fixture polishing, and multi-pass floor restoration.
+                  In Charleston, Summerville, and Mount Pleasant, professional post-construction cleaning typically ranges from $0.25 to $0.45 per square foot. For an average 2,200 sq ft home, comprehensive post-remodel cleaning costs between $500 and $850, which includes HEPA filtration vacuuming, inside/outside cabinet detailing, window track cleaning, fixture polishing, and multi-pass floor restoration. For regular, deep, and move-in/move-out cleans, see <Link href="/house-cleaning-prices-charleston-sc" className="underline font-semibold">our flat-rate house cleaning prices by home size</Link>.
                 </p>
               </div>
             </div>
@@ -761,7 +769,7 @@ const BlogPostHowToCleanAfterConstruction = () => {
                     href="/quote"
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold px-8 py-3.5 rounded-xl transition-all shadow-md text-sm sm:text-base"
                   >
-                    <span>Get Instant Post-Construction Quote</span>
+                    <span>Get a Free Post-Construction Quote</span>
                     <ArrowRight className="w-4 h-4" />
                   </Link>
                   <a
