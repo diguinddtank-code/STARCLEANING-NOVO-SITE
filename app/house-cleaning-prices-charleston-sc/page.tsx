@@ -72,11 +72,20 @@ const schema = jsonLd([
   {
     '@type': 'Service',
     '@id': `${abs(PRICES_PATH)}#move`,
-    name: 'Move-in / move-out and one-time deep cleaning',
+    name: 'Move-in / move-out cleaning',
     serviceType: 'Move-out cleaning',
     provider: { '@id': BUSINESS_ID },
     url: abs('/services/move-in-move-out-cleaning'),
     offers: ONE_TIME_ROWS.map((r) => offer(`Move-in / move-out clean, ${r.home}, ${r.size}`, [r.move[0], r.move[1]])),
+  },
+  {
+    '@type': 'Service',
+    '@id': `${abs(PRICES_PATH)}#deep`,
+    name: 'Deep cleaning (first visit of a plan or one-time)',
+    serviceType: 'Deep cleaning',
+    provider: { '@id': BUSINESS_ID },
+    url: abs('/services/deep-cleaning'),
+    offers: ONE_TIME_ROWS.map((r) => offer(`Deep clean, ${r.home}, ${r.size}`, [r.deep[0], r.deep[1]])),
   },
   faqSchema(PRICE_FAQS, PRICES_PATH),
   breadcrumbSchema(crumbs),
@@ -147,12 +156,12 @@ export default function PricesPage() {
             <Eyebrow>Deep, move-in and move-out</Eyebrow>
             <Title id="onetime-title" lead="One-time cleans," accent="by home." />
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600">
-              <strong className="text-slate-800">First deep clean</strong> is the first visit of a recurring plan.{' '}
-              <strong className="text-slate-800">Move-in / move-out</strong> is also the price of a one-time{' '}
+              <strong className="text-slate-800">Deep clean</strong> is the same price as the first visit of a recurring plan or as a one-time{' '}
               <Link prefetch={false} href="/services/deep-cleaning" className="font-semibold text-star-blue underline decoration-star-blue/30 underline-offset-4">
                 deep clean
               </Link>{' '}
-              without a plan, and includes inside cabinets, oven and fridge on an{' '}
+              without a plan.{' '}
+              <strong className="text-slate-800">Move-in / move-out</strong> includes inside cabinets, oven and fridge on an{' '}
               <Link prefetch={false} href="/services/move-in-move-out-cleaning" className="font-semibold text-star-blue underline decoration-star-blue/30 underline-offset-4">
                 empty home
               </Link>
@@ -164,8 +173,8 @@ export default function PricesPage() {
                 <thead>
                   <tr className="border-b border-slate-100">
                     <th scope="col" className={`${th} text-left`}>Home</th>
-                    <th scope="col" className={th}>First deep clean</th>
-                    <th scope="col" className={`${th} bg-star-blue text-white`}>Move-in / out or one-time</th>
+                    <th scope="col" className={th}>Deep clean (first or one-time)</th>
+                    <th scope="col" className={`${th} bg-star-blue text-white`}>Move-in / move-out</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -203,6 +212,17 @@ export default function PricesPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 text-sm text-slate-600">
+              The full list, room by room:{' '}
+              <Link prefetch={false} href="/blog/what-does-house-cleaning-include-charleston-sc" className="font-semibold text-star-blue underline decoration-star-blue/30 underline-offset-4">
+                what a house cleaning includes
+              </Link>
+              . Deep clean prices explained:{' '}
+              <Link prefetch={false} href="/blog/deep-cleaning-cost-charleston-sc" className="font-semibold text-star-blue underline decoration-star-blue/30 underline-offset-4">
+                how much a deep cleaning costs
+              </Link>
+              .
+            </p>
           </div>
         </Motion>
 

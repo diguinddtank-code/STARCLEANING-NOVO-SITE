@@ -567,6 +567,9 @@ export default function MustyOdorGuidePage() {
                 Explore More Charleston Homeowner Guides
               </h3>
               <div className="grid sm:grid-cols-2 gap-3 text-sm">
+                <Link href="/blog/pollen-season-cleaning-charleston-sc" className="text-star-blue hover:text-blue-900 flex items-center gap-1.5 font-medium">
+                  &rarr; Pollen Season Cleaning in Charleston SC
+                </Link>
                 <Link href="/blog/how-to-remove-hard-water-stains-shower-glass-grout-charleston-sc" className="text-star-blue hover:text-blue-900 flex items-center gap-1.5 font-medium">
                   &rarr; Hard Water Stains &amp; Grout Cleaning Guide
                 </Link>

@@ -630,6 +630,9 @@ export default function WhatCleanersDoNotCleanPage() {
                 Explore More Charleston Homeowner Guides
               </h3>
               <div className="grid sm:grid-cols-2 gap-3 text-sm">
+                <Link href="/blog/what-does-house-cleaning-include-charleston-sc" className="text-star-blue hover:text-blue-900 flex items-center gap-1.5 font-medium">
+                  &rarr; What a House Cleaning Includes (Room by Room)
+                </Link>
                 <Link href="/blog/how-long-does-house-cleaning-take-charleston-sc" className="text-star-blue hover:text-blue-900 flex items-center gap-1.5 font-medium">
                   &rarr; How Long Does Cleaning Take? (By Sq Ft)
                 </Link>

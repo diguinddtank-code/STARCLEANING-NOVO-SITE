@@ -731,6 +731,9 @@ const BlogPostHowToDeepClean = () => {
                 <Link href="/deep-cleaning-north-charleston-sc" className="text-blue-600 hover:text-blue-800 flex items-center gap-1.5 font-medium">
                   &rarr; Deep Cleaning North Charleston, SC
                 </Link>
+                <Link href="/blog/deep-cleaning-cost-charleston-sc" className="text-blue-600 hover:text-blue-800 flex items-center gap-1.5 font-medium">
+                  &rarr; Deep Cleaning Cost in Charleston (2026 Prices)
+                </Link>
                 <Link href="/blog/first-recurring-clean-charleston-summerville-sc" className="text-blue-600 hover:text-blue-800 flex items-center gap-1.5 font-medium">
                   &rarr; First Recurring Clean Guide
                 </Link>

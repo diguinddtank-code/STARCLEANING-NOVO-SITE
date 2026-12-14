@@ -191,7 +191,11 @@ const BlogPost3 = () => {
               Living in <Link href="/locations/north-charleston">North Charleston</Link> means dealing with a unique blend of environmental factors. Our beautiful, warm climate comes with intense humidity for over half the year. This humidity acts like a magnet for dust, causing it to stick to baseboards, ceiling fans, and blinds in a thick, stubborn layer that a simple feather duster cannot remove.
             </p>
             <p>
-              Furthermore, the Lowcountry is notorious for its heavy spring pollen season. Yellow pine pollen infiltrates homes, settling into carpets and window sills, exacerbating allergies and asthma. A standard clean will only push this sticky dust and pollen around. To truly protect your indoor air quality and prevent humidity-driven mildew in your bathrooms, North Charleston homes require a rigorous, professional deep clean at least twice a year to extract these local pollutants from the environment.
+              Furthermore, the Lowcountry is notorious for its heavy spring pollen season. Yellow pine pollen infiltrates homes, settling into carpets and window sills, exacerbating allergies and asthma. A standard clean will only push this sticky dust and pollen around. To truly protect your indoor air quality and prevent humidity-driven mildew in your bathrooms, North Charleston homes require a rigorous, professional deep clean at least twice a year to extract these local pollutants from the environment. Our{' '}
+              <Link href="/blog/pollen-season-cleaning-charleston-sc" className="text-star-blue font-bold hover:underline">pollen season cleaning guide</Link>{' '}
+              shows the right order to clean, and the{' '}
+              <Link href="/blog/what-does-house-cleaning-include-charleston-sc" className="text-star-blue font-bold hover:underline">room-by-room checklist</Link>{' '}
+              compares a standard, deep and move-out clean side by side.
             </p>
 
             <h2 className="text-3xl mt-12 mb-6 text-slate-900">Frequently Asked Questions About Cleaning Services</h2>

@@ -149,6 +149,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Blog posts
   const blogPosts = [
+    'deep-cleaning-cost-charleston-sc',
+    'what-does-house-cleaning-include-charleston-sc',
+    'pollen-season-cleaning-charleston-sc',
     'how-to-choose-house-cleaning-company-charleston-sc',
     'how-to-clean-house-before-selling-checklist-charleston-sc',
     'how-to-clean-plantation-shutters-baseboards-charleston-sc',

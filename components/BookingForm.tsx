@@ -186,14 +186,17 @@ const BookingForm: React.FC<BookingFormProps> = ({
   }, []);
 
   // --- PRICING (Star Cleaning Pricing Sheet > ALL PRICES, see lib/pricing.ts) ---
-  // Move In/Out requests and the One-Time option are a single "Deep Clean Reset";
-  // every recurring plan starts with an "Initial Deep Clean" and then repeats at its own price.
-  const isOneTime = formData.frequency === 'One-Time' || formData.serviceType.includes('Move');
+  // Same columns as the CRM: the One-Time option is a "Deep Clean Reset" at the Deep Clean price,
+  // a Move In/Out request uses the Move In/Out column, and every recurring plan starts with an
+  // "Initial Deep Clean" and then repeats at its own price.
+  const isMove = formData.serviceType.includes('Move');
+  const isOneTime = formData.frequency === 'One-Time' || isMove;
   const rangeIndex = sizeRangeIndex(formData.sqft);
   const plan = planEstimate(
     rangeIndex,
     nearestOptionIndex(rangeIndex, formData.bedrooms, formData.bathrooms),
-    isOneTime ? 'One-Time' : (formData.frequency as Frequency)
+    isOneTime ? 'One-Time' : (formData.frequency as Frequency),
+    isMove
   );
   const firstName = formData.fullName.trim().split(" ")[0];
   const pair = (p: readonly [number, number]) => `$${p[0]} - $${p[1]}`;
@@ -880,7 +883,7 @@ const BookingForm: React.FC<BookingFormProps> = ({
                                           <BrushCleaning className="inline-block shrink-0 align-[-0.125em] h-[10px] w-[10px]" aria-hidden="true" />
                                       </div>
                                       <div className="min-w-0">
-                                          <span className="block truncate text-[13px] font-bold text-gray-800 sm:text-sm">{isHoliday ? 'Holiday deep clean' : isOneTime ? 'Deep Clean Reset' : `${formData.frequency} cleaning`}</span>
+                                          <span className="block truncate text-[13px] font-bold text-gray-800 sm:text-sm">{isHoliday ? 'Holiday deep clean' : isOneTime ? plan.initialLabel : `${formData.frequency} cleaning`}</span>
                                           <span className="block truncate text-[11px] font-medium text-gray-500">{formData.bedrooms} bed &middot; {formData.bathrooms} bath &middot; {isHoliday ? preferredTiming : `${formData.sqft.toLocaleString("en-US")} sq ft`}</span>
                                       </div>
                                   </div>

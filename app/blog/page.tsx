@@ -25,6 +25,30 @@ const BlogIndex = () => {
   };
   const posts = [
     {
+      title: "How Much Does a Deep Cleaning Cost in Charleston SC? (2026 Prices)",
+      slug: "deep-cleaning-cost-charleston-sc",
+      excerpt: "Real flat-rate deep cleaning prices by home size in Charleston, Summerville and Mount Pleasant, what you get for the price, and how it compares to regular and move-out cleaning.",
+      date: "December 14, 2026",
+      category: "Price Guide",
+      image: "/images/deep-cleaning.webp"
+    },
+    {
+      title: "What Does a House Cleaning Include? Room-by-Room Checklist (Charleston SC)",
+      slug: "what-does-house-cleaning-include-charleston-sc",
+      excerpt: "The real room-by-room checklist for a regular clean, what a deep clean and a move-out clean add, a side-by-side table, and what is not included.",
+      date: "December 14, 2026",
+      category: "Checklist",
+      image: "/images/clean-bedroom-after.jpg"
+    },
+    {
+      title: "Pollen Season Cleaning in Charleston SC: How to Keep Pine Pollen Out of Your Home",
+      slug: "pollen-season-cleaning-charleston-sc",
+      excerpt: "How to keep Lowcountry pollen out of your sills, vents, blinds and rugs: the right cleaning order, a daily-weekly-seasonal schedule, and when to book a spring deep clean.",
+      date: "December 14, 2026",
+      category: "Seasonal Guide",
+      image: "/images/blog/how-to-clean-plantation-shutters-baseboards-charleston-sc.jpg"
+    },
+    {
       title: "How to Choose a House Cleaning Company in Charleston SC: 10 Questions to Ask",
       slug: "how-to-choose-house-cleaning-company-charleston-sc",
       excerpt: "Insurance, background checks, same team, flat rate vs hourly, the written checklist, the guarantee and reviews: the 10 questions to ask before you hire, and the red flags to walk away from.",

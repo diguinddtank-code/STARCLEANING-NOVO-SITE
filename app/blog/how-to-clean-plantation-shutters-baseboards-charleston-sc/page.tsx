@@ -549,7 +549,10 @@ export default function PlantationShuttersBaseboardsGuidePage() {
                       >
                         musty coastal dust odors
                       </Link>{' '}
-                      in Charleston summers).
+                      in Charleston summers). In spring, see our{' '}
+                      <Link href="/blog/pollen-season-cleaning-charleston-sc" className="text-star-blue font-bold hover:underline">
+                        pollen season cleaning guide
+                      </Link>.
                     </p>
                   </div>
                 </div>

@@ -3,6 +3,21 @@ export interface BlogRef { slug: string; title: string; image: string }
 
 export const blogIndex: BlogRef[] = [
   {
+    slug: "deep-cleaning-cost-charleston-sc",
+    title: "How Much Does a Deep Cleaning Cost in Charleston SC? (2026 Prices)",
+    image: "/images/deep-cleaning.webp"
+  },
+  {
+    slug: "what-does-house-cleaning-include-charleston-sc",
+    title: "What Does a House Cleaning Include? Room-by-Room Checklist (Charleston SC)",
+    image: "/images/clean-bedroom-after.jpg"
+  },
+  {
+    slug: "pollen-season-cleaning-charleston-sc",
+    title: "Pollen Season Cleaning in Charleston SC: How to Keep Pine Pollen Out of Your Home",
+    image: "/images/blog/how-to-clean-plantation-shutters-baseboards-charleston-sc.jpg"
+  },
+  {
     slug: "how-to-choose-house-cleaning-company-charleston-sc",
     title: "How to Choose a House Cleaning Company in Charleston SC: 10 Questions to Ask",
     image: "/images/clean-living-room.jpg"

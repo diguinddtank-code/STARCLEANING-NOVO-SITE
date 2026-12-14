@@ -19,19 +19,19 @@ export const RECURRING_ROWS = SIZE_RANGES.slice(0, 9).map((r) => ({
   monthly: r.monthly,
 }));
 
-/** One-time prices by home (size + beds/baths). deep = first clean of a recurring plan; move = move-in/out and one-time deep clean. */
+/** One-time prices by home (size + beds/baths). deep = deep clean (first visit of a plan, or one-time); move = move-in / move-out. Same columns as the CRM. */
 export const ONE_TIME_ROWS = SIZE_RANGES.slice(0, 9).flatMap((r) =>
   r.options.map((o) => ({ size: r.label, home: `${o.beds} bed / ${o.baths} bath`, deep: o.deep, move: o.move })),
 );
 
 const typical = SIZE_RANGES[2]; // 1,500 – 1,850 sq ft, the most common home size
-export const PRICE_ANSWER = `Star Cleaning SC charges a flat rate per visit, set by the size of the home and the type of clean. For a typical 1,500–1,850 sq ft home in the Charleston area, recurring cleaning costs ${range(typical.biweekly)} per visit bi-weekly, ${range(typical.weekly)} weekly and ${range(typical.monthly)} monthly. The first visit of a recurring plan is a deep clean (${range(typical.options[0].deep)} for 3 bed / 2.5 bath). A one-time deep clean or a move-in / move-out clean of the same home is ${range(typical.options[0].move)}. Supplies are included and the exact price is confirmed before the first visit.`;
+export const PRICE_ANSWER = `Star Cleaning SC charges a flat rate per visit, set by the size of the home and the type of clean. For a typical 1,500–1,850 sq ft home in the Charleston area, recurring cleaning costs ${range(typical.biweekly)} per visit bi-weekly, ${range(typical.weekly)} weekly and ${range(typical.monthly)} monthly. A deep clean, either the first visit of a recurring plan or a one-time clean, is ${range(typical.options[0].deep)} for 3 bed / 2.5 bath. A move-in / move-out clean of the same home is ${range(typical.options[0].move)}. Supplies are included and the exact price is confirmed before the first visit.`;
 
 export const PRICE_FACTS = [
   { label: 'Bi-weekly, 1,500 sq ft', value: `${range(typical.biweekly)} / visit` },
   { label: 'Weekly, 1,500 sq ft', value: `${range(typical.weekly)} / visit` },
+  { label: 'Deep clean, 3 bd / 2.5 ba', value: range(typical.options[0].deep) },
   { label: 'Move-out, 3 bd / 2.5 ba', value: range(typical.options[0].move) },
-  { label: 'Pricing', value: 'Flat rate, not hourly' },
 ];
 
 export const PRICE_FAQS = [

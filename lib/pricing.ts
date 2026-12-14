@@ -137,16 +137,20 @@ export function nearestOptionIndex(rangeIndex: number, beds: number, baths: numb
 }
 
 export interface PlanEstimate {
-  /** Recurring plans start with the sheet's Deep Clean; the one-time plan is the Move In/Out column. */
-  initialLabel: 'Initial Deep Clean' | 'Deep Clean Reset';
+  /**
+   * Same columns as the CRM: recurring plans and the one-time deep clean use the sheet's Deep Clean
+   * column (the CRM's "general"); only a Move In/Out request uses the Move In/Out column.
+   */
+  initialLabel: 'Initial Deep Clean' | 'Deep Clean Reset' | 'Move In/Out Clean';
   initial: Pair;
   /** Weekly / bi-weekly / monthly price per visit. Null for the one-time plan. */
   recurring: Pair | null;
 }
 
-export function planEstimate(rangeIndex: number, optionIndex: number, frequency: Frequency): PlanEstimate {
+export function planEstimate(rangeIndex: number, optionIndex: number, frequency: Frequency, isMove = false): PlanEstimate {
   const range = SIZE_RANGES[rangeIndex];
   const option = range.options[Math.min(optionIndex, range.options.length - 1)];
+  if (isMove) return { initialLabel: 'Move In/Out Clean', initial: option.move, recurring: null };
   switch (frequency) {
     case 'Weekly':
       return { initialLabel: 'Initial Deep Clean', initial: option.deep, recurring: range.weekly };
@@ -155,7 +159,7 @@ export function planEstimate(rangeIndex: number, optionIndex: number, frequency:
     case 'Monthly':
       return { initialLabel: 'Initial Deep Clean', initial: option.deep, recurring: range.monthly };
     case 'One-Time':
-      return { initialLabel: 'Deep Clean Reset', initial: option.move, recurring: null };
+      return { initialLabel: 'Deep Clean Reset', initial: option.deep, recurring: null };
   }
 }
 

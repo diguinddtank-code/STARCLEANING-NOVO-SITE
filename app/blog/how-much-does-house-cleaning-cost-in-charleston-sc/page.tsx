@@ -834,6 +834,19 @@ const BlogPostHouseCleaningCost = () => {
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Link
+                href="/blog/deep-cleaning-cost-charleston-sc"
+                className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-star-blue hover:shadow-md transition-all group"
+              >
+                <span className="text-xs font-bold text-star-blue uppercase tracking-wider block mb-1">Deep Clean Prices</span>
+                <h4 className="font-bold text-slate-900 group-hover:text-star-blue transition-colors text-sm mb-1">
+                  How Much Does a Deep Cleaning Cost in Charleston SC?
+                </h4>
+                <p className="text-xs text-slate-500">
+                  Flat-rate deep cleaning prices by home size, and how they compare to regular and move-out cleaning.
+                </p>
+              </Link>
+
+              <Link
                 href="/blog/how-often-should-you-have-your-house-cleaned-charleston-sc"
                 className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-star-blue hover:shadow-md transition-all group"
               >

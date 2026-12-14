@@ -204,7 +204,7 @@ const BlogPostShowerGlassGrout = () => {
         "name": "How much does professional bathroom deep cleaning cost in Charleston & Summerville, SC?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A comprehensive primary bathroom restoration—including glass descaling, grout scrub, tile sanitization, and chrome polishing—typically costs between $120 and $220 as a standalone service. At Star Cleaning SC it is included in a whole-home deep clean, priced at a flat rate by home size: for a typical 1,500–1,850 sq ft home, the first deep clean of a recurring plan is $356–$375 and a one-time deep clean is $508–$525."
+          "text": "A comprehensive primary bathroom restoration—including glass descaling, grout scrub, tile sanitization, and chrome polishing—typically costs between $120 and $220 as a standalone service. At Star Cleaning SC it is included in a whole-home deep clean, priced at a flat rate by home size: for a typical 1,500–1,850 sq ft home, a deep clean is $356–$375, whether it is the first visit of a recurring plan or a one-time clean."
         }
       }
     ]
@@ -718,7 +718,7 @@ const BlogPostShowerGlassGrout = () => {
               <div className="border-b border-slate-200 pb-5">
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">How much does professional bathroom deep cleaning cost in Charleston &amp; Summerville, SC?</h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  A comprehensive primary bathroom restoration—including glass descaling, grout scrub, tile sanitization, and chrome polishing—typically costs between $120 and $220 as a standalone service. At Star Cleaning SC it is included in a whole-home deep clean, priced at a flat rate by home size: for a typical 1,500–1,850 sq ft home, the first deep clean of a recurring plan is $356–$375 and a one-time deep clean is $508–$525. See <Link href="/house-cleaning-prices-charleston-sc" className="underline font-semibold">our flat-rate prices by home size</Link>.
+                  A comprehensive primary bathroom restoration—including glass descaling, grout scrub, tile sanitization, and chrome polishing—typically costs between $120 and $220 as a standalone service. At Star Cleaning SC it is included in a whole-home deep clean, priced at a flat rate by home size: for a typical 1,500–1,850 sq ft home, a deep clean is $356–$375, whether it is the first visit of a recurring plan or a one-time clean. See <Link href="/house-cleaning-prices-charleston-sc" className="underline font-semibold">our flat-rate prices by home size</Link>.
                 </p>
               </div>
             </div>

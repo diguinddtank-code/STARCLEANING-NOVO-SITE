@@ -136,7 +136,7 @@ export const servicesData: Record<ServiceSlug, ServiceData> = {
     ],
     reviewAuthors: ['Mariah Eddins', 'Elizabeth Rodriguez', 'Monica Schreiber', 'Laura Larramore', 'Sonya Haines', 'Luci Carter'],
     related: ['deep-cleaning', 'move-in-move-out-cleaning', 'vacation-rental-airbnb-cleaning'],
-    blog: ['how-often-should-you-have-your-house-cleaned-charleston-sc', 'how-much-does-house-cleaning-cost-in-charleston-sc', 'first-recurring-clean-charleston-summerville-sc'],
+    blog: ['what-does-house-cleaning-include-charleston-sc', 'how-often-should-you-have-your-house-cleaned-charleston-sc', 'how-much-does-house-cleaning-cost-in-charleston-sc'],
   },
 
   'deep-cleaning': {
@@ -220,7 +220,7 @@ export const servicesData: Record<ServiceSlug, ServiceData> = {
     ],
     reviewAuthors: ['Amanda Weatherford', 'Lama Hop', 'Tom Craven', 'Elizabeth Rodriguez', 'Katie Whitehouse', 'Tamara Chisolm'],
     related: ['residential-cleaning', 'move-in-move-out-cleaning', 'post-construction-cleaning'],
-    blog: ['deep-cleaning-vs-standard-cleaning-north-charleston', 'how-to-deep-clean-house-step-by-step-charleston-sc', 'how-to-remove-hard-water-stains-shower-glass-grout-charleston-sc'],
+    blog: ['deep-cleaning-cost-charleston-sc', 'deep-cleaning-vs-standard-cleaning-north-charleston', 'pollen-season-cleaning-charleston-sc'],
   },
 
   'move-in-move-out-cleaning': {
