@@ -94,19 +94,19 @@ export default function SubHero({ crumbs, eyebrow, title, lead, image, watermark
               </a>
             </div>
 
-            <ul className="sub-rise sub-d5 mt-9 grid max-w-lg grid-cols-2 gap-x-6 gap-y-3 border-t border-star-dark/10 pt-6 text-sm font-semibold text-slate-700">
-              <li className="flex items-center gap-2 whitespace-nowrap">
+            <ul className="sub-rise sub-d5 mt-9 grid max-w-lg grid-cols-[auto_auto] justify-between gap-x-2 gap-y-3 border-t border-star-dark/10 pt-6 text-[13px] font-semibold sm:grid-cols-2 sm:justify-normal sm:gap-x-6 sm:text-sm text-slate-700">
+              <li className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
                 <GoogleG className="h-4 w-4" />
                 {FACTS.rating} · {FACTS.reviewCountDisplay} reviews
               </li>
-              <li className="flex items-center gap-2 whitespace-nowrap">
-                <Flag className="h-4 w-4 text-star-blue" /> Veteran-owned
+              <li className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
+                <Flag className="h-4 w-4 shrink-0 text-star-blue" /> Veteran-owned
               </li>
-              <li className="flex items-center gap-2 whitespace-nowrap">
-                <BadgeCheck className="h-4 w-4 text-star-blue" /> Background-checked
+              <li className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
+                <BadgeCheck className="h-4 w-4 shrink-0 text-star-blue" /> Background-checked
               </li>
-              <li className="flex items-center gap-2 whitespace-nowrap">
-                <ShieldCheck className="h-4 w-4 text-star-blue" /> 24h re-clean guarantee
+              <li className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-star-blue" /> 24h re-clean guarantee
               </li>
             </ul>
           </div>

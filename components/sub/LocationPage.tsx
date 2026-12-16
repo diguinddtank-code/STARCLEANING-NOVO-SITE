@@ -22,6 +22,7 @@ import { Eyebrow, Title } from './ui';
 import { locationsData, LOCATION_ORDER, inPlace, type LocationData } from '@/lib/locationsData';
 import { servicesData, SERVICE_ORDER } from '@/lib/servicesData';
 import { homeReviews } from '@/data/reviews';
+import { GUIDE_PAGES, LOCAL_VS_FRANCHISE } from '@/lib/guidePages';
 import { abs, BUSINESS_ID, FACTS, breadcrumbSchema, faqSchema, webPageSchema, jsonLd } from '@/lib/site';
 
 export const FAMILY_PHOTOS = [
@@ -65,6 +66,8 @@ export default function LocationPage({ slug }: { slug: string }) {
   const neighborhoods = l.neighborhoods.slice(0, 5).join(', ');
   const answer = `Yes. Star Cleaning SC cleans homes across ${l.name}, including ${neighborhoods} (ZIP ${l.zips.join(', ')}). We offer weekly, bi-weekly and monthly house cleaning, deep cleaning, move-in and move-out cleaning, Airbnb turnovers, office cleaning and post-construction cleaning. We’re veteran-owned with ${FACTS.years} years of experience, every cleaner is background-checked, we’re rated ${FACTS.rating} stars on Google, and anything missed is re-cleaned free within 24 hours.`;
   const residential = servicesData['residential-cleaning'];
+  // The city's own "best house cleaning" guide, or the Charleston one for the towns without a page
+  const guide = GUIDE_PAGES.find((g) => g !== LOCAL_VS_FRANCHISE && g.city === l.name) ?? GUIDE_PAGES[0];
 
   const schema = jsonLd([
     webPageSchema({ path, name: l.metaTitle, description: l.metaDescription, image: l.heroImage.src, about: [cityAreaServed(l)] }),
@@ -169,6 +172,7 @@ export default function LocationPage({ slug }: { slug: string }) {
           groups={[
             { heading: 'Nearby service areas', links: l.nearby.map((n) => ({ label: `House cleaning ${inPlace(locationsData[n])}`, href: `/locations/${n}` })) },
             { heading: `Deep cleaning ${where}`, links: [{ label: `Deep cleaning ${where}, SC`, href: `/deep-cleaning-${slug}-sc` }] },
+            { heading: 'Compare before you book', links: [{ label: guide.crumb, href: guide.path }, { label: LOCAL_VS_FRANCHISE.crumb, href: LOCAL_VS_FRANCHISE.path }] },
             { heading: 'All services', links: SERVICE_ORDER.map((k) => ({ label: servicesData[k].name, href: `/services/${k}` })) },
           ]}
           blog={['how-much-does-house-cleaning-cost-in-charleston-sc', 'how-often-should-you-have-your-house-cleaned-charleston-sc', 'how-to-prepare-for-house-cleaners-checklist-charleston-sc']}

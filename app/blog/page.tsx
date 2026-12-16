@@ -25,6 +25,14 @@ const BlogIndex = () => {
   };
   const posts = [
     {
+      title: "What Happens Behind the Scenes of Your House Cleaning (Charleston SC)",
+      slug: "what-happens-behind-the-scenes-house-cleaning-charleston-sc",
+      excerpt: "How your visit is priced, planned and remembered: the flat-rate quote, the notes about your home, the schedule that keeps your team, and what happens if something is missed.",
+      date: "December 16, 2026",
+      category: "How We Work",
+      image: "/images/fullteam.png"
+    },
+    {
       title: "How Much Does a Deep Cleaning Cost in Charleston SC? (2026 Prices)",
       slug: "deep-cleaning-cost-charleston-sc",
       excerpt: "Real flat-rate deep cleaning prices by home size in Charleston, Summerville and Mount Pleasant, what you get for the price, and how it compares to regular and move-out cleaning.",

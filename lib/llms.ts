@@ -1,8 +1,9 @@
-import { BUSINESS_CONFIG } from './businessConfig';
+import { BUSINESS_CONFIG, SOFTWARE } from './businessConfig';
 import { BUSINESS_SUMMARY, FACTS, SITE_URL } from './site';
 import { servicesData, SERVICE_ORDER } from './servicesData';
 import { locationsData, LOCATION_ORDER, inPlace } from './locationsData';
 import { blogIndex } from './blogIndex';
+import { GUIDE_PAGES } from './guidePages';
 import { PRICES_PATH, PRICES_UPDATED, PRICE_ANSWER, RECURRING_ROWS, range } from './pricesPage';
 
 /** Text for /llms.txt and /llms-full.txt (llmstxt.org format), built from the same data as the pages. */
@@ -13,12 +14,13 @@ const keyFacts = () => `Key facts:
 - Type: house cleaning / maid service company (residential first; also move-in/move-out, vacation rental turnovers, offices and post-construction).
 - Office: ${FACTS.officeLabel} ${FACTS.office.postalCode}. A service-area business: the team cleans at the client's home or office; there is no walk-in storefront.
 - Service area: ${FACTS.serviceAreaLabel}. Towns: Charleston (Downtown, West Ashley), Mount Pleasant, Summerville (including Nexton and Cane Bay), North Charleston, Daniel Island, James Island, Johns Island, Goose Creek, Hanahan and Ladson.
-- Owner and founder: ${FACTS.owner}. Veteran-owned. ${FACTS.years} years cleaning Lowcountry homes.
+- Owner and founder: ${FACTS.owner}. Veteran-owned; identifies as women-owned on its Google profile. ${FACTS.years} years cleaning Lowcountry homes.
 - Google rating: ${FACTS.rating} out of 5 from ${FACTS.reviewCount} Google reviews (checked ${FACTS.reviewsVerifiedOn}). Google profile: ${BUSINESS_CONFIG.googleMapsShareUrl}
 - Insurance: ${FACTS.insurance}, licensed and bonded. Every team member is background-checked.
 - Guarantee: ${FACTS.guarantee}.
 - Supplies: the team brings all equipment and products (HEPA vacuums, color-coded microfiber, pH-neutral and pet-safe products).
 - Pricing: flat rate by home size (square feet, bedrooms, bathrooms) and type of clean, not by the hour. Full price tables: ${u(PRICES_PATH)}. Free estimate in about a minute at ${u('/quote')}; the team texts or calls back with the exact price.
+- Software: the schedule, quotes and notes about each home run on ${SOFTWARE.name} (${SOFTWARE.url}), software for residential cleaning companies that was built inside this company.
 - Hours: ${BUSINESS_CONFIG.hours.displayWeekday}; ${BUSINESS_CONFIG.hours.displaySaturday}; ${BUSINESS_CONFIG.hours.displaySunday} (Eastern Time).
 - Contact: phone and text ${FACTS.phone}, email ${FACTS.email}.`;
 
@@ -35,6 +37,8 @@ const deepList = () =>
   LOCATION_ORDER.map((s) => `- [Deep cleaning ${inPlace(locationsData[s])}, SC](${u(`/deep-cleaning-${s}-sc`)})`).join('\n');
 
 const blogList = () => blogIndex.map((b) => `- [${b.title}](${u(`/blog/${b.slug}`)})`).join('\n');
+
+const guideList = () => GUIDE_PAGES.map((g) => `### ${g.question}\n${g.answer}\nFull comparison: ${u(g.path)}`).join('\n\n');
 
 const profiles = () => FACTS.profiles.map((p) => `- ${p}`).join('\n');
 
@@ -62,6 +66,9 @@ ${serviceList()}
 ${PRICE_ANSWER}
 Bi-weekly price per visit by home size: ${RECURRING_ROWS.map((r) => `${r.size}: ${range(r.biweekly)}`).join('; ')}.
 - [House cleaning prices in Charleston, SC: every size and type of clean](${u(PRICES_PATH)})
+
+## How to compare house cleaners in the Charleston area
+${guideList()}
 
 ## Service areas
 ${areaList()}
@@ -142,6 +149,9 @@ ${services}
 
 ## Service areas
 ${areas}
+
+## How to compare house cleaners in the Charleston area
+${guideList()}
 
 ## Guides
 ${blogList()}

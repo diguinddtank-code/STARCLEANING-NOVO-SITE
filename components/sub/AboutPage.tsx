@@ -25,6 +25,7 @@ export const ABOUT_FAQS = [
   { q: 'Are your cleaners employees or contractors?', a: 'Employees. Every cleaner is background-checked, trained and insured before entering a home, and we work hard to keep the same team on your home every visit.' },
   { q: 'Are you insured and bonded?', a: 'Yes. Star Cleaning SC is licensed, bonded and insured, with $2M in general liability coverage.' },
   { q: 'What areas do you serve?', a: 'Charleston, Summerville, North Charleston, Mount Pleasant, James Island, Daniel Island, Johns Island, Ladson and nearby areas such as Goose Creek and Hanahan.' },
+  { q: 'How do you keep the schedule and the details of each home organized?', a: 'We use MaidIntel, software for residential cleaning companies that was built inside our own company. It keeps our recurring schedule, quotes and the notes about each home in one place. People still do the work and answer the phone.' },
   { q: 'What if I’m not happy with a cleaning?', a: 'Tell us within 24 hours and we come back to re-clean the area for free. No runaround.' },
 ];
 

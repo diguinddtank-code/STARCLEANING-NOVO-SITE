@@ -16,6 +16,7 @@ import BookSection from './BookSection';
 import StickyCta from './StickyCta';
 import { Eyebrow, Title } from './ui';
 import { servicesData, SERVICE_ORDER } from '@/lib/servicesData';
+import { GUIDE_PAGES } from '@/lib/guidePages';
 import { locationsData, LOCATION_ORDER, inPlace } from '@/lib/locationsData';
 import { homeReviews } from '@/data/reviews';
 import { abs, BUSINESS_ID, WEBSITE_ID, breadcrumbSchema, faqSchema, jsonLd } from '@/lib/site';
@@ -164,6 +165,7 @@ export function LocationsHub() {
           title="Deep cleaning"
           accent="by area."
           groups={[
+            { heading: 'How to compare', links: GUIDE_PAGES.map((g) => ({ label: g.crumb, href: g.path })) },
             { heading: 'Deep cleaning by area', links: areas.map((a) => ({ label: `Deep cleaning ${inPlace(a)}`, href: `/deep-cleaning-${a.slug}-sc` })) },
             { heading: 'Services', links: SERVICE_ORDER.map((k) => ({ label: servicesData[k].name, href: `/services/${k}` })) },
           ]}

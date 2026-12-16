@@ -2,9 +2,10 @@ import type { ReviewCardProps } from '@/components/ReviewCard';
 
 // Real 5-star reviews from Star Cleaning SC's Google Business Profile.
 // - Tom Craven, Amanda Weatherford and Sonya Haines were read live from the listing on 10/02/2026.
+// - Caroline Combs and James Mitchell Jr were read live from the listing on 12/16/2026.
 // - The rest were copied by the owner from the same profile on 10/02/2026.
 // Text is verbatim, except that line breaks are collapsed, a few long reviews are cut at a sentence
-// boundary (marked with an ellipsis), and two obvious typos were fixed ("wth", "100%satisfied").
+// boundary (marked with an ellipsis), and three obvious typos were fixed ("wth", "100%satisfied", "orderly,the").
 // Google only exposes relative dates ("3 weeks ago"), so dates here are month/year approximations.
 // Do not add a review that is not on the Google profile.
 const verifiedGoogleReviews: ReviewCardProps[] = [
@@ -54,6 +55,20 @@ const verifiedGoogleReviews: ReviewCardProps[] = [
     text: "Mariana and her team did an excellent job with our home. We are greatly appreciative of the professional and friendly service. We will continue to request their assistance!",
     author: "Heather Howell",
     date: "Aug 2026",
+    source: "google",
+    rating: 5,
+  },
+  {
+    text: "The sweet owner Mariana came to my house for a free consultation. She was amazing and gave me a reasonable price. Then I scheduled my first cleaning, and 2 ladies came to my house and cleaned for about 3 hours. Very fast, efficient, and courteous. I love supporting a small business. Finding trustworthy cleaners is priceless. Thank you for helping me clean my house.",
+    author: "Caroline Combs",
+    date: "Dec 2026",
+    source: "google",
+    rating: 5,
+  },
+  {
+    text: "Star Cleaning provided me a phenomenal clean at a reasonable price. Lidia did an amazing job at doing a thorough deep clean of my apartment. She left it spotless and orderly, the cleanest it’s been since I moved in. Definitely using the service on month-month basis.",
+    author: "James Mitchell Jr",
+    date: "Nov 2026",
     source: "google",
     rating: 5,
   },

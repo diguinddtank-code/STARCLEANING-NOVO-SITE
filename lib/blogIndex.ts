@@ -3,6 +3,11 @@ export interface BlogRef { slug: string; title: string; image: string }
 
 export const blogIndex: BlogRef[] = [
   {
+    slug: "what-happens-behind-the-scenes-house-cleaning-charleston-sc",
+    title: "What Happens Behind the Scenes of Your House Cleaning (Charleston SC)",
+    image: "/images/fullteam.png"
+  },
+  {
     slug: "deep-cleaning-cost-charleston-sc",
     title: "How Much Does a Deep Cleaning Cost in Charleston SC? (2026 Prices)",
     image: "/images/deep-cleaning.webp"

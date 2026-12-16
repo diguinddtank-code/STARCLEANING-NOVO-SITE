@@ -2,6 +2,7 @@ import { MetadataRoute } from 'next';
 import { locationsData } from '@/lib/locationsData';
 import { PAGES_UPDATED } from '@/lib/site';
 import { PRICES_PATH, PRICES_UPDATED } from '@/lib/pricesPage';
+import { GUIDE_PAGES, GUIDES_UPDATED } from '@/lib/guidePages';
 
 // Bump this only when you actually edit a page's content — it is used as the
 // lastModified date sent to search engines. Using `new Date()` here would
@@ -73,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/reviews`,
-      lastModified: new Date('2026-12-14'),
+      lastModified: new Date('2026-12-16'),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
@@ -147,8 +148,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.95,
   }));
 
+  // "Best house cleaning in <city>" and "local or franchise" pages
+  const guideRoutes = GUIDE_PAGES.map((g) => ({
+    url: `${baseUrl}${g.path}`,
+    lastModified: new Date(GUIDES_UPDATED),
+    changeFrequency: 'monthly' as const,
+    priority: 0.9,
+  }));
+
   // Blog posts
   const blogPosts = [
+    'what-happens-behind-the-scenes-house-cleaning-charleston-sc',
     'deep-cleaning-cost-charleston-sc',
     'what-does-house-cleaning-include-charleston-sc',
     'pollen-season-cleaning-charleston-sc',
@@ -189,5 +199,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...routes, ...serviceRoutes, ...locationRoutes, ...cityRoutes, ...blogRoutes];
+  return [...routes, ...serviceRoutes, ...locationRoutes, ...cityRoutes, ...guideRoutes, ...blogRoutes];
 }

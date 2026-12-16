@@ -2,6 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Medal, Phone, Mail, Clock, MapPin } from 'lucide-react';
+import { SOFTWARE } from '@/lib/businessConfig';
 import { FacebookIcon, GoogleIcon, InstagramIcon } from './BrandIcons';
 
 const Footer: React.FC = () => {
@@ -108,7 +109,13 @@ const Footer: React.FC = () => {
         
         {/* FOOTER BOTTOM BAR */}
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 font-medium">
-          <p>&copy; {new Date().getFullYear()} Star Cleaning SC. All Rights Reserved.</p>
+          <p className="text-center md:text-left">
+            &copy; {new Date().getFullYear()} Star Cleaning SC. All Rights Reserved.
+            <span className="block mt-1">
+              Our schedule runs on{' '}
+              <a href={SOFTWARE.url} target="_blank" rel="noopener" className="text-gray-400 underline underline-offset-2 hover:text-white transition-colors">{SOFTWARE.name}</a>
+            </span>
+          </p>
           <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 mt-4 md:mt-0">
             <Link prefetch={false} href="/reviews" className="hover:text-white transition-colors">Reviews</Link>
             <Link prefetch={false} href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>

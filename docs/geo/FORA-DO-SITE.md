@@ -105,14 +105,10 @@ Quando o Yelp estiver no ar, me avise. Eu coloco o link no site e o logo do Yelp
 
 1. **Bing Places** (bingplaces.com): "Import from Google Business Profile". Confira se o nome e o telefone vieram iguais.
 2. **Bing Webmaster Tools** (bing.com/webmasters): "Import from Google Search Console". Depois disso, o sitemap já vem junto.
-3. **IndexNow** (avisa o Bing na hora em que uma página muda):
-   - Crie uma chave: qualquer sequência de 32 letras e números (por exemplo, gerada em um gerador de UUID, sem os hífens).
-   - Na Vercel, em Settings > Environment Variables, crie `INDEXNOW_KEY` com essa chave e faça um novo deploy.
-   - Teste: https://www.starcleaningsc.com/indexnow-key.txt tem que mostrar a chave.
-   - Depois de cada publicação grande, rode no terminal desta pasta (trocando pela sua chave):
+3. **IndexNow** (avisa o Bing na hora em que uma página muda): já está pronto, não precisa criar chave nem mexer na Vercel. O arquivo de verificação está em `public/`. Depois de cada publicação grande, rode nesta pasta:
 
 ```powershell
-$env:INDEXNOW_KEY='SUA_CHAVE'; npm run indexnow
+npm run indexnow
 ```
 
 4. Em Bing Webmaster Tools > "AI Performance" você vê quantas vezes o site foi citado pelo Copilot.
@@ -136,9 +132,20 @@ $env:INDEXNOW_KEY='SUA_CHAVE'; npm run indexnow
 | Nextdoor | O perfil já existe. Conferir se o nome, o telefone e o site estão iguais e pedir recomendações aos clientes ("Recommend"). |
 | BBB (bbb.org) | Perfil gratuito: "Get listed". A acreditação é paga e opcional. |
 | Angi | Perfil gratuito de empresa. As leads pagas são opcionais. |
-| Thumbtack | Só se você for usar. Se não, tiramos o logo da home. |
+| **Thumbtack** | **O perfil já existe** (5,0 com 6 avaliações) e foi o único resultado da Star que a busca achou em 16/12/2026. Está desatualizado: mostra aberto no domingo e fechado na segunda, e o texto diz "15 years". Corrigir: horário (seg a sex 9–17, sáb 9–15), 18 anos, fotos, site e a descrição do bloco 0. |
 | Foursquare | business.foursquare.com: reivindicar o local (algumas IAs usam esses dados). |
 | Câmaras de comércio | Greater Summerville / Dorchester County Chamber e Charleston Metro Chamber: o diretório de membros gera uma menção local forte. |
+
+---
+
+## O que a busca mostrou em 16/12/2026
+
+Perguntas testadas: "best house cleaning company in Summerville SC", "best house cleaning service in Charleston SC reviews", "best house cleaners Mount Pleasant SC" e o próprio nome da Star.
+
+- As respostas vieram quase todas de **Thumbtack, Angi, HomeAdvisor, Care.com e Expertise.com**. O site da Star não apareceu nem na busca pelo nome.
+- A lista **"17 Best Charleston, SC House Cleaning Services" da Expertise.com** foi atualizada em 14/12/2026 e a Star não está nela, mesmo com mais avaliações no Google do que várias que estão. É a primeira lista para pedir entrada.
+- Ordem que eu faria: corrigir o Thumbtack, criar o Yelp, importar no Bing Places, criar o Angi e pedir entrada na Expertise.com.
+- Páginas novas no site para essas perguntas: `/best-house-cleaning-charleston-sc`, `/best-house-cleaning-summerville-sc`, `/best-house-cleaning-mount-pleasant-sc` e `/local-vs-franchise-house-cleaning-charleston-sc`. Elas ensinam a comparar e dizem que somos uma das empresas; não têm ranking.
 
 ---
 

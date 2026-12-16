@@ -296,6 +296,7 @@ export default function ChooseCleaningCompanyGuide() {
                   ['/blog/independent-cleaner-vs-cleaning-company-charleston-sc', 'Independent cleaner vs. cleaning company in Charleston'],
                   ['/blog/what-house-cleaners-will-not-clean-charleston-sc', 'What house cleaners do not clean'],
                   ['/blog/how-to-prepare-for-house-cleaners-checklist-charleston-sc', 'How to prepare for house cleaners (15-minute checklist)'],
+                  ['/blog/what-happens-behind-the-scenes-house-cleaning-charleston-sc', 'What happens behind the scenes of your house cleaning'],
                   ['/blog/how-often-should-you-have-your-house-cleaned-charleston-sc', 'How often should you have your house cleaned?'],
                   ['/reviews', `Star Cleaning SC reviews (${FACTS.rating} stars, ${FACTS.reviewCount} on Google)`],
                 ].map(([href, label]) => (
