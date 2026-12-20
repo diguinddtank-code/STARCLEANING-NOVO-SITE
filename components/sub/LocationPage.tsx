@@ -112,7 +112,7 @@ export default function LocationPage({ slug }: { slug: string }) {
         <Ticker items={[...l.neighborhoods, ...l.landmarks.filter((x) => !l.neighborhoods.includes(x))]} />
         {senior ? (
           <QuickAnswer
-            question={`Who cleans houses in ${l.name}, SC?`}
+            question={`Who cleans houses ${where}, SC?`}
             answer={answer}
             updated={senior.updated}
             facts={[

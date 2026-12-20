@@ -54,9 +54,9 @@ export const locationsData: Record<string, LocationData> = {
     county: 'Charleston County',
     wiki: 'https://en.wikipedia.org/wiki/Charleston,_South_Carolina',
     wikidata: 'https://www.wikidata.org/wiki/Q47716',
-    metaTitle: 'House Cleaning Charleston SC | Veteran-Owned Maids | Star Cleaning',
+    metaTitle: 'House Cleaning in Charleston, SC | Historic Homes | Star Cleaning',
     metaDescription:
-      'House cleaning in Charleston, SC: downtown, South of Broad, West Ashley. Recurring, deep and move-out cleaning. Veteran-owned, 4.9★ on Google, free quote.',
+      'Veteran-owned house cleaning in Charleston, SC: South of Broad, Harleston Village, Wagener Terrace and West Ashley. Flat prices by home size, no contract. Free quote online.',
     tagline: 'From South of Broad to West Ashley',
     intro:
       'Historic Charleston homes ask for a gentler touch than a typical house. Original heart-pine floors, antique plaster and brass fixtures near South of Broad and the historic peninsula don’t hold up to harsh chemicals, and our humid, salty air pushes mildew into bathroom grout and window sills faster than almost anywhere else in the Lowcountry. Our veteran-owned, background-checked team uses pH-neutral products that protect delicate surfaces while still getting a genuinely deep clean, and puts extra time into grout lines, exhaust vents and wood trim. Spend your Saturday at the City Market or walking The Battery. We’ll take care of the rest.',
@@ -74,10 +74,8 @@ export const locationsData: Record<string, LocationData> = {
     ],
     faqs: [
       { q: 'Do you clean historic homes downtown without damaging original materials?', a: 'Yes. We use pH-neutral, non-abrasive products on heart-pine floors, original plaster and antique brass, and hand-wipe delicate trim instead of using harsh scrubbing tools that could strip finishes.' },
-      { q: 'Do you handle parking and access on the peninsula?', a: 'Yes. Our teams are used to downtown parking and narrow alleys. Tell us about permits, gate codes or lockboxes when you book and we plan around them.' },
-      { q: 'Do I need to be home while you clean my Charleston home?', a: 'No. Many clients give us a door code or lockbox while they’re at work or out enjoying the city. Every team member is background-checked, and the company is insured.' },
-      { q: 'How much does house cleaning cost in Charleston?', a: 'It depends on square footage, bedrooms and bathrooms, and the type of clean. Request a free quote online and we’ll confirm your exact price personally.' },
-      { q: 'Are your products safe for pets?', a: 'Yes. Charleston is a dog-friendly city, and we use eco-friendly, pet-safe products in every home.' },
+      { q: 'Do you handle parking and access on the peninsula?', a: 'Yes. Tell us about parking, permits, gate codes or lockboxes when you book and the team plans around them.' },
+      { q: 'Do I need to be home while you clean my Charleston home?', a: 'No. Many clients give us a door code or lockbox while they are at work. Every team member is a background-checked employee, and the company is insured.' },
       { q: 'Do you offer move-out cleaning in Charleston?', a: 'Yes, across the peninsula and West Ashley, including inside appliances, cabinets and closets, so the home is ready for the next resident.' },
     ],
     serviceDescriptions: [
@@ -101,6 +99,19 @@ export const locationsData: Record<string, LocationData> = {
       ],
     },
     coordinates: { lat: 32.7765, lng: -79.9311 },
+    senior: {
+      updated: '2026-12-20',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Charleston, from South of Broad and Harleston Village to Wagener Terrace and West Ashley. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      areas: [
+        { name: 'South of Broad and the French Quarter', note: 'Historic homes with heart-pine floors, original plaster and antique brass: pH-neutral products and hand-detailing, never harsh scrubbing.' },
+        { name: 'Harleston Village and Radcliffeborough', note: 'Peninsula homes and condos. Tell us once about parking, permits, gates or lockboxes and the team plans around them.' },
+        { name: 'Cannonborough-Elliotborough', note: 'Older peninsula homes where humidity and salt air push mildew into grout and sills, so bathrooms and vents get extra time.' },
+        { name: 'Wagener Terrace', note: 'Older homes with tall baseboards and trim that collect dust; the checklist gives wood trim and vents extra time.' },
+        { name: 'Avondale and West Ashley', note: 'Family homes and condos west of the Ashley River: recurring, deep and move-out cleaning with the same checklist and prices.' },
+        { name: 'Carolina Bay', note: 'Newer homes in West Ashley: recurring cleaning, plus move-in cleans for new owners.' },
+      ],
+      alsoServe: [],
+    },
   },
 
   'north-charleston': {
@@ -109,9 +120,9 @@ export const locationsData: Record<string, LocationData> = {
     county: 'Charleston County',
     wiki: 'https://en.wikipedia.org/wiki/North_Charleston,_South_Carolina',
     wikidata: 'https://www.wikidata.org/wiki/Q847538',
-    metaTitle: 'House Cleaning North Charleston SC | Park Circle & More | Star',
+    metaTitle: 'House Cleaning in North Charleston, SC | Park Circle | Star Cleaning',
     metaDescription:
-      'House cleaning in North Charleston, SC: Park Circle, Oak Terrace, Coosaw Creek. Recurring, deep and move-out cleaning. Veteran-owned, 4.9★ on Google.',
+      'Veteran-owned house cleaning in North Charleston, SC: Park Circle, Oak Terrace Preserve, Coosaw Creek and near Joint Base Charleston. Flat prices by home size. Free quote online.',
     tagline: 'Park Circle, Oak Terrace & beyond',
     intro:
       'North Charleston moves fast. Between long shifts, commutes and Park Circle’s evening rush, most residents don’t have a spare weekend for scrubbing floors. Our veteran-owned, background-checked team knows the difference between a Park Circle bungalow, a townhome off Rivers Avenue and an apartment near Joint Base Charleston, and cleans each one the way it needs. Pet-safe, eco-friendly products on every visit, whether it’s a weekly clean or a full post-construction cleanup. Focus on your week. The house is on us.',
@@ -128,12 +139,10 @@ export const locationsData: Record<string, LocationData> = {
       { title: 'Military-family friendly', desc: 'Veteran-owned and used to working around PCS moves and base schedules.' },
     ],
     faqs: [
-      { q: 'Can you clean apartments and rentals near Park Circle between tenants?', a: 'Yes. North Charleston has one of our highest volumes of apartment and rental turnovers, and our move-out clean covers inside cabinets, appliances and closets.' },
-      { q: 'Are your cleaners background-checked?', a: 'Yes. Every team member is background-checked and trained before entering a home, and the company is licensed, bonded and insured.' },
-      { q: 'Do I need to provide cleaning supplies?', a: 'No. We bring professional, pet-safe supplies and equipment to every job.' },
+      { q: 'Can you clean apartments and rentals between tenants in North Charleston?', a: 'Yes. Our move-out clean covers inside cabinets, appliances and closets, so the unit is ready for the walk-through.' },
+      { q: 'Do you offer a military discount?', a: 'Yes. Military families get 10% off. We are veteran-owned and plan move-out cleans around PCS dates.' },
+      { q: 'Are your cleaners background-checked?', a: 'Yes. Every cleaner is a W-2 employee, background-checked and drug-tested, and the company is licensed, bonded and insured.' },
       { q: 'How do I get a quote for North Charleston?', a: 'Fill out the one-minute form with your home’s details, or call or text (843) 297-9935. We confirm your exact price personally.' },
-      { q: 'What happens if I’m not happy with the cleaning?', a: 'Tell us within 24 hours and we come back to re-clean the area for free.' },
-      { q: 'What are your hours?', a: 'Monday to Friday 9 AM–5 PM and Saturday 9 AM–3 PM. Tell us what works for your schedule when you request a quote.' },
     ],
     serviceDescriptions: [
       'Recurring cleaning for Park Circle bungalows, townhomes and family homes.',
@@ -156,6 +165,18 @@ export const locationsData: Record<string, LocationData> = {
       ],
     },
     coordinates: { lat: 32.8546, lng: -79.9748 },
+    senior: {
+      updated: '2026-12-20',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across North Charleston, from Park Circle and Oak Terrace Preserve to Coosaw Creek and the neighborhoods near Joint Base Charleston. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      areas: [
+        { name: 'Park Circle', note: 'Older bungalows with tall baseboards, original floors and window tracks that hold dust; a deep clean hand-wipes all of it.' },
+        { name: 'Oak Terrace Preserve', note: 'Newer homes next to Park Circle: recurring cleaning on a weekly, bi-weekly or monthly plan.' },
+        { name: 'Coosaw Creek', note: 'Family homes: standing visits so the house stays handled through long work weeks.' },
+        { name: 'Charleston Farms', note: 'Homes, townhomes and rentals: move-out cleans inside cabinets, appliances and closets, ready for the walk-through.' },
+        { name: 'Near Joint Base Charleston', note: 'Military families: move-out cleans timed to PCS dates, and 10% off for military families.' },
+      ],
+      alsoServe: [{ name: 'Hanahan', zip: '29410', note: 'next to North Charleston, with the same team and prices' }],
+    },
   },
 
   ladson: {
@@ -164,9 +185,9 @@ export const locationsData: Record<string, LocationData> = {
     county: 'Berkeley, Charleston & Dorchester Counties',
     wiki: 'https://en.wikipedia.org/wiki/Ladson,_South_Carolina',
     wikidata: 'https://www.wikidata.org/wiki/Q2136587',
-    metaTitle: 'House Cleaning Ladson SC | Veteran-Owned | Star Cleaning SC',
+    metaTitle: 'House Cleaning in Ladson, SC | Wescott & Exchange Park | Star Cleaning',
     metaDescription:
-      'House cleaning in Ladson, SC near Exchange Park, Wescott and Joint Base Charleston. Recurring, deep and move-out cleaning. Veteran-owned, 4.9★ on Google.',
+      'Veteran-owned house cleaning in Ladson, SC: Wescott Plantation, the Exchange Park area and near Joint Base Charleston. Flat prices by home size, 10% military discount. Free quote.',
     tagline: 'Near Exchange Park, Wescott & the base',
     intro:
       'A lot of our Ladson clients are military families near Joint Base Charleston, and between deployments, PCS moves and fair season at Exchange Park, a spotless house is usually the last thing on the schedule. As a veteran-owned company, we get it. Ladson’s clay soil tracks into entryways and hallways faster than typical suburban dirt, so our checklists give floors and baseboards extra attention. Every visit uses pet-safe products and a background-checked crew, whether you need a one-time deep clean or a standing plan. Spend your weekend at Wescott or the fair. We’ll already be at the house.',
@@ -183,12 +204,10 @@ export const locationsData: Record<string, LocationData> = {
       { title: 'Family & pet safe', desc: 'Eco-friendly, pet-safe products that are tough on dirt and gentle on kids and dogs.' },
     ],
     faqs: [
-      { q: 'Does a deep clean remove red clay from floors and entryways?', a: 'In most cases, yes. Our deep clean includes hand-scrubbing entryway tile and hallway floors to lift ground-in clay residue that regular mopping leaves behind.' },
-      { q: 'Can you work around a PCS move?', a: 'Yes. We work with many military families near Joint Base Charleston. Book your move-out clean as soon as you have dates and we’ll fit it to your timeline.' },
+      { q: 'Does a deep clean remove red clay from floors and entryways?', a: 'In most cases, yes. Our deep clean hand-scrubs entryway tile and hallway floors to lift ground-in clay that regular mopping leaves behind.' },
+      { q: 'Can you work around a PCS move?', a: 'Yes. Book your move-out clean as soon as you have dates and we fit it to your timeline. Military families get 10% off.' },
       { q: 'Are you insured and bonded?', a: 'Yes. Star Cleaning SC is licensed, bonded and insured, with $2M in general liability coverage.' },
-      { q: 'What’s included in a standard cleaning?', a: 'Dusting, vacuuming, mopping, full bathroom sanitation, kitchen counters and appliance fronts, the microwave inside and out, and making beds.' },
-      { q: 'Do I need to be home?', a: 'No. Most Ladson clients give us a garage code or lockbox so we can clean while they’re at work or running errands.' },
-      { q: 'Do you offer move-out cleaning in Ladson?', a: 'Yes, for homes, townhouses and apartments, including inside cabinets, drawers and appliances.' },
+      { q: 'Do I need to be home?', a: 'No. Many Ladson clients give us a garage code or lockbox so we can clean while they are at work or running errands.' },
     ],
     serviceDescriptions: [
       'Family-friendly recurring cleaning for Ladson’s growing neighborhoods.',
@@ -211,6 +230,17 @@ export const locationsData: Record<string, LocationData> = {
       ],
     },
     coordinates: { lat: 33.0107, lng: -80.1101 },
+    senior: {
+      updated: '2026-12-20',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Ladson, from Wescott Plantation and the Exchange Park area to the neighborhoods near Joint Base Charleston. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      areas: [
+        { name: 'Wescott Plantation', note: 'Family homes where red clay tracks into entryways and hallways; floors and baseboards get an extra pass.' },
+        { name: 'Exchange Park area', note: 'Busy households: one-time deep cleans and standing weekly or bi-weekly plans.' },
+        { name: 'College Park Road corridor', note: 'Homes, townhouses and apartments: move-out cleaning inside cabinets, drawers and appliances.' },
+        { name: 'Near Joint Base Charleston', note: 'Military families: move-out cleans fitted to PCS dates, and 10% off for military families.' },
+      ],
+      alsoServe: [],
+    },
   },
 
   summerville: {
@@ -284,9 +314,9 @@ export const locationsData: Record<string, LocationData> = {
     county: 'Charleston County',
     wiki: 'https://en.wikipedia.org/wiki/James_Island,_South_Carolina',
     wikidata: 'https://www.wikidata.org/wiki/Q6136614',
-    metaTitle: 'House Cleaning James Island SC | Near Folly Beach | Star Cleaning',
+    metaTitle: 'House Cleaning on James Island, SC | Near Folly Beach | Star Cleaning',
     metaDescription:
-      'House cleaning on James Island, SC near Folly Beach and Riverland Terrace: sand, salt air and humidity handled. Veteran-owned, pet-safe, 4.9★ on Google.',
+      'Veteran-owned house cleaning on James Island, SC: Riverland Terrace, Stiles Point, Lighthouse Point and the Folly Road corridor. Flat prices by home size. Free quote online.',
     tagline: 'Sand, salt air and marsh humidity, handled',
     intro:
       'Living minutes from Folly Beach means sand and salt air end up in your house whether you track them in on purpose or not. Salt residue builds up on bathroom fixtures and window tracks faster than inland, and fine sand works into grout lines within days. Our veteran-owned, background-checked team cuts mineral film from fixtures and gives entryway floors extra attention near Riverland Drive and James Island County Park, with pet-safe, eco-friendly products on every visit. Take the dog to the county park or head out to Folly. We’ll get the sand out of the grout.',
@@ -303,12 +333,10 @@ export const locationsData: Record<string, LocationData> = {
       { title: 'Pet-safe products', desc: 'James Island loves its dogs. Every product we use is safe for them.' },
     ],
     faqs: [
-      { q: 'Can you clean up sand and salt residue from beach trips?', a: 'Yes, it’s one of our most common James Island requests. Entryway floors, window tracks and bathroom fixtures get extra attention to clear tracked-in sand and salt-air film.' },
+      { q: 'Can you clean up sand and salt residue from beach trips?', a: 'Yes. Entryway floors, window tracks and bathroom fixtures get extra attention to clear tracked-in sand and salt-air film.' },
       { q: 'Do you clean Airbnbs near Folly Beach between guests?', a: 'Yes. We offer same-day turnovers for vacation rentals near Folly Beach and James Island County Park, timed around your checkout and check-in.' },
-      { q: 'Are your cleaners insured and background-checked?', a: 'Yes. Every team member is background-checked, and the company is licensed, bonded and insured.' },
-      { q: 'Do I need to be home?', a: 'No. Many clients leave a key or door code so we can clean while they’re at work or out on the island.' },
-      { q: 'How much does house cleaning cost on James Island?', a: 'It depends on square footage, rooms and the type of service. Get a free quote online and we’ll confirm the price with you.' },
-      { q: 'What if I’m not happy with the cleaning?', a: 'Call us within 24 hours and we come back to re-clean the area at no cost.' },
+      { q: 'Are your cleaners insured and background-checked?', a: 'Yes. Every cleaner is a background-checked W-2 employee, and the company is licensed, bonded and insured.' },
+      { q: 'Do I need to be home?', a: 'No. Many clients leave a key or door code so we can clean while they are at work or out on the island.' },
     ],
     serviceDescriptions: [
       'Recurring cleaning for James Island homes dealing with sand, salt air and humidity.',
@@ -331,6 +359,18 @@ export const locationsData: Record<string, LocationData> = {
       ],
     },
     coordinates: { lat: 32.7302, lng: -79.954 },
+    senior: {
+      updated: '2026-12-20',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across James Island, from Riverland Terrace and Stiles Point to Lighthouse Point and the Folly Road corridor. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      areas: [
+        { name: 'Riverland Terrace', note: 'Homes near the marsh, where humidity feeds mildew in closets, grout and sills; detailed scrubbing and drying.' },
+        { name: 'Stiles Point', note: 'Homes near the water: salt-air film cut from shower glass, faucets and windows.' },
+        { name: 'Lighthouse Point', note: 'Family homes: fine beach sand scrubbed out of grout, window tracks and door thresholds.' },
+        { name: 'Clearview', note: 'Recurring, deep and move-out cleaning, with the same checklist and prices as the rest of James Island.' },
+        { name: 'Folly Road corridor', note: 'Rentals and homes on the way to Folly Beach: same-day turnovers for vacation rentals, timed to checkout and check-in.' },
+      ],
+      alsoServe: [],
+    },
   },
 
   'daniel-island': {
@@ -339,9 +379,9 @@ export const locationsData: Record<string, LocationData> = {
     county: 'Berkeley County',
     wiki: 'https://en.wikipedia.org/wiki/Daniel_Island',
     wikidata: 'https://www.wikidata.org/wiki/Q5217586',
-    metaTitle: 'House Cleaning Daniel Island SC | Stone-Safe, Detail-First | Star',
+    metaTitle: 'House Cleaning on Daniel Island, SC | Stone-Safe | Star Cleaning',
     metaDescription:
-      'House cleaning on Daniel Island, SC: natural stone, custom cabinetry and hardwood cared for with pH-neutral products. Veteran-owned, 4.9★ on Google.',
+      'Veteran-owned house cleaning on Daniel Island, SC, near Center Park, Smythe Park and Daniel Island Park. Stone-safe products, flat prices by home size. Free quote online.',
     tagline: 'Detail-first care for finished homes',
     intro:
       'Many Daniel Island homes are finished with natural stone, custom cabinetry and wide-plank hardwood, materials that don’t respond well to a generic all-purpose spray. We bring 18 years of experience and pH-neutral, stone-safe products, hand-detailing instead of one-size-fits-all methods. Our veteran-owned, background-checked team coordinates gate and community access ahead of time, so you don’t need to be home. Whether it’s weekly upkeep or a full deep clean, we treat your home like the investment it is. Enjoy the island. We’ll handle the details.',
@@ -360,10 +400,8 @@ export const locationsData: Record<string, LocationData> = {
     faqs: [
       { q: 'Are your products safe for natural stone and custom hardwood?', a: 'Yes. We use pH-neutral, non-abrasive products on natural stone, quartz and hardwood, and avoid acidic or abrasive cleaners that could dull or etch high-end finishes.' },
       { q: 'Can your team access gated communities on Daniel Island?', a: 'Yes. Share any visitor registration details or codes when you book, and we coordinate access ahead of time.' },
-      { q: 'How do I know I can trust your cleaners?', a: 'Every team member is background-checked and trained before entering a home, and the company carries $2M in general liability coverage.' },
-      { q: 'What’s included in a deep clean?', a: 'Everything in a regular clean plus hand-wiped baseboards and frames, scrubbed grout, hard-water removal, ceiling fans, vents and blinds, and cleaning under light furniture.' },
-      { q: 'How much does house cleaning cost on Daniel Island?', a: 'Pricing depends on square footage, rooms and the service. Request a free quote online and we confirm the exact price with you.' },
-      { q: 'Do I need to provide equipment?', a: 'No. Your team arrives with professional vacuums, mops and eco-friendly, pet-safe supplies.' },
+      { q: 'How do I know I can trust your cleaners?', a: 'Every cleaner is a W-2 employee, background-checked and drug-tested, and the company carries $2M in general liability coverage.' },
+      { q: 'What is included in a deep clean?', a: 'Everything in a regular clean plus hand-wiped baseboards and frames, scrubbed grout, hard-water removal, ceiling fans, vents and blinds, and cleaning under light furniture.' },
     ],
     serviceDescriptions: [
       'Recurring cleaning for Daniel Island’s neighborhoods and golf-course homes.',
@@ -386,6 +424,17 @@ export const locationsData: Record<string, LocationData> = {
       ],
     },
     coordinates: { lat: 32.8605, lng: -79.9016 },
+    senior: {
+      updated: '2026-12-20',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Daniel Island, from the homes near Center Park and Smythe Park to Daniel Island Park. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      areas: [
+        { name: 'Near Center Park and the town center', note: 'Homes and condos with natural stone and custom cabinetry: pH-neutral, non-abrasive products and hand-detailing.' },
+        { name: 'Smythe Park area', note: 'Wide-plank hardwood dry-dusted and damp-cleaned the right way, so it looks rich, not cloudy.' },
+        { name: 'Daniel Island Park', note: 'Gated community: share visitor registration or codes once and we coordinate access ahead of every visit.' },
+        { name: 'Codner’s Ferry Park area', note: 'Crown molding, built-ins and millwork hand-detailed, the parts a fast clean skips.' },
+      ],
+      alsoServe: [],
+    },
   },
 
   'johns-island': {
@@ -394,9 +443,9 @@ export const locationsData: Record<string, LocationData> = {
     county: 'Charleston County',
     wiki: 'https://en.wikipedia.org/wiki/Johns_Island,_South_Carolina',
     wikidata: 'https://www.wikidata.org/wiki/Q6268062',
-    metaTitle: 'House Cleaning Johns Island SC | Farmhouses & New Builds | Star',
+    metaTitle: 'House Cleaning on Johns Island, SC | New Builds | Star Cleaning',
     metaDescription:
-      'House cleaning on Johns Island, SC: farmhouses, new builds and waterfront homes off River Road and Maybank Highway. Veteran-owned, 4.9★ on Google.',
+      'Veteran-owned house cleaning on Johns Island, SC: Maybank Highway, River Road, Fenwick Hall and the Kiawah River area. Flat prices by home size. Free quote online.',
     tagline: 'From River Road farmhouses to new builds',
     intro:
       'Johns Island homes see a different kind of dirt than the rest of Charleston: fine dust and grit from unpaved roads near River Road and Maybank Highway, plus leftover construction dust in the newer neighborhoods going up near the Angel Oak. We scope each visit around the actual square footage, since so many properties here sit on larger lots, and put extra time into entryway floors, window sills and air vents. Veteran-owned, background-checked and pet-safe, whether you’re on a working farm, in a new build or on the water. Enjoy the quieter side of the Lowcountry. We’ll handle the dust.',
@@ -413,12 +462,10 @@ export const locationsData: Record<string, LocationData> = {
       { title: 'Trusted while you’re away', desc: 'Many waterfront owners are away for long stretches. We coordinate access and lock up properly.' },
     ],
     faqs: [
-      { q: 'Do you clean homes on larger rural properties?', a: 'Yes. Many Johns Island clients have larger homes on bigger lots, and we scope the visit and price around the actual square footage.' },
-      { q: 'Can you handle post-construction cleaning for new developments?', a: 'Yes. With the growth off River Road and Maybank Highway, post-construction and first move-in cleans are among our most requested services here.' },
-      { q: 'Do you clean waterfront homes while owners are away?', a: 'Yes. We regularly work with owners who are away for extended periods, coordinating access and securing the home after each visit.' },
-      { q: 'Are your products safe for pets?', a: 'Yes. We use eco-friendly, pet-safe products for household pets like dogs and cats.' },
-      { q: 'How much does house cleaning cost on Johns Island?', a: 'It depends on square footage, bedrooms and bathrooms, and the service. Request a free quote and we build the price around your property.' },
-      { q: 'Do I need to be home?', a: 'No. Many rural and waterfront clients provide a gate code or lockbox. Every team member is background-checked.' },
+      { q: 'Do you clean homes on larger rural properties?', a: 'Yes. We scope the visit and the price around the actual square footage, so larger homes get a properly sized team.' },
+      { q: 'Can you handle post-construction cleaning for new developments?', a: 'Yes. We clear construction dust from cabinets, vents, sills and floors in the new neighborhoods off River Road and Maybank Highway, before or after move-in.' },
+      { q: 'Do you clean waterfront homes while owners are away?', a: 'Yes. We work with owners who are away for long stretches, coordinating access and securing the home after each visit.' },
+      { q: 'Do I need to be home?', a: 'No. Many rural and waterfront clients provide a gate code or lockbox. Every cleaner is a background-checked employee.' },
     ],
     serviceDescriptions: [
       'Recurring cleaning for farmhouses, new builds and larger properties.',
@@ -441,6 +488,17 @@ export const locationsData: Record<string, LocationData> = {
       ],
     },
     coordinates: { lat: 32.7247, lng: -80.0398 },
+    senior: {
+      updated: '2026-12-20',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Johns Island, from the Maybank Highway corridor and River Road to Fenwick Hall and the Kiawah River area. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      areas: [
+        { name: 'Maybank Highway corridor', note: 'Newer neighborhoods near the Angel Oak, where construction dust sits in cabinets and vent covers long after move-in.' },
+        { name: 'River Road', note: 'Farmhouses and homes near unpaved roads: entryways, sills and vents get extra time for road grit.' },
+        { name: 'Fenwick Hall', note: 'Larger homes on bigger lots: the visit and the price are scoped to the real square footage.' },
+        { name: 'Kiawah River area', note: 'Waterfront homes whose owners are often away: access coordinated and the home locked up after every visit.' },
+      ],
+      alsoServe: [],
+    },
   },
 
   'mount-pleasant': {
@@ -449,9 +507,9 @@ export const locationsData: Record<string, LocationData> = {
     county: 'Charleston County',
     wiki: 'https://en.wikipedia.org/wiki/Mount_Pleasant,_South_Carolina',
     wikidata: 'https://www.wikidata.org/wiki/Q1010216',
-    metaTitle: 'House Cleaning Mount Pleasant SC | Old Village to Carolina Park',
+    metaTitle: 'House Cleaning in Mount Pleasant, SC | Old Village | Star Cleaning',
     metaDescription:
-      'House cleaning in Mount Pleasant, SC: Old Village, Park West, Carolina Park, Dunes West. Recurring, deep and move-out. Veteran-owned, 4.9★ on Google.',
+      'Veteran-owned house cleaning in Mount Pleasant, SC: Old Village, Shem Creek, Snee Farm, Park West, Carolina Park and Dunes West. Flat prices by home size. Free quote online.',
     tagline: 'From the Old Village to Carolina Park',
     intro:
       'Mount Pleasant isn’t one neighborhood, it’s a dozen, and each needs something different. A 1940s cottage in the Old Village has original hardwood that doesn’t like harsh products, while a five-year-old build in Carolina Park or Park West is more likely fighting leftover construction dust. Near Shem Creek, it’s marsh humidity; further inland in Snee Farm or Dunes West, it’s busy family life. Our veteran-owned, background-checked team adjusts to your home’s age and finishes, with pet-safe products every time. Grab dinner on Shem Creek. That’s our job, not yours.',
@@ -470,9 +528,7 @@ export const locationsData: Record<string, LocationData> = {
     faqs: [
       { q: 'How do you handle older homes in the Old Village?', a: 'We use gentler, pH-neutral products and hand-cleaning on original hardwood, vintage fixtures and older surfaces instead of harsh chemicals.' },
       { q: 'Can you help with humidity and mildew near Shem Creek?', a: 'Yes. Homes near the marsh and creek see more mildew than homes inland, so we give bathroom grout, closets and window sills extra attention.' },
-      { q: 'Do you service Carolina Park and Park West?', a: 'Yes, they’re some of our fastest-growing areas, from post-construction cleans for new builds to recurring service for established households.' },
-      { q: 'Do I need to be home?', a: 'No. Many clients provide a door code or lockbox. Our team is background-checked and the company is insured.' },
-      { q: 'How much does house cleaning cost in Mount Pleasant?', a: 'It depends on square footage, rooms and the service. Request a free quote online and we confirm the exact price with you.' },
+      { q: 'Do you clean new builds in Carolina Park and Park West?', a: 'Yes, from post-construction cleans that clear dust from cabinets and vents to recurring service once you have moved in.' },
       { q: 'Do you offer move-out cleaning in Mount Pleasant?', a: 'Yes, from the Old Village to Carolina Park, including inside all appliances and cabinets.' },
     ],
     serviceDescriptions: [
@@ -496,6 +552,19 @@ export const locationsData: Record<string, LocationData> = {
       ],
     },
     coordinates: { lat: 32.8323, lng: -79.8284 },
+    senior: {
+      updated: '2026-12-20',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Mount Pleasant, from the Old Village and Shem Creek to Snee Farm, Park West, Carolina Park and Dunes West. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      areas: [
+        { name: 'Old Village', note: 'Older cottages with original hardwood and vintage fixtures: gentle, pH-neutral products and hand-cleaning.' },
+        { name: 'Near Shem Creek', note: 'Marsh humidity feeds mildew in grout, closets and sills, so they get extra attention and are left dry.' },
+        { name: 'Snee Farm and Belle Hall', note: 'Established family neighborhoods: weekly, bi-weekly or monthly plans with the same team.' },
+        { name: 'Park West and Carolina Park', note: 'Newer builds where construction dust stays in cabinets, vents and trim for months; post-construction and recurring cleaning.' },
+        { name: 'Dunes West', note: 'Busy family homes: recurring cleaning, plus a deep clean to reset the house.' },
+        { name: 'RiverTowne', note: 'Recurring, deep and move-out cleaning, with the same checklist and prices as the rest of Mount Pleasant.' },
+      ],
+      alsoServe: [],
+    },
   },
 };
 

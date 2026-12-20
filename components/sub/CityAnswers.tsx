@@ -6,7 +6,7 @@ import { Eyebrow, Title } from './ui';
 import { SIZE_RANGES, money } from '@/lib/pricing';
 import { range, PRICES_PATH } from '@/lib/pricesPage';
 import { ATTRIBUTES, ADD_ONS } from '@/lib/facts';
-import type { LocationData } from '@/lib/locationsData';
+import { inPlace, type LocationData } from '@/lib/locationsData';
 
 /**
  * Answer-first blocks of a city page: each one is headed by a real question and answers it on its
@@ -28,10 +28,10 @@ export function CityPrices({ l }: { l: LocationData }) {
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <Eyebrow>Prices</Eyebrow>
-            <Title id="city-prices" lead={`How much does house cleaning cost in ${l.name}?`} />
+            <Title id="city-prices" lead={`How much does house cleaning cost ${inPlace(l)}?`} />
             <p data-anim="up" className="mt-6 text-base leading-relaxed text-slate-700">
               A flat rate per visit, set by the size of the home and the type of clean, not by the hour. For a typical
-              1,500–1,850 sq ft home in {l.name}, recurring cleaning costs {range(typical.biweekly)} per visit bi-weekly and{' '}
+              1,500–1,850 sq ft home {inPlace(l)}, recurring cleaning costs {range(typical.biweekly)} per visit bi-weekly and{' '}
               {range(typical.weekly)} weekly. A deep clean, for the first visit or a one-time clean, costs{' '}
               {range(typical.options[0].deep)} for a 3 bed / 2.5 bath home of that size. Prices are the same across our
               service area.
@@ -109,8 +109,8 @@ export function CityAreas({ l }: { l: LocationData }) {
           <Eyebrow>Neighborhoods</Eyebrow>
           <Title id="city-areas" lead={`Which ${l.name} neighborhoods do you clean?`} />
           <p data-anim="up" className="mt-6 text-base leading-relaxed text-slate-700">
-            All of {l.name}, ZIP {l.zips.join(', ')}. Some of the neighborhoods we clean, and what each one asks of a
-            cleaning.
+            We clean homes across {l.name} (ZIP {l.zips.join(', ')}). Some of the neighborhoods we clean, and what each one
+            asks of a cleaning.
           </p>
         </div>
         <ul data-anim="stagger" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
