@@ -1,4 +1,5 @@
 import React from 'react';
+import { serviceCityPath } from '@/lib/serviceCity';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -115,7 +116,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               <ServiceCards
                 cols={4}
                 items={areas.map((a) => ({
-                  href: slug === 'deep-cleaning' ? `/deep-cleaning-${a.slug}-sc` : `/locations/${a.slug}`,
+                  href: slug === 'deep-cleaning' ? `/deep-cleaning-${a.slug}-sc` : serviceCityPath(slug, a.slug) ?? `/locations/${a.slug}`,
                   name: `${s.shortName} ${inPlace(a)}`,
                   text: a.serviceDescriptions[Math.max(0, SERVICE_ORDER.indexOf(slug))] ?? a.tagline,
                   meta: `ZIP ${a.zips.join(' · ')}`,

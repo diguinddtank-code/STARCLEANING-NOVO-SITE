@@ -4,6 +4,7 @@ import { PAGES_UPDATED } from '@/lib/site';
 import { PRICES_PATH, PRICES_UPDATED } from '@/lib/pricesPage';
 import { GUIDE_PAGES, GUIDES_UPDATED } from '@/lib/guidePages';
 import { DEEP_UPDATED } from '@/lib/deepLocal';
+import { SERVICE_CITY_PAGES } from '@/lib/serviceCity';
 
 // Bump this only when you actually edit a page's content — it is used as the
 // lastModified date sent to search engines. Using `new Date()` here would
@@ -143,6 +144,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.95,
   }));
 
+  // Service + city pages (move-out, post-construction)
+  const serviceCityRoutes = SERVICE_CITY_PAGES.map((p) => ({
+    url: `${baseUrl}${p.path}`,
+    lastModified: new Date(p.updated),
+    changeFrequency: 'monthly' as const,
+    priority: 0.9,
+  }));
+
   // "Best house cleaning in <city>" and "local or franchise" pages
   const guideRoutes = GUIDE_PAGES.map((g) => ({
     url: `${baseUrl}${g.path}`,
@@ -194,5 +203,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...routes, ...serviceRoutes, ...locationRoutes, ...cityRoutes, ...guideRoutes, ...blogRoutes];
+  return [...routes, ...serviceRoutes, ...locationRoutes, ...cityRoutes, ...serviceCityRoutes, ...guideRoutes, ...blogRoutes];
 }

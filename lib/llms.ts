@@ -1,3 +1,4 @@
+import { SERVICE_CITY_PAGES } from '@/lib/serviceCity';
 import { BUSINESS_CONFIG, SOFTWARE } from './businessConfig';
 import { BUSINESS_SUMMARY, FACTS, SITE_URL } from './site';
 import { servicesData, SERVICE_ORDER } from './servicesData';
@@ -34,7 +35,10 @@ const areaList = () =>
   }).join('\n');
 
 const deepList = () =>
-  LOCATION_ORDER.map((s) => `- [Deep cleaning ${inPlace(locationsData[s])}, SC](${u(`/deep-cleaning-${s}-sc`)})`).join('\n');
+  [
+    ...LOCATION_ORDER.map((s) => `- [Deep cleaning ${inPlace(locationsData[s])}, SC](${u(`/deep-cleaning-${s}-sc`)})`),
+    ...SERVICE_CITY_PAGES.map((p) => `- [${p.crumb}, SC](${u(p.path)})`),
+  ].join('\n');
 
 const blogList = () => blogIndex.map((b) => `- [${b.title}](${u(`/blog/${b.slug}`)})`).join('\n');
 
@@ -74,7 +78,7 @@ ${guideList()}
 ${areaList()}
 - [All service areas](${u('/locations')})
 
-## Deep cleaning by area
+## Deep, move-out and post-construction cleaning by area
 ${deepList()}
 
 ## Company

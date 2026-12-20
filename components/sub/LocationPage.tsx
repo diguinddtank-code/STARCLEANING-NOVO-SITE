@@ -1,4 +1,5 @@
 import React from 'react';
+import { SERVICE_CITY_PAGES } from '@/lib/serviceCity';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -193,7 +194,7 @@ export default function LocationPage({ slug }: { slug: string }) {
           accent={`${l.name}.`}
           groups={[
             { heading: 'Nearby service areas', links: l.nearby.map((n) => ({ label: `House cleaning ${inPlace(locationsData[n])}`, href: `/locations/${n}` })) },
-            { heading: `Deep cleaning ${where}`, links: [{ label: `Deep cleaning ${where}, SC`, href: `/deep-cleaning-${slug}-sc` }] },
+            { heading: `Deep cleaning ${where}`, links: [{ label: `Deep cleaning ${where}, SC`, href: `/deep-cleaning-${slug}-sc` }, ...SERVICE_CITY_PAGES.filter((p) => p.city === slug).map((p) => ({ label: p.crumb, href: p.path }))] },
             { heading: 'Compare before you book', links: [{ label: guide.crumb, href: guide.path }, { label: LOCAL_VS_FRANCHISE.crumb, href: LOCAL_VS_FRANCHISE.path }, { label: VS_APPS.crumb, href: VS_APPS.path }] },
             { heading: 'All services', links: SERVICE_ORDER.map((k) => ({ label: servicesData[k].name, href: `/services/${k}` })) },
           ]}
