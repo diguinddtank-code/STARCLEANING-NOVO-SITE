@@ -24,7 +24,7 @@ const FAQ: React.FC = () => {
     },
     {
       question: "How do I pay for the service?",
-      answer: "We accept all major credit cards, Venmo, and checks. Payment is processed after the cleaning is completed to your satisfaction."
+      answer: "We accept credit and debit cards, Apple Pay, Google Pay, Link, Venmo, Zelle, checks and cash. Payment is processed after the cleaning is completed to your satisfaction."
     },
     {
       question: "What if I'm not satisfied with the cleaning?",

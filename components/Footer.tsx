@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Medal, Phone, Mail, Clock, MapPin } from 'lucide-react';
 import { SOFTWARE } from '@/lib/businessConfig';
-import { FacebookIcon, GoogleIcon, InstagramIcon } from './BrandIcons';
+import { FacebookIcon, GoogleIcon, InstagramIcon, YelpIcon } from './BrandIcons';
 
 const Footer: React.FC = () => {
   return (
@@ -34,6 +34,7 @@ const Footer: React.FC = () => {
             <div className="flex gap-4">
               <SocialIcon icon={FacebookIcon} href="https://www.facebook.com/profile.php?id=100068655907779" />
               <SocialIcon icon={InstagramIcon} href="https://instagram.com/star.cleaningsc" />
+              <SocialIcon icon={YelpIcon} href="https://www.yelp.com/biz/star-cleaning-summerville" />
               <SocialIcon icon={GoogleIcon} href="https://share.google/udkA7cxV0VCC39Ag2" />
             </div>
           </div>

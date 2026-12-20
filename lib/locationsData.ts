@@ -1,3 +1,5 @@
+import { BUSINESS_CONFIG } from './businessConfig';
+
 /**
  * Service-area content for /locations/[city] and the /deep-cleaning-[city]-sc pages.
  *
@@ -11,6 +13,8 @@ export interface LocationData {
   slug: string;
   county: string;
   wiki: string;
+  /** Wikidata item, checked against the Wikipedia page on 2026-12-20. */
+  wikidata: string;
   metaTitle: string;
   metaDescription: string;
   tagline: string;
@@ -27,7 +31,21 @@ export interface LocationData {
   checklistExtra: { standard: string; deep: string };
   deep: { headline: string; paragraphs: string[] };
   coordinates: { lat: number; lng: number };
+  /**
+   * Answer-first version of the page (question headings, price tables, neighborhoods,
+   * policies). Only for a town where we have something of our own to say; the others keep the base page.
+   */
+  senior?: {
+    /** ISO date shown on the page and sent in the sitemap and schema. */
+    updated: string;
+    /** 40 to 60 words that answer alone: who we are, that we clean here, how prices work, how to get a quote. No "from $X": the owner does not want a starting price shown. */
+    answer: string;
+    areas: { name: string; note: string }[];
+    /** Towns next door with no page of their own. */
+    alsoServe: { name: string; zip: string; note: string }[];
+  };
 }
+
 
 export const locationsData: Record<string, LocationData> = {
   charleston: {
@@ -35,6 +53,7 @@ export const locationsData: Record<string, LocationData> = {
     slug: 'charleston',
     county: 'Charleston County',
     wiki: 'https://en.wikipedia.org/wiki/Charleston,_South_Carolina',
+    wikidata: 'https://www.wikidata.org/wiki/Q47716',
     metaTitle: 'House Cleaning Charleston SC | Veteran-Owned Maids | Star Cleaning',
     metaDescription:
       'House cleaning in Charleston, SC: downtown, South of Broad, West Ashley. Recurring, deep and move-out cleaning. Veteran-owned, 4.9★ on Google, free quote.',
@@ -89,6 +108,7 @@ export const locationsData: Record<string, LocationData> = {
     slug: 'north-charleston',
     county: 'Charleston County',
     wiki: 'https://en.wikipedia.org/wiki/North_Charleston,_South_Carolina',
+    wikidata: 'https://www.wikidata.org/wiki/Q847538',
     metaTitle: 'House Cleaning North Charleston SC | Park Circle & More | Star',
     metaDescription:
       'House cleaning in North Charleston, SC: Park Circle, Oak Terrace, Coosaw Creek. Recurring, deep and move-out cleaning. Veteran-owned, 4.9★ on Google.',
@@ -143,6 +163,7 @@ export const locationsData: Record<string, LocationData> = {
     slug: 'ladson',
     county: 'Berkeley, Charleston & Dorchester Counties',
     wiki: 'https://en.wikipedia.org/wiki/Ladson,_South_Carolina',
+    wikidata: 'https://www.wikidata.org/wiki/Q2136587',
     metaTitle: 'House Cleaning Ladson SC | Veteran-Owned | Star Cleaning SC',
     metaDescription:
       'House cleaning in Ladson, SC near Exchange Park, Wescott and Joint Base Charleston. Recurring, deep and move-out cleaning. Veteran-owned, 4.9★ on Google.',
@@ -197,9 +218,9 @@ export const locationsData: Record<string, LocationData> = {
     slug: 'summerville',
     county: 'Dorchester & Berkeley Counties',
     wiki: 'https://en.wikipedia.org/wiki/Summerville,_South_Carolina',
-    metaTitle: 'House Cleaning Summerville SC | Nexton, Cane Bay | Star Cleaning',
-    metaDescription:
-      'House cleaning in Summerville, SC from our home base: Nexton, Cane Bay, Carnes Crossroads, historic downtown. Veteran-owned, 4.9★ on Google, free quote.',
+    wikidata: 'https://www.wikidata.org/wiki/Q947304',
+    metaTitle: 'House Cleaning in Summerville, SC | Nexton to Downtown | Star Cleaning',
+    metaDescription: `Veteran-owned house cleaning based in Summerville, SC, from Nexton and Cane Bay to Historic Downtown. Flat prices by home size, no contract. Free quote online.`,
     tagline: 'Our home base, from Nexton to downtown',
     intro:
       'Summerville is home for us; it’s where Star Cleaning SC is based. And every spring here means one thing: pollen. Heavy pine and azalea pollen coats window sills, blinds and air vents faster than almost anywhere else in the Lowcountry, whether you’re in a historic downtown bungalow or a new build in Nexton or Cane Bay. Our checklists are built around it, with extra dusting and vacuuming during pollen season, and our veteran-owned, background-checked team uses pet-safe products from Carnes Crossroads to the historic district. Go enjoy the Flowertown Festival or a walk through Azalea Park. We’ll handle the pollen.',
@@ -218,10 +239,8 @@ export const locationsData: Record<string, LocationData> = {
     faqs: [
       { q: 'How bad is pollen season for Summerville homes, and does cleaning help?', a: 'Pine and azalea pollen coats Summerville homes heavily each spring, settling into vents, blinds and carpets. Regular dusting plus a seasonal deep clean before and after peak pollen keeps surfaces and indoor air noticeably cleaner.' },
       { q: 'Do you clean new builds in Nexton or Cane Bay before move-in?', a: 'Yes. We regularly clean new construction to remove fine drywall dust and residue from cabinets, floors and vents before families move in.' },
-      { q: 'Are you really based in Summerville?', a: 'Yes. Star Cleaning SC is a veteran-owned, independent company based in Summerville. We’re not a franchise or a call center.' },
-      { q: 'How much does house cleaning cost in Summerville?', a: 'It depends on the size of your home and the type of clean. Get a free quote online and we confirm the exact price with you personally.' },
-      { q: 'Are your products safe for kids and pets?', a: 'Yes. We use eco-friendly, pet-safe products in every home.' },
-      { q: 'Do I need to provide a vacuum or mop?', a: 'No. Your team arrives with all the tools, vacuums and supplies.' },
+      { q: 'Are you really based in Summerville?', a: 'Yes. Our office is in Nexton, Summerville. Star Cleaning SC is veteran-owned and independent, run by its owner, Mariana. It is not a franchise or a call center.' },
+      { q: 'Do you charge more in Summerville than in Charleston?', a: 'No. Summerville is our home base, and prices are set by the size of the home and the type of clean, not by the town.' },
     ],
     serviceDescriptions: [
       'Recurring cleaning for historic downtown homes and newer Nexton and Cane Bay builds.',
@@ -244,6 +263,19 @@ export const locationsData: Record<string, LocationData> = {
       ],
     },
     coordinates: { lat: 33.0185, lng: -80.1756 },
+    senior: {
+      updated: '2026-12-20',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, with its office in Nexton. We clean homes across Summerville, from Nexton and Cane Bay to Historic Downtown. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      areas: [
+        { name: 'Nexton', note: 'Our office is here. Newer homes, where fine dust from the building still going on nearby settles on cabinets, floors and vents.' },
+        { name: 'Cane Bay Plantation', note: 'Newer builds with the same construction dust, plus spring pollen on sills, screens and porches.' },
+        { name: 'Carnes Crossroads', note: 'New construction: post-construction cleanup before move-in, then recurring cleaning.' },
+        { name: 'Historic Downtown', note: 'Older homes and bungalows around Hutchinson Square and Azalea Park, where pine and azalea pollen gets into sills, blinds and vents.' },
+        { name: 'The Ponds', note: 'Recurring, deep and move-in cleaning, with the same checklist and prices as the rest of Summerville.' },
+        { name: 'Pine Forest', note: 'Recurring, deep and move-out cleaning, with the same checklist and prices as the rest of Summerville.' },
+      ],
+      alsoServe: [{ name: 'Goose Creek', zip: '29445', note: 'next to Summerville, with the same team and prices' }],
+    },
   },
 
   'james-island': {
@@ -251,6 +283,7 @@ export const locationsData: Record<string, LocationData> = {
     slug: 'james-island',
     county: 'Charleston County',
     wiki: 'https://en.wikipedia.org/wiki/James_Island,_South_Carolina',
+    wikidata: 'https://www.wikidata.org/wiki/Q6136614',
     metaTitle: 'House Cleaning James Island SC | Near Folly Beach | Star Cleaning',
     metaDescription:
       'House cleaning on James Island, SC near Folly Beach and Riverland Terrace: sand, salt air and humidity handled. Veteran-owned, pet-safe, 4.9★ on Google.',
@@ -305,6 +338,7 @@ export const locationsData: Record<string, LocationData> = {
     slug: 'daniel-island',
     county: 'Berkeley County',
     wiki: 'https://en.wikipedia.org/wiki/Daniel_Island',
+    wikidata: 'https://www.wikidata.org/wiki/Q5217586',
     metaTitle: 'House Cleaning Daniel Island SC | Stone-Safe, Detail-First | Star',
     metaDescription:
       'House cleaning on Daniel Island, SC: natural stone, custom cabinetry and hardwood cared for with pH-neutral products. Veteran-owned, 4.9★ on Google.',
@@ -358,7 +392,8 @@ export const locationsData: Record<string, LocationData> = {
     name: 'Johns Island',
     slug: 'johns-island',
     county: 'Charleston County',
-    wiki: 'https://en.wikipedia.org/wiki/Johns_Island',
+    wiki: 'https://en.wikipedia.org/wiki/Johns_Island,_South_Carolina',
+    wikidata: 'https://www.wikidata.org/wiki/Q6268062',
     metaTitle: 'House Cleaning Johns Island SC | Farmhouses & New Builds | Star',
     metaDescription:
       'House cleaning on Johns Island, SC: farmhouses, new builds and waterfront homes off River Road and Maybank Highway. Veteran-owned, 4.9★ on Google.',
@@ -413,6 +448,7 @@ export const locationsData: Record<string, LocationData> = {
     slug: 'mount-pleasant',
     county: 'Charleston County',
     wiki: 'https://en.wikipedia.org/wiki/Mount_Pleasant,_South_Carolina',
+    wikidata: 'https://www.wikidata.org/wiki/Q1010216',
     metaTitle: 'House Cleaning Mount Pleasant SC | Old Village to Carolina Park',
     metaDescription:
       'House cleaning in Mount Pleasant, SC: Old Village, Park West, Carolina Park, Dunes West. Recurring, deep and move-out. Veteran-owned, 4.9★ on Google.',

@@ -38,7 +38,7 @@ export default function TermsPage() {
             <section>
               <h2 className="text-xl font-bold text-gray-900 font-heading mb-3">Payment</h2>
               <p>
-                Payment is processed after your cleaning has been completed to your satisfaction. We accept all major credit cards, Venmo, and checks.
+                Payment is processed after your cleaning has been completed to your satisfaction. We accept credit and debit cards, Apple Pay, Google Pay, Link, Venmo, Zelle, checks and cash.
               </p>
             </section>
 

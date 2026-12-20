@@ -18,12 +18,13 @@ import Faq from './Faq';
 import LinkHub from './LinkHub';
 import BookSection from './BookSection';
 import StickyCta from './StickyCta';
+import { CityPrices, CityAreas, CityPolicies } from './CityAnswers';
 import { Eyebrow, Title } from './ui';
 import { locationsData, LOCATION_ORDER, inPlace, type LocationData } from '@/lib/locationsData';
 import { servicesData, SERVICE_ORDER } from '@/lib/servicesData';
 import { homeReviews } from '@/data/reviews';
-import { GUIDE_PAGES, LOCAL_VS_FRANCHISE } from '@/lib/guidePages';
-import { abs, BUSINESS_ID, FACTS, breadcrumbSchema, faqSchema, webPageSchema, jsonLd } from '@/lib/site';
+import { GUIDE_PAGES, LOCAL_VS_FRANCHISE, VS_APPS } from '@/lib/guidePages';
+import { abs, BUSINESS_ID, FACTS, breadcrumbSchema, faqSchema, webPageSchema, jsonLd, cityPlace, priceSpec } from '@/lib/site';
 
 export const FAMILY_PHOTOS = [
   { src: '/images/more-than-clean-mom.webp', alt: 'A mom cooking with her daughter in a bright, clean kitchen' },
@@ -33,9 +34,7 @@ export const FAMILY_PHOTOS = [
 ];
 
 export const cityAreaServed = (l: LocationData) => ({
-  '@type': 'City',
-  name: `${l.name}, SC`,
-  sameAs: l.wiki,
+  ...cityPlace(l),
   containedInPlace: { '@type': 'AdministrativeArea', name: `${l.county}, South Carolina` },
 });
 
@@ -64,13 +63,14 @@ export default function LocationPage({ slug }: { slug: string }) {
   ];
   const review = homeReviews.filter((r) => r.text.length > 90)[idx % 6];
   const neighborhoods = l.neighborhoods.slice(0, 5).join(', ');
-  const answer = `Yes. Star Cleaning SC cleans homes across ${l.name}, including ${neighborhoods} (ZIP ${l.zips.join(', ')}). We offer weekly, bi-weekly and monthly house cleaning, deep cleaning, move-in and move-out cleaning, Airbnb turnovers, office cleaning and post-construction cleaning. We’re veteran-owned with ${FACTS.years} years of experience, every cleaner is background-checked, we’re rated ${FACTS.rating} stars on Google, and anything missed is re-cleaned free within 24 hours.`;
+  const senior = l.senior;
+  const answer = senior ? senior.answer : `Yes. Star Cleaning SC cleans homes across ${l.name}, including ${neighborhoods} (ZIP ${l.zips.join(', ')}). We offer weekly, bi-weekly and monthly house cleaning, deep cleaning, move-in and move-out cleaning, Airbnb turnovers, office cleaning and post-construction cleaning. We’re veteran-owned with ${FACTS.years} years of experience, every cleaner is background-checked, we’re rated ${FACTS.rating} stars on Google, and anything missed is re-cleaned free within 24 hours.`;
   const residential = servicesData['residential-cleaning'];
   // The city's own "best house cleaning" guide, or the Charleston one for the towns without a page
-  const guide = GUIDE_PAGES.find((g) => g !== LOCAL_VS_FRANCHISE && g.city === l.name) ?? GUIDE_PAGES[0];
+  const guide = GUIDE_PAGES.find((g) => g !== LOCAL_VS_FRANCHISE && g !== VS_APPS && g.city === l.name) ?? GUIDE_PAGES[0];
 
   const schema = jsonLd([
-    webPageSchema({ path, name: l.metaTitle, description: l.metaDescription, image: l.heroImage.src, about: [cityAreaServed(l)] }),
+    webPageSchema({ path, name: l.metaTitle, description: l.metaDescription, image: l.heroImage.src, about: [cityAreaServed(l)], updated: senior?.updated }),
     {
       '@type': 'Service',
       '@id': `${abs(path)}#service`,
@@ -83,7 +83,11 @@ export default function LocationPage({ slug }: { slug: string }) {
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: `Cleaning services ${where}`,
-        itemListElement: SERVICE_ORDER.map((k) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: servicesData[k].name, url: abs(`/services/${k}`) } })),
+        itemListElement: SERVICE_ORDER.map((k) => ({
+          '@type': 'Offer',
+          ...(senior ? priceSpec(k) : {}),
+          itemOffered: { '@type': 'Service', name: servicesData[k].name, url: abs(`/services/${k}`) },
+        })),
       },
     },
     faqSchema(l.faqs, path),
@@ -106,16 +110,31 @@ export default function LocationPage({ slug }: { slug: string }) {
           review={review}
         />
         <Ticker items={[...l.neighborhoods, ...l.landmarks.filter((x) => !l.neighborhoods.includes(x))]} />
-        <QuickAnswer
-          question={`Do you clean homes ${where}, SC?`}
-          answer={answer}
-          facts={[
-            { label: 'ZIP codes', value: l.zips.join(', ') },
-            { label: 'County', value: l.county },
-            { label: 'Hours', value: 'Mon–Fri 9–5 · Sat 9–3' },
-            { label: 'Google rating', value: `${FACTS.rating} ★ (${FACTS.reviewCountDisplay})` },
-          ]}
-        />
+        {senior ? (
+          <QuickAnswer
+            question={`Who cleans houses in ${l.name}, SC?`}
+            answer={answer}
+            updated={senior.updated}
+            facts={[
+              { label: 'Pricing', value: 'Flat rate by home size' },
+              { label: 'Office', value: FACTS.officeLabel },
+              { label: 'ZIP codes', value: l.zips.join(', ') },
+              { label: 'Google rating', value: `${FACTS.rating} ★ (${FACTS.reviewCountDisplay})` },
+            ]}
+          />
+        ) : (
+          <QuickAnswer
+            question={`Do you clean homes ${where}, SC?`}
+            answer={answer}
+            facts={[
+              { label: 'ZIP codes', value: l.zips.join(', ') },
+              { label: 'County', value: l.county },
+              { label: 'Hours', value: 'Mon–Fri 9–5 · Sat 9–3' },
+              { label: 'Google rating', value: `${FACTS.rating} ★ (${FACTS.reviewCountDisplay})` },
+            ]}
+          />
+        )}
+        {senior && <CityPrices l={l} />}
         <LocalStory
           eyebrow="Local know-how"
           title={`Cleaning for the way`}
@@ -126,6 +145,8 @@ export default function LocationPage({ slug }: { slug: string }) {
           places={l.landmarks}
           note="More Saturdays, less scrubbing."
         />
+
+        {senior && <CityAreas l={l} />}
 
         <Motion as="section" className="cv bg-[#F7F4EF] py-20 lg:py-28" aria-labelledby="services-title">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -150,19 +171,20 @@ export default function LocationPage({ slug }: { slug: string }) {
           </div>
         </Motion>
 
-        <ScrubStatement text={`Spend your Saturday at ${l.landmarks[0]}, not scrubbing the shower. We take the cleaning off your list and give you back the hours that matter.`} note="Same trusted team, every visit." />
+        {!senior && <ScrubStatement text={`Spend your Saturday at ${l.landmarks[0]}, not scrubbing the shower. We take the cleaning off your list and give you back the hours that matter.`} note="Same trusted team, every visit." />}
 
         <WhyBento eyebrow={`Why ${l.name} chooses us`} title="Local, careful," accent="and always on time." items={l.why} image={FAMILY_PHOTOS[(idx + 2) % FAMILY_PHOTOS.length]} />
         <TeamPreview />
 
         <RoomChecklist
-          title={`What every ${l.name} clean`}
-          accent="includes."
+          title={senior ? `What is included in a ${l.name}` : `What every ${l.name} clean`}
+          accent={senior ? 'house cleaning?' : 'includes.'}
           intro="The checklist our team follows on every recurring visit, plus the local extra we add for homes here."
           rooms={residential.checklist}
           extra={l.checklistExtra.standard}
           notIncluded={residential.notIncluded}
         />
+        {senior && <CityPolicies l={l} />}
         <Steps steps={residential.steps} />
         <ReviewWall count={5} start={idx * 3} />
         <Faq faqs={l.faqs} title={`${l.name} cleaning`} accent="questions." />
@@ -172,7 +194,7 @@ export default function LocationPage({ slug }: { slug: string }) {
           groups={[
             { heading: 'Nearby service areas', links: l.nearby.map((n) => ({ label: `House cleaning ${inPlace(locationsData[n])}`, href: `/locations/${n}` })) },
             { heading: `Deep cleaning ${where}`, links: [{ label: `Deep cleaning ${where}, SC`, href: `/deep-cleaning-${slug}-sc` }] },
-            { heading: 'Compare before you book', links: [{ label: guide.crumb, href: guide.path }, { label: LOCAL_VS_FRANCHISE.crumb, href: LOCAL_VS_FRANCHISE.path }] },
+            { heading: 'Compare before you book', links: [{ label: guide.crumb, href: guide.path }, { label: LOCAL_VS_FRANCHISE.crumb, href: LOCAL_VS_FRANCHISE.path }, { label: VS_APPS.crumb, href: VS_APPS.path }] },
             { heading: 'All services', links: SERVICE_ORDER.map((k) => ({ label: servicesData[k].name, href: `/services/${k}` })) },
           ]}
           blog={['how-much-does-house-cleaning-cost-in-charleston-sc', 'how-often-should-you-have-your-house-cleaned-charleston-sc', 'how-to-prepare-for-house-cleaners-checklist-charleston-sc']}

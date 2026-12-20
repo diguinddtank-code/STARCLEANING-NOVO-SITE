@@ -85,12 +85,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/careers`,
-      lastModified: CONTENT_LAST_MODIFIED,
-      changeFrequency: 'monthly' as const,
-      priority: 0.5,
-    },
-    {
       url: `${baseUrl}/privacy-policy`,
       lastModified: CONTENT_LAST_MODIFIED,
       changeFrequency: 'yearly' as const,
@@ -124,7 +118,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Locations routes
   const locationRoutes = Object.keys(locationsData).map((slug) => ({
     url: `${baseUrl}/locations/${slug}`,
-    lastModified: PAGES_REWORKED,
+    lastModified: locationsData[slug].senior ? new Date(locationsData[slug].senior!.updated) : PAGES_REWORKED,
     changeFrequency: 'weekly' as const,
     priority: 0.9,
   }));
@@ -151,7 +145,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // "Best house cleaning in <city>" and "local or franchise" pages
   const guideRoutes = GUIDE_PAGES.map((g) => ({
     url: `${baseUrl}${g.path}`,
-    lastModified: new Date(GUIDES_UPDATED),
+    lastModified: new Date(g.updated ?? GUIDES_UPDATED),
     changeFrequency: 'monthly' as const,
     priority: 0.9,
   }));

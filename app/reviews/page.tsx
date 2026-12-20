@@ -26,12 +26,6 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 };
 
-const MONTHS: Record<string, string> = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
-const isoMonth = (d?: string) => {
-  const [mon, year] = (d ?? '').split(' ');
-  return MONTHS[mon] && year ? `${year}-${MONTHS[mon]}-01` : undefined;
-};
-
 const crumbs = [
   { name: 'Home', path: '/' },
   { name: 'Reviews', path: PATH },
@@ -59,15 +53,6 @@ const schema = jsonLd([
     dateModified: UPDATED,
     inLanguage: 'en-US',
   },
-  ...homeReviews.map((r) => ({
-    '@type': 'Review',
-    itemReviewed: { '@id': BUSINESS_ID },
-    author: { '@type': 'Person', name: r.author },
-    reviewBody: r.text,
-    reviewRating: { '@type': 'Rating', ratingValue: r.rating ?? 5, bestRating: 5 },
-    ...(isoMonth(r.date) ? { datePublished: isoMonth(r.date) } : {}),
-    publisher: { '@type': 'Organization', name: 'Google' },
-  })),
   breadcrumbSchema(crumbs),
 ]);
 

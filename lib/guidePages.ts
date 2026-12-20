@@ -18,6 +18,8 @@ const DEEP_PRICE = range(typical.options[0].deep);
 
 export interface GuidePageData {
   path: string;
+  /** Date this page was last checked, if newer than GUIDES_UPDATED. YYYY-MM-DD. */
+  updated?: string;
   city: string;
   crumb: string;
   metaTitle: string;
@@ -328,4 +330,93 @@ export const LOCAL_VS_FRANCHISE: GuidePageData = {
   blog: ['independent-cleaner-vs-cleaning-company-charleston-sc', 'how-to-choose-house-cleaning-company-charleston-sc', 'what-happens-behind-the-scenes-house-cleaning-charleston-sc'],
 };
 
-export const GUIDE_PAGES: GuidePageData[] = [BEST_CHARLESTON, BEST_SUMMERVILLE, BEST_MOUNT_PLEASANT, LOCAL_VS_FRANCHISE];
+/**
+ * Facts about Thumbtack, Angi and Handy were read on their own pages on 2026-12-20 (see sources).
+ * Read them again before editing. Star Cleaning SC facts come from lib/facts.ts.
+ */
+export const VS_APPS: GuidePageData = {
+  path: '/cleaning-company-vs-thumbtack-angi-handy-charleston-sc',
+  updated: '2026-12-20',
+  city: 'Charleston',
+  crumb: 'Cleaning company or app',
+  metaTitle: 'Cleaning Company vs Thumbtack, Angi or Handy | Charleston, SC',
+  metaDescription:
+    'Hire a cleaning company or book through Thumbtack, Angi or Handy in Charleston, SC? Who cleans, guarantees, damage cover and price, compared with sources.',
+  eyebrow: 'Comparison · Checked December 20, 2026',
+  h1: ['Cleaning company or an app', 'like Thumbtack, Angi or Handy?'],
+  lead: 'Apps are quick for finding someone. A company is one team that answers for every visit. Here is what each one promises on its own pages, and when the app is the better pick.',
+  image: { src: '/images/team3.png', alt: 'Star Cleaning SC team members wiping a table and vacuuming' },
+  watermark: 'Compare',
+  question: 'Is it better to hire a cleaning company or book through Thumbtack, Angi or Handy in Charleston?',
+  answer: `It depends on the job. Thumbtack and Angi are marketplaces that connect you with independent pros, each with its own guarantee and limits, which suits a quick one-time job or comparing several quotes. A company like Star Cleaning SC sends its own W-2 team, the same one every visit, with ${FACTS.insurance} insurance, a free re-clean within 24 hours and flat prices published by home size, which suits a regular plan. Handy no longer takes bookings on its website and connects customers through Angi or its app.`,
+  facts: [
+    { label: 'Who cleans', value: 'Our own W-2 team' },
+    { label: 'Same team', value: 'Every visit' },
+    { label: 'Insurance', value: FACTS.insurance },
+    { label: 'Guarantee', value: 'Free re-clean in 24h' },
+  ],
+  table: {
+    eyebrow: 'Side by side',
+    title: ['One company, three apps,', 'the same questions.'],
+    intro: 'What each one says on its own website. “Ask them” means we did not find it on the pages we read, not that the answer is no.',
+    caption: 'Star Cleaning SC compared with booking a cleaner through Thumbtack, Angi or Handy',
+    columns: ['', 'Star Cleaning SC', 'Thumbtack', 'Angi', 'Handy'],
+    highlight: 1,
+    rows: [
+      ['What it is', 'A cleaning company. Our own team does every visit.', 'A marketplace. You choose and hire an independent local pro.', 'A marketplace. Angi matches you with a vetted pro.', 'An app. Booking on handy.com is no longer available; it connects you with pros through Angi.'],
+      ['Who comes', 'W-2 employees, background-checked and drug-tested.', 'Account owners pass a criminal background check, renewed yearly. Owners answer for their workers.', '“A top-rated, vetted pro.”', '“Screened professionals.”'],
+      ['Same person each time', 'Yes, the same team every visit.', 'Ask them.', 'Ask them.', 'Your favorite pro can come back.'],
+      ['Price', 'Flat rate, published by home size.', 'Ask them.', 'An upfront price “based on similar projects near you.”', 'Ask them.'],
+      ['If the job is not right', 'Free re-clean within 24 hours.', 'Money-Back Guarantee up to $2,500. Notify within 45 days.', 'Covered up to the full purchase price when you book and pay with Angi.', 'Another pro at no extra charge for your next booking.'],
+      ['If something is damaged', `${FACTS.insurance} insurance.`, 'Property Damage Guarantee up to $100,000. Notify within 14 days.', 'Limited damage protection, up to $2,500 for pre-priced services.', 'Bookings paid on Handy are insured.'],
+      ['Who you call', `The office, ${FACTS.phone}. English, Spanish or Portuguese.`, 'Your pro, then Thumbtack support.', 'Your pro, then Angi support.', 'Handy support.'],
+    ],
+    note: 'We are the company in this table, so read it as our view and check the sources. The app guarantees have their own terms and limits. Thumbtack, Angi and Handy are trademarks of their owners, and we are not affiliated with them.',
+  },
+  local: {
+    eyebrow: 'How each one works',
+    title: ['Two different', 'ways to hire.'],
+    items: [
+      { title: 'A marketplace finds the pro', text: 'Thumbtack and Angi list many independent cleaners and small companies. You compare profiles, reviews and prices, then hire one. The app steps in through its guarantee if something goes wrong.' },
+      { title: 'A company is the pro', text: 'The company hires, trains and insures its own cleaners, and the office answers for every visit. You deal with the same people each time.' },
+      { title: 'Check who actually comes', text: 'On a marketplace the background check covers the account owner. If the business sends workers, ask whether each one is checked.' },
+      { title: 'Book and pay in the same place', text: 'App guarantees only cover jobs you booked and paid for through the app. Paying a pro directly can leave you outside the guarantee.' },
+    ],
+  },
+  fit: {
+    yes: [
+      'You want the same team every visit on a weekly, bi-weekly or monthly plan.',
+      'You want one company that answers for the cleaner, the insurance and the re-clean.',
+      'You want to see the price for your home size before you talk to anyone.',
+      'You prefer to talk in English, Spanish or Portuguese.',
+    ],
+    no: [
+      'You want to compare quotes from several independent pros in one place. Use a marketplace.',
+      'Your home is outside the Charleston area. We only clean here.',
+      'You want to book and pay entirely inside an app with its own money-back guarantee.',
+    ],
+  },
+  sources: [
+    { label: 'Thumbtack Guarantee', href: 'https://www.thumbtack.com/guarantee' },
+    { label: 'Thumbtack safety and background checks', href: 'https://www.thumbtack.com/safety' },
+    { label: 'Angi Happiness Guarantee', href: 'https://www.angi.com/landing/happiness-guarantee' },
+    { label: 'Angi cleaning', href: 'https://try.angi.com/angi-cleaning' },
+    { label: 'Handy Happiness Guarantee', href: 'https://www.handy.com/handy-guarantee' },
+    { label: 'Handy home cleaning', href: 'https://www.handy.com/homecleaning' },
+  ],
+  reviewAuthors: ['Tom Craven', 'Laura Larramore', 'Katie Whitehouse', 'Heather Howell'],
+  faqs: [
+    { q: 'Is Thumbtack or Angi cheaper than a cleaning company?', a: 'Sometimes, but compare the same home and the same checklist. Marketplace prices are set by each pro. Star Cleaning SC publishes its flat prices by home size on its price page, so you can compare before you call.' },
+    { q: 'Are cleaners on Thumbtack background-checked?', a: 'Thumbtack says every new account owner passes a criminal background check, renewed yearly, and that owners are responsible for their workers. If a business sends someone else, ask whether that person was checked.' },
+    { q: 'Can I still book a cleaner on Handy?', a: 'Handy says booking on handy.com is no longer available and that it now connects customers with pros through Angi. Its app still takes bookings.' },
+    { q: 'What happens if a cleaner from an app breaks something?', a: 'Thumbtack’s Property Damage Guarantee covers up to $100,000 if you notify it within 14 days, and Angi offers limited damage protection when you book and pay with Angi. Both have terms and limits, so read them before you book.' },
+    { q: 'Is Star Cleaning SC on Thumbtack?', a: 'Yes, Star Cleaning SC has a Thumbtack profile, but the same team, prices and guarantee apply however you reach us. You can also call, text or get a quote on starcleaningsc.com.' },
+  ],
+  links: [
+    { heading: 'Compare more', links: [{ label: 'Local company or franchise?', href: '/local-vs-franchise-house-cleaning-charleston-sc' }, { label: 'How to choose a house cleaning service', href: '/blog/how-to-choose-house-cleaning-company-charleston-sc' }, { label: 'Independent cleaner or company?', href: '/blog/independent-cleaner-vs-cleaning-company-charleston-sc' }] },
+    { heading: 'Check us', links: [{ label: 'Prices by home size', href: '/house-cleaning-prices-charleston-sc' }, { label: 'Our Google reviews', href: '/reviews' }, { label: 'About Mariana and the team', href: '/about-us' }] },
+  ],
+  blog: ['how-to-choose-house-cleaning-company-charleston-sc', 'independent-cleaner-vs-cleaning-company-charleston-sc', 'what-does-house-cleaning-include-charleston-sc'],
+};
+
+export const GUIDE_PAGES: GuidePageData[] = [BEST_CHARLESTON, BEST_SUMMERVILLE, BEST_MOUNT_PLEASANT, LOCAL_VS_FRANCHISE, VS_APPS];

@@ -30,7 +30,7 @@ const serviceList = () =>
 const areaList = () =>
   LOCATION_ORDER.map((s) => {
     const l = locationsData[s];
-    return `- [House cleaning ${inPlace(l)}, SC](${u(`/locations/${l.slug}`)}): ${l.county}; neighborhoods ${l.neighborhoods.slice(0, 6).join(', ')}; ZIP ${l.zips.join(', ')}`;
+    return `- [House cleaning ${inPlace(l)}, SC](${u(`/locations/${l.slug}`)}): recurring, deep, move-in/move-out, Airbnb, office and post-construction cleaning; flat prices by home size (${u(PRICES_PATH)}); neighborhoods ${l.neighborhoods.slice(0, 6).join(', ')}; ZIP ${l.zips.join(', ')}`;
   }).join('\n');
 
 const deepList = () =>
@@ -82,7 +82,6 @@ ${deepList()}
 - [Reviews: ${FACTS.rating} stars from ${FACTS.reviewCount} Google reviews, real reviews word for word](${u('/reviews')})
 - [Our team](${u('/our-team')})
 - [Contact](${u('/contact')})
-- [Careers](${u('/careers')})
 
 ## Guides for Charleston-area homeowners
 ${blogList()}

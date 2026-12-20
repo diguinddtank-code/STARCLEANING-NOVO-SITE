@@ -24,7 +24,7 @@ export const blogIndex: BlogRef[] = [
   },
   {
     slug: "how-to-choose-house-cleaning-company-charleston-sc",
-    title: "How to Choose a House Cleaning Company in Charleston SC: 10 Questions to Ask",
+    title: "How to Choose a House Cleaning Service in Charleston SC (2026 Guide)",
     image: "/images/clean-living-room.jpg"
   },
   {

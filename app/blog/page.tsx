@@ -57,9 +57,9 @@ const BlogIndex = () => {
       image: "/images/blog/how-to-clean-plantation-shutters-baseboards-charleston-sc.jpg"
     },
     {
-      title: "How to Choose a House Cleaning Company in Charleston SC: 10 Questions to Ask",
+      title: "How to Choose a House Cleaning Service in Charleston SC (2026 Guide)",
       slug: "how-to-choose-house-cleaning-company-charleston-sc",
-      excerpt: "Insurance, background checks, same team, flat rate vs hourly, the written checklist, the guarantee and reviews: the 10 questions to ask before you hire, and the red flags to walk away from.",
+      excerpt: "Company, independent cleaner or app like Thumbtack and Angi: what each costs in Charleston, 10 questions to ask before you hire, the red flags, and which option fits your home. With sources.",
       date: "December 14, 2026",
       category: "Hiring Guide",
       image: "/images/clean-living-room.jpg"

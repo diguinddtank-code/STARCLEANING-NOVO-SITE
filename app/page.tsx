@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import HomeClient from './HomeClient';
 import HomeFacts from '@/components/HomeFacts';
-import { homeReviews } from '@/data/reviews';
 
 export const metadata: Metadata = {
   title: "Star Cleaning SC | House Cleaning in Charleston & Summerville, SC",
@@ -24,13 +23,6 @@ export const metadata: Metadata = {
   },
 };
 
-const MONTHS: Record<string, string> = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
-
-// Google only shows relative dates, so reviews carry a month/year ("Sep 2026"); schema uses the first of that month.
-const toIsoMonth = (d?: string) => {
-  const [mon, year] = (d ?? '').split(' ');
-  return MONTHS[mon] && year ? `${year}-${MONTHS[mon]}-01` : undefined;
-};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -61,7 +53,7 @@ const jsonLd = {
         {
           "@type": "Question",
           "name": "How do I pay for the service?",
-          "acceptedAnswer": { "@type": "Answer", "text": "We accept all major credit cards, Venmo, and checks. Payment is processed after the cleaning is completed to your satisfaction." }
+          "acceptedAnswer": { "@type": "Answer", "text": "We accept credit and debit cards, Apple Pay, Google Pay, Link, Venmo, Zelle, checks and cash. Payment is processed after the cleaning is completed to your satisfaction." }
         },
         {
           "@type": "Question",
@@ -70,14 +62,6 @@ const jsonLd = {
         }
       ]
     },
-    ...homeReviews.map((review) => ({
-      "@type": "Review",
-      "itemReviewed": { "@id": "https://www.starcleaningsc.com/#localbusiness" },
-      "author": { "@type": "Person", "name": review.author },
-      "reviewBody": review.text.replace(/\s*…$/, ''),
-      "reviewRating": { "@type": "Rating", "ratingValue": String(review.rating ?? 5), "bestRating": "5" },
-      "datePublished": toIsoMonth(review.date),
-    })),
   ]
 };
 

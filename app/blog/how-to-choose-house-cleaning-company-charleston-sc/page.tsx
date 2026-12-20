@@ -1,346 +1,291 @@
 import React from 'react';
-import Navbar from '../../../components/Navbar';
-import Footer from '../../../components/Footer';
 import Link from 'next/link';
-import Image from 'next/image';
-import { Metadata } from 'next';
-import { Calendar, Clock, MapPin, Sparkles, Layers, CheckCircle2, AlertTriangle, ArrowRight, Phone, HelpCircle } from 'lucide-react';
-import { FACTS } from '../../../lib/site';
+import { CheckCircle2, AlertTriangle } from 'lucide-react';
+import GuidePost, { guideMetadata, P, linkCls, type GuideConfig, type GuideFaq } from '@/components/blog/GuidePost';
+import { SIZE_RANGES } from '@/lib/pricing';
+import { range, PRICES_PATH } from '@/lib/pricesPage';
+import { ATTRIBUTES } from '@/lib/facts';
+import { FACTS } from '@/lib/site';
 
-const SLUG = 'how-to-choose-house-cleaning-company-charleston-sc';
-const PAGE_URL = `https://www.starcleaningsc.com/blog/${SLUG}`;
-const IMAGE = '/images/clean-living-room.jpg';
-const IMAGE_URL = `https://www.starcleaningsc.com${IMAGE}`;
-const IMAGE_ALT = 'Bright, tidy living room in a Charleston-area home after a professional house cleaning';
-const PUBLISHED = '2026-12-14T09:00:00.000Z';
+/**
+ * Neutral hiring guide. Star Cleaning SC appears as one option, in its own section near the end.
+ * Outside facts were read on their sources on 2026-12-20 (listed on the page). Read them again before editing.
+ */
 
-const TITLE = 'How to Choose a House Cleaning Company in Charleston SC: 10 Questions to Ask';
-const DESCRIPTION =
-  'The 10 questions to ask before you hire a house cleaner in Charleston, Mount Pleasant or Summerville: insurance, background checks, same team, flat rate vs hourly, checklist, guarantee, reviews, and the red flags to walk away from.';
+const typical = SIZE_RANGES[2];
+const READ_ON = 'December 20, 2026';
+
+const config: GuideConfig = {
+  slug: 'how-to-choose-house-cleaning-company-charleston-sc',
+  title: 'How to Choose a House Cleaning Service in Charleston SC (2026 Guide)',
+  h1: ['How to Choose a House Cleaning Service', 'in Charleston, SC'],
+  description:
+    'A neutral 2026 guide to hiring a house cleaner in Charleston, Mount Pleasant or Summerville: company vs independent cleaner vs app, what it costs here, 10 questions to ask and the red flags.',
+  keywords: [
+    'how to choose a house cleaning service charleston sc',
+    'how to hire a house cleaner',
+    'cleaning company vs independent cleaner',
+    'house cleaning cost charleston sc',
+    'questions to ask a house cleaner',
+    'best house cleaning service charleston sc',
+  ],
+  eyebrow: 'Hiring Guide · Charleston SC',
+  intro:
+    'The three ways to hire a cleaner here, what each one costs, the questions that separate a safe choice from a risky one, and which option fits which home.',
+  crumb: 'How to Choose a Cleaning Service',
+  image: '/images/clean-living-room.jpg',
+  imageAlt: 'Bright, tidy living room in a Charleston-area home after a professional house cleaning',
+  published: '2026-12-14',
+  updated: '2026-12-20',
+  readMinutes: 8,
+};
+
+export const metadata = guideMetadata(config);
+
+const OPTIONS_TABLE: [string, string, string, string][] = [
+  ['How the price is set', 'Usually a flat rate by home size and type of clean', 'Usually by the hour', 'Set by each pro, or an upfront price from the app'],
+  ['Who answers if something breaks', 'The company and its insurance', 'The cleaner, if insured; otherwise often you', 'The pro first, then the app’s guarantee, within its limits'],
+  ['Background checks', 'Ask if every cleaner is checked', 'Ask, and check yourself', 'Thumbtack checks account owners; ask about the person who comes'],
+  ['When the cleaner is sick', 'The company sends someone else', 'The visit is usually skipped', 'You book another pro'],
+  ['Taxes and paperwork', 'None for you', 'You may be a household employer (IRS rules)', 'None for you'],
+  ['Same person each time', 'Ask; many keep the same team', 'Yes, by default', 'Depends on the pro'],
+];
 
 const QUESTIONS = [
-  {
-    id: 'insurance',
-    q: 'Are you insured, and can you send me the certificate?',
-    why: 'If a cleaner breaks something or gets hurt in your home, the company’s insurance should cover it, not yours. Ask for the certificate of insurance, not just a "yes".',
-    star: `Star Cleaning SC carries ${FACTS.insurance} insurance and is licensed and bonded.`,
-  },
-  {
-    id: 'background',
-    q: 'Is every cleaner background-checked?',
-    why: 'Someone will be in your home, often while you are at work. A real company checks every team member before the first job, not only the owner.',
-    star: 'Every Star Cleaning SC team member is background-checked before joining the team.',
-  },
-  {
-    id: 'same-team',
-    q: 'Will the same people clean my home every time?',
-    why: 'A regular team learns your home, your pets and your preferences, and you are not handing your key to a stranger every visit.',
-    star: 'Recurring clients keep the same trusted team on every visit whenever possible.',
-  },
-  {
-    id: 'flat-rate',
-    q: 'Is the price a flat rate or by the hour?',
-    why: 'Hourly billing means you only find out the price after the job. A flat rate based on your home’s size and the type of clean lets you compare companies before you book.',
-    star: 'Star Cleaning SC charges a flat rate per visit, set by square footage, bedrooms, bathrooms and the type of clean.',
-  },
-  {
-    id: 'checklist',
-    q: 'What exactly is included, and what is not?',
-    why: 'A standard clean, a deep clean and a move-out clean are very different jobs. Ask for the room-by-room checklist and the list of what is not included (for example inside the oven on a regular visit).',
-    star: 'Every Star Cleaning SC service page shows the full room-by-room checklist and what is not included.',
-  },
-  {
-    id: 'supplies',
-    q: 'Do you bring your own supplies and equipment?',
-    why: 'Most companies bring everything; some independent cleaners expect you to supply products and a vacuum. Ask too whether their products are safe for pets, marble and hardwood.',
-    star: 'Star Cleaning SC brings all supplies: HEPA vacuums, color-coded microfiber, pet-safe and stone-safe products.',
-  },
-  {
-    id: 'guarantee',
-    q: 'What happens if something is missed?',
-    why: 'Look for a written guarantee with a time limit. "Just call us" is not a guarantee.',
-    star: `${FACTS.guarantee}.`,
-  },
-  {
-    id: 'reviews',
-    q: 'What do your Google reviews say, and how recent are they?',
-    why: 'Look at the rating, the number of reviews and how recent they are. Read a few lower ones and how the company answered. Dozens of reviews posted in the same week are a warning sign.',
-    star: `Star Cleaning SC is rated ${FACTS.rating} stars from ${FACTS.reviewCount} Google reviews.`,
-  },
-  {
-    id: 'local',
-    q: 'Do you know Lowcountry homes?',
-    why: 'Charleston homes have their own problems: hard water on shower glass, humidity and mildew, pollen season, marsh sand, heart-pine floors and marble in historic houses. Ask how they clean them.',
-    star: `Star Cleaning SC has cleaned Lowcountry homes for ${FACTS.years} years and writes guides on these exact problems (see the links below).`,
-  },
-  {
-    id: 'contact',
-    q: 'How do I reach you, and how fast do you answer?',
-    why: 'Before you hire, text or call and see how long it takes to get a real person. That is how fast they will answer when you need to reschedule.',
-    star: `Star Cleaning SC answers by text or phone at ${FACTS.phone}, ${FACTS.hours}.`,
-  },
+  ['Are you insured, and can you send me the certificate?', 'If a cleaner breaks something or gets hurt in your home, someone’s insurance has to pay. Ask for the certificate, not just a yes.'],
+  ['Is every person who comes background-checked?', 'On marketplaces the check can cover only the account owner. Ask about the person who will actually be in your home.'],
+  ['Are your cleaners employees or contractors?', 'Employees of an insured company are covered by its payroll and workers’ compensation. With a contractor or an individual, ask what happens if they get hurt.'],
+  ['Will the same people clean my home every time?', 'A regular team learns your home, your pets and your preferences.'],
+  ['Is the price a flat rate or by the hour?', 'A flat rate based on your home lets you compare before you book. Hourly means you learn the total after the job.'],
+  ['What exactly is included, and what is not?', 'Ask for the room-by-room checklist and the list of what is extra, like the inside of the oven or fridge.'],
+  ['Who brings the supplies?', 'Most companies bring everything. Ask whether the products are safe for pets, marble and hardwood.'],
+  ['What happens if something is missed?', 'Look for a written guarantee with a time limit, like a free re-clean within 24 hours.'],
+  ['What is the cancellation policy?', 'Know how much notice you need to give, and whether there is a fee.'],
+  ['What do your recent Google reviews say?', 'Sort by newest. Read a few lower ones and how the company answered.'],
 ];
 
 const RED_FLAGS = [
-  'No proof of insurance, or "you don’t need it, we’re careful".',
-  'A firm price over the phone without asking the size of your home, bedrooms, bathrooms or the last time it was cleaned.',
+  'No proof of insurance.',
+  'A firm price over the phone without asking about your home’s size, bathrooms or condition.',
   'A price far below everyone else’s: the difference usually comes out of insurance, pay or time in your home.',
-  'Cash only, no invoice or receipt.',
+  'Cash only, no invoice.',
   'No written checklist and no guarantee.',
-  'A different stranger every visit, and nobody can tell you who is coming.',
+  'Nobody can tell you who is coming.',
+  'Asked to pay outside an app you booked through: that can leave you outside its guarantee.',
 ];
 
-const FAQS = [
+const SOURCES: [string, string][] = [
+  ['Care.com: house cleaning cost in Charleston, SC', 'https://www.care.com/cost/house-cleaning/charleston-sc'],
+  ['IRS Publication 926, Household Employer’s Tax Guide', 'https://www.irs.gov/publications/p926'],
+  ['Thumbtack safety and background checks', 'https://www.thumbtack.com/safety'],
+  ['Thumbtack Guarantee', 'https://www.thumbtack.com/guarantee'],
+  ['Angi Happiness Guarantee', 'https://www.angi.com/landing/happiness-guarantee'],
+  ['Handy home cleaning', 'https://www.handy.com/homecleaning'],
+];
+
+const FAQS: GuideFaq[] = [
   {
-    q: 'How do I choose a good house cleaning company in Charleston SC?',
-    a: 'Ask ten questions before you book: proof of insurance, background checks for every cleaner, whether the same team comes every time, flat rate or hourly, the written checklist and what is not included, who brings supplies, the guarantee if something is missed, recent Google reviews, experience with Lowcountry homes, and how fast they answer. A company that answers all ten clearly and in writing is usually a safe choice.',
+    q: 'How do I choose a house cleaning service in Charleston SC?',
+    a: 'First decide how you want to hire: a cleaning company, an independent cleaner or an app like Thumbtack or Angi. Then ask every option the same questions: proof of insurance, background checks for the person who comes, employees or contractors, the same team each time, flat rate or hourly, the written checklist, the guarantee if something is missed and the cancellation policy. Compare quotes for the same home and the same checklist.',
+  },
+  {
+    q: 'How much does a house cleaner cost in Charleston SC?',
+    a: `Independent cleaners listed on Care.com in Charleston start at $20.30 an hour on average (as of December 2026). Companies usually charge a flat rate by home size: for example, Star Cleaning SC charges ${range(typical.biweekly)} per visit bi-weekly for a 1,500–1,850 sq ft home.`,
   },
   {
     q: 'Is it better to hire an independent cleaner or a cleaning company?',
-    a: 'An independent cleaner can cost less, but you usually take on more risk: no backup if they are sick, often no insurance, and you may be responsible if they get hurt in your home. A company costs a little more and includes insurance, background checks, a replacement team and a guarantee. Our full comparison is in the independent cleaner vs cleaning company guide.',
+    a: 'An independent cleaner can cost less and you get the same person every time, but you usually carry the risk if they are uninsured or get hurt, there is no backup when they are sick, and the IRS can treat you as a household employer. A company costs more and handles insurance, payroll, backup and a guarantee.',
   },
   {
-    q: 'How much should a house cleaning cost in Charleston?',
-    a: 'It depends on the home size and the type of clean. As an example, Star Cleaning SC charges a flat rate per visit by square footage; our price page lists every size for weekly, bi-weekly, monthly, deep and move-in / move-out cleaning.',
+    q: 'Are Thumbtack and Angi cleaners background-checked?',
+    a: 'Thumbtack says new account owners pass a criminal background check, renewed yearly, and that owners answer for their workers. Angi describes its pros as vetted. Ask whether the person who will clean your home was checked.',
   },
   {
-    q: 'What should I do before the first cleaning?',
-    a: 'Pick up clutter from floors and counters, secure valuables and pets, tell the team about anything fragile or off-limits, and leave access instructions. Our 15-minute checklist on preparing for house cleaners covers the rest.',
+    q: 'Do I need to pay taxes if I hire a house cleaner directly?',
+    a: 'Possibly. IRS Publication 926 lists housecleaning workers as household workers. If the cleaner is your employee and you pay cash wages above the yearly threshold ($3,100 in 2027), you owe Social Security and Medicare taxes. A cleaner who controls how the work is done is self-employed, not your employee.',
   },
 ];
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  keywords: [
-    'how to choose a house cleaning company charleston sc',
-    'questions to ask a house cleaner',
-    'best house cleaning service charleston sc',
-    'house cleaners mount pleasant sc',
-    'maid service summerville sc',
-    'hiring a cleaning company checklist',
-  ],
-  alternates: { canonical: PAGE_URL },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: PAGE_URL,
-    siteName: 'Star Cleaning SC',
-    images: [{ url: IMAGE_URL, alt: IMAGE_ALT }],
-    locale: 'en_US',
-    type: 'article',
-    publishedTime: PUBLISHED,
-    modifiedTime: PUBLISHED,
-    authors: ['Star Cleaning SC team'],
-  },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [IMAGE_URL] },
-};
-
-export default function ChooseCleaningCompanyGuide() {
-  const schemaJson = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'BlogPosting',
-        '@id': `${PAGE_URL}#article`,
-        isPartOf: { '@id': 'https://www.starcleaningsc.com/#website' },
-        headline: TITLE,
-        description: DESCRIPTION,
-        image: IMAGE_URL,
-        datePublished: PUBLISHED,
-        dateModified: PUBLISHED,
-        inLanguage: 'en-US',
-        mainEntityOfPage: PAGE_URL,
-        author: { '@type': 'Organization', name: 'Star Cleaning SC team', url: 'https://www.starcleaningsc.com' },
-        publisher: { '@id': 'https://www.starcleaningsc.com/#localbusiness' },
-        about: { '@id': 'https://www.starcleaningsc.com/#localbusiness' },
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.starcleaningsc.com' },
-          { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.starcleaningsc.com/blog' },
-          { '@type': 'ListItem', position: 3, name: 'How to Choose a House Cleaning Company', item: PAGE_URL },
-        ],
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${PAGE_URL}#faq`,
-        mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-      },
-    ],
-  };
+export default function ChooseCleaningServiceGuide() {
+  const sections = [
+    {
+      id: 'options',
+      title: 'Your three options: company, independent cleaner or app',
+      body: (
+        <>
+          <P>
+            In the Charleston area you can hire a cleaning company (local or a national franchise), an independent cleaner who works
+            on their own, or book through an app or marketplace such as Thumbtack or Angi. None is right for everyone.
+          </P>
+          <div className="overflow-x-auto rounded-xl border border-slate-200">
+            <table className="w-full border-collapse text-[11px] leading-snug sm:text-sm">
+              <caption className="sr-only">Cleaning company, independent cleaner and app compared</caption>
+              <thead>
+                <tr className="bg-slate-50 text-left text-[11px] font-bold text-slate-600 sm:text-xs">
+                  <th scope="col" className="px-1.5 py-2 sm:px-2.5"><span className="sr-only">Question</span></th>
+                  <th scope="col" className="px-1.5 py-2 sm:px-2.5">Company</th>
+                  <th scope="col" className="px-1.5 py-2 sm:px-2.5">Independent</th>
+                  <th scope="col" className="px-1.5 py-2 sm:px-2.5">App</th>
+                </tr>
+              </thead>
+              <tbody>
+                {OPTIONS_TABLE.map(([row, a, b, c]) => (
+                  <tr key={row} className="border-t border-slate-100 align-top">
+                    <th scope="row" className="px-1.5 py-2 text-left font-semibold text-slate-800 sm:px-2.5">{row}</th>
+                    <td className="px-1.5 py-2 text-slate-600 sm:px-2.5">{a}</td>
+                    <td className="px-1.5 py-2 text-slate-600 sm:px-2.5">{b}</td>
+                    <td className="px-1.5 py-2 text-slate-600 sm:px-2.5">{c}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <P>
+            Detailed comparisons:{' '}
+            <Link href="/local-vs-franchise-house-cleaning-charleston-sc" className={linkCls}>local company or franchise</Link>,{' '}
+            <Link href="/cleaning-company-vs-thumbtack-angi-handy-charleston-sc" className={linkCls}>company or app (Thumbtack, Angi, Handy)</Link> and{' '}
+            <Link href="/blog/independent-cleaner-vs-cleaning-company-charleston-sc" className={linkCls}>independent cleaner or company</Link>.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: 'cost',
+      title: 'What house cleaning costs in Charleston',
+      body: (
+        <>
+          <P>
+            <strong className="text-slate-900">Independent cleaners:</strong> the average starting rate on Care.com in Charleston is
+            $20.30 an hour, as of December 2026. Hours depend on the size and condition of the home, and supplies may or may not be
+            included.
+          </P>
+          <P>
+            <strong className="text-slate-900">Companies:</strong> most quote a flat rate by home size and type of clean, and some
+            publish it. As one example, Star Cleaning SC charges {range(typical.biweekly)} per visit bi-weekly for a 1,500–1,850 sq ft
+            home and {range(typical.options[0].deep)} for a deep clean of a 3 bed / 2.5 bath home of that size (
+            <Link href={PRICES_PATH} className={linkCls}>all sizes</Link>). The national franchises we checked give prices by quote or
+            in-home estimate.
+          </P>
+          <P>
+            To compare fairly, send every option the same details: square feet, bedrooms, bathrooms, pets, how often and when it was
+            last cleaned well.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: 'questions',
+      title: '10 questions to ask before you hire',
+      body: (
+        <ol className="space-y-4">
+          {QUESTIONS.map(([q, why], i) => (
+            <li key={q} className="flex items-start gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-star-blue text-xs font-bold text-white">{i + 1}</span>
+              <div>
+                <h3 className="font-bold text-slate-900 text-sm sm:text-base">{q}</h3>
+                <p className="mt-1 text-slate-600 text-sm sm:text-base leading-relaxed">{why}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      ),
+    },
+    {
+      id: 'red-flags',
+      title: 'Red flags: when to walk away',
+      body: (
+        <ul className="space-y-2.5">
+          {RED_FLAGS.map((r) => (
+            <li key={r} className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700">
+              <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
+              <span>{r}</span>
+            </li>
+          ))}
+        </ul>
+      ),
+    },
+    {
+      id: 'which',
+      title: 'Which option fits your home?',
+      body: (
+        <div className="grid gap-4 sm:grid-cols-3">
+          {[
+            ['An independent cleaner', 'You want the lowest hourly price and one person you know, you are fine handling insurance and taxes, and a skipped visit when they are sick is not a problem.'],
+            ['An app or marketplace', 'You need a one-time job soon, want to compare several pros in one place, and will book and pay inside the app so its guarantee applies.'],
+            ['A cleaning company', 'You want a regular plan with the same team, one place that answers for insurance, backup and re-cleans, and a price you can check before you book.'],
+          ].map(([t, x]) => (
+            <div key={t} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+              <h3 className="font-bold text-slate-900 text-sm sm:text-base">{t}</h3>
+              <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">{x}</p>
+            </div>
+          ))}
+        </div>
+      ),
+    },
+    {
+      id: 'star',
+      title: 'Where Star Cleaning SC fits',
+      body: (
+        <>
+          <P>
+            We are one of the local companies, so here are our own answers to the questions above. Compare them with anyone else you
+            are considering.
+          </P>
+          <ul className="space-y-2">
+            {ATTRIBUTES.filter((a) => ['insurance', 'team', 'same-team', 'price', 'guarantee', 'cancellation', 'supplies', 'languages'].includes(a.key)).map((a) => (
+              <li key={a.key} className="flex items-start gap-2 text-sm sm:text-base text-slate-700">
+                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
+                <span>{a.sentence}</span>
+              </li>
+            ))}
+          </ul>
+          <P>
+            Reviews: <Link href="/reviews" className={linkCls}>{FACTS.rating} stars from {FACTS.reviewCount} Google reviews</Link>.
+          </P>
+        </>
+      ),
+    },
+    {
+      id: 'sources',
+      title: 'Sources',
+      body: (
+        <>
+          <P>Outside facts on this page were read on their sources on {READ_ON}. Terms change: check them before you book.</P>
+          <ul className="space-y-1.5 text-sm">
+            {SOURCES.map(([label, href]) => (
+              <li key={href}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="text-star-blue font-semibold hover:underline">{label}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ),
+    },
+  ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJson) }} />
-      <Navbar />
-
-      <main className="pt-28 pb-20">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 mb-6">
-          <nav className="flex items-center text-xs sm:text-sm text-slate-500 gap-2">
-            <Link href="/" className="hover:text-star-blue transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/blog" className="hover:text-star-blue transition-colors">Blog</Link>
-            <span>/</span>
-            <span className="text-slate-800 font-medium truncate">Choosing a Cleaning Company</span>
-          </nav>
-        </div>
-
-        <header className="max-w-4xl mx-auto px-4 sm:px-6 mb-10 text-center">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-star-blue text-xs font-bold uppercase tracking-wider mb-4">
-            <Sparkles className="w-3.5 h-3.5" />
-            Hiring Guide &bull; Charleston SC
-          </div>
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-slate-900 tracking-tight leading-tight mb-5">
-            How to Choose a House Cleaning Company in Charleston SC
-            <span className="block text-star-blue mt-1">10 Questions to Ask Before You Hire</span>
-          </h1>
-          <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-6">
-            The questions that separate a safe, reliable cleaning company from a risky one, with the red flags to walk away from.
-            Written by a Lowcountry cleaning company, with our own answers next to each question so you can compare.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 border-y border-slate-200 py-3.5">
-            <span className="flex items-center gap-1.5 font-medium text-slate-700">
-              <Calendar className="w-4 h-4 text-star-blue" />
-              <time dateTime="2026-12-14">December 14, 2026</time> &middot; By the Star Cleaning SC team
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Clock className="w-4 h-4 text-star-blue" />
-              7 min read
-            </span>
-            <span className="flex items-center gap-1.5">
-              <MapPin className="w-4 h-4 text-star-blue" />
-              Charleston, Mount Pleasant &amp; Summerville
-            </span>
-          </div>
-        </header>
-
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 mb-12">
-          <div className="relative aspect-[16/9] w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-            <Image src={IMAGE} alt={IMAGE_ALT} fill priority className="object-cover" sizes="(max-width: 896px) 100vw, 896px" />
-          </div>
-        </div>
-
-        <article className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-sm border border-slate-100 space-y-10">
-            <div className="p-6 rounded-2xl bg-blue-50/70 border border-blue-100 space-y-3">
-              <div className="flex items-center gap-2 text-star-blue font-bold text-sm uppercase tracking-wide">
-                <Sparkles className="w-4 h-4 shrink-0" />
-                Short answer
-              </div>
-              <p className="text-slate-800 text-sm sm:text-base leading-relaxed">
-                To choose a house cleaning company in Charleston, ask for <strong>proof of insurance</strong>, confirm{' '}
-                <strong>every cleaner is background-checked</strong>, ask whether <strong>the same team</strong> comes each time, get a{' '}
-                <strong>flat-rate price</strong> and a <strong>written room-by-room checklist</strong>, check the{' '}
-                <strong>guarantee</strong> if something is missed, and read <strong>recent Google reviews</strong>. Walk away from
-                cash-only, uninsured or phone-quote-without-questions offers.
-              </p>
-            </div>
-
-            <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200">
-              <h2 className="font-bold text-slate-900 text-base mb-3 flex items-center gap-2">
-                <Layers className="w-4 h-4 text-star-blue" />
-                The 10 questions
-              </h2>
-              <ol className="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-600 list-decimal list-inside">
-                {QUESTIONS.map((x) => (
-                  <li key={x.id}>
-                    <a href={`#${x.id}`} className="hover:text-star-blue hover:underline">{x.q}</a>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            {QUESTIONS.map((x, i) => (
-              <section key={x.id} id={x.id} className="space-y-3 pt-4 border-t border-slate-100 scroll-mt-28">
-                <div className="flex items-center gap-2 text-star-blue text-xs font-bold uppercase tracking-wider">
-                  <span className="w-6 h-px bg-star-blue"></span> Question {i + 1}
-                </div>
-                <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-900 tracking-tight">{x.q}</h2>
-                <p className="text-slate-600 leading-relaxed text-sm sm:text-base">{x.why}</p>
-                <p className="flex items-start gap-2 rounded-xl bg-emerald-50/70 border border-emerald-100 p-4 text-sm sm:text-base text-slate-700">
-                  <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span><strong className="text-slate-900">How we answer:</strong> {x.star}</span>
-                </p>
-              </section>
-            ))}
-
-            <section id="red-flags" className="space-y-4 pt-4 border-t border-slate-100">
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-900 tracking-tight">Red flags: when to walk away</h2>
-              <ul className="space-y-2.5">
-                {RED_FLAGS.map((r) => (
-                  <li key={r} className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700">
-                    <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{r}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section id="cost" className="space-y-4 pt-4 border-t border-slate-100">
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-900 tracking-tight">What it should cost</h2>
-              <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                A fair price depends on the size of your home, the number of bathrooms, how often you book and the type of clean. Compare
-                flat-rate quotes for the same home and the same checklist. For real numbers, see{' '}
-                <Link href="/house-cleaning-prices-charleston-sc" className="text-star-blue font-bold hover:underline">our house cleaning prices</Link>{' '}
-                by home size, and the{' '}
-                <Link href="/blog/how-much-does-house-cleaning-cost-in-charleston-sc" className="text-star-blue font-bold hover:underline">Charleston house cleaning cost guide</Link>.
-              </p>
-            </section>
-
-            <section id="more" className="space-y-3 pt-4 border-t border-slate-100">
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-900 tracking-tight">Related guides</h2>
-              <ul className="space-y-2 text-sm sm:text-base">
-                {[
-                  ['/blog/independent-cleaner-vs-cleaning-company-charleston-sc', 'Independent cleaner vs. cleaning company in Charleston'],
-                  ['/blog/what-house-cleaners-will-not-clean-charleston-sc', 'What house cleaners do not clean'],
-                  ['/blog/how-to-prepare-for-house-cleaners-checklist-charleston-sc', 'How to prepare for house cleaners (15-minute checklist)'],
-                  ['/blog/what-happens-behind-the-scenes-house-cleaning-charleston-sc', 'What happens behind the scenes of your house cleaning'],
-                  ['/blog/how-often-should-you-have-your-house-cleaned-charleston-sc', 'How often should you have your house cleaned?'],
-                  ['/reviews', `Star Cleaning SC reviews (${FACTS.rating} stars, ${FACTS.reviewCount} on Google)`],
-                ].map(([href, label]) => (
-                  <li key={href}>
-                    <Link href={href} className="inline-flex items-center gap-1.5 text-star-blue font-semibold hover:underline">
-                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" /> {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section id="faq" className="space-y-4 pt-4 border-t border-slate-100">
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium text-slate-900 tracking-tight flex items-center gap-2">
-                <HelpCircle className="w-6 h-6 text-star-blue shrink-0" aria-hidden="true" /> Frequently asked questions
-              </h2>
-              <div className="space-y-3">
-                {FAQS.map((f) => (
-                  <details key={f.q} className="group rounded-xl border border-slate-200 bg-slate-50 p-4 open:bg-white">
-                    <summary className="cursor-pointer font-bold text-slate-900 text-sm sm:text-base">{f.q}</summary>
-                    <p className="mt-2 text-slate-600 text-sm sm:text-base leading-relaxed">{f.a}</p>
-                  </details>
-                ))}
-              </div>
-            </section>
-
-            <div className="rounded-2xl bg-star-dark p-6 sm:p-8 text-white text-center">
-              <h2 className="font-serif text-2xl sm:text-3xl font-medium">Ask us all ten.</h2>
-              <p className="mt-2 text-blue-100 text-sm sm:text-base">
-                Free quote in about a minute, or text and call us. A real person answers.
-              </p>
-              <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link href="/quote" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 font-bold text-star-dark hover:bg-blue-50">
-                  Get my free quote <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <a href={`tel:${FACTS.phoneRaw}`} className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 font-bold hover:bg-white/10">
-                  <Phone className="w-4 h-4" aria-hidden="true" /> {FACTS.phone}
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-      </main>
-      <Footer />
-    </div>
+    <GuidePost
+      config={config}
+      shortAnswer={
+        <p>
+          In Charleston you can hire a <strong>cleaning company</strong>, an <strong>independent cleaner</strong> or book through an{' '}
+          <strong>app</strong> like Thumbtack or Angi. Independent cleaners here start around <strong>$20.30 an hour</strong> on
+          average (Care.com, December 2026); companies usually charge a <strong>flat rate by home size</strong>. Whichever you pick,
+          ask for proof of insurance, a background check on the person who actually comes, who covers when they are sick, the written
+          checklist, the guarantee if something is missed and the cancellation policy.
+        </p>
+      }
+      sections={sections}
+      faqs={FAQS}
+      related={[
+        ['/best-house-cleaning-charleston-sc', 'Best house cleaning in Charleston: how to compare'],
+        ['/best-house-cleaning-summerville-sc', 'Best house cleaning in Summerville'],
+        ['/best-house-cleaning-mount-pleasant-sc', 'Best house cleaning in Mount Pleasant'],
+        ['/blog/what-does-house-cleaning-include-charleston-sc', 'What a house cleaning includes, room by room'],
+        ['/blog/what-happens-behind-the-scenes-house-cleaning-charleston-sc', 'What happens behind the scenes of your house cleaning'],
+        [PRICES_PATH, 'House cleaning prices in Charleston by home size'],
+      ]}
+      cta={{ title: 'Ask us all ten.', text: 'Free quote in about a minute. A real person texts or calls you back.', label: 'Get my free quote' }}
+    />
   );
 }

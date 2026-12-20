@@ -36,7 +36,7 @@ export default function GuidePage({ data: g }: { data: GuidePageData }) {
   const schema = jsonLd([
     {
       ...webPageSchema({ path: g.path, name: g.metaTitle, description: g.metaDescription, image: g.image.src, about: [{ '@id': BUSINESS_ID }, cityEntity(g.city)] }),
-      dateModified: GUIDES_UPDATED,
+      dateModified: g.updated ?? GUIDES_UPDATED,
       ...(g.sources ? { citation: g.sources.map((s) => s.href) } : {}),
     },
     faqSchema(g.faqs, g.path),
@@ -49,7 +49,7 @@ export default function GuidePage({ data: g }: { data: GuidePageData }) {
       <Navbar />
       <main>
         <SubHero crumbs={crumbs} eyebrow={g.eyebrow} title={g.h1} lead={g.lead} image={g.image} watermark={g.watermark} />
-        <QuickAnswer question={g.question} answer={g.answer} facts={g.facts} updated={GUIDES_UPDATED} />
+        <QuickAnswer question={g.question} answer={g.answer} facts={g.facts} updated={g.updated ?? GUIDES_UPDATED} />
 
         <Motion as="section" className="cv bg-[#F7F4EF] py-16 lg:py-24" aria-labelledby="compare-title">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -66,7 +66,7 @@ export default function GuidePage({ data: g }: { data: GuidePageData }) {
             </p>
             {g.sources && (
               <p className="mt-3 max-w-3xl text-sm leading-relaxed text-slate-600">
-                Sources, read on {formatDate(GUIDES_UPDATED)}:{' '}
+                Sources, read on {formatDate(g.updated ?? GUIDES_UPDATED)}:{' '}
                 {g.sources.map((s, i) => (
                   <React.Fragment key={s.href}>
                     {i > 0 && ', '}
