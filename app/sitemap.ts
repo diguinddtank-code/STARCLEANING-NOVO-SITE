@@ -3,6 +3,7 @@ import { locationsData } from '@/lib/locationsData';
 import { PAGES_UPDATED } from '@/lib/site';
 import { PRICES_PATH, PRICES_UPDATED } from '@/lib/pricesPage';
 import { GUIDE_PAGES, GUIDES_UPDATED } from '@/lib/guidePages';
+import { DEEP_UPDATED } from '@/lib/deepLocal';
 
 // Bump this only when you actually edit a page's content — it is used as the
 // lastModified date sent to search engines. Using `new Date()` here would
@@ -137,7 +138,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const cityRoutes = cityPages.map((city) => ({
     url: `${baseUrl}/${city}`,
-    lastModified: PAGES_REWORKED,
+    lastModified: new Date(DEEP_UPDATED),
     changeFrequency: 'weekly' as const,
     priority: 0.95,
   }));
