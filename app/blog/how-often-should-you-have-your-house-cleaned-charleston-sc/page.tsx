@@ -77,7 +77,7 @@ const BlogPostHowOftenHouseCleaned = () => {
       }
     },
     "datePublished": "2026-10-03",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-27",
     "description": "A comprehensive wikiHow-style guide helping homeowners decide how often to have their house cleaned. Compares weekly, bi-weekly, and monthly cleaning schedules, pricing, and coastal climate challenges in Charleston, Summerville, and Mount Pleasant, SC.",
     "url": "https://www.starcleaningsc.com/blog/how-often-should-you-have-your-house-cleaned-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/how-often-should-you-have-your-house-cleaned-charleston-sc",
@@ -152,7 +152,7 @@ const BlogPostHowOftenHouseCleaned = () => {
         "name": "What is the most popular house cleaning frequency in Charleston & Summerville?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Bi-weekly (every two weeks) is the most popular choice by far, chosen by approximately 78% of our recurring clients across Charleston, Summerville, Mount Pleasant, and Daniel Island. It strikes the perfect balance between keeping bathrooms, kitchens, and floors perpetually pristine without letting soap scum or pet dander accumulate."
+          "text": "Bi-weekly (every two weeks) suits most busy homes in Charleston, Summerville, Mount Pleasant, and Daniel Island. It strikes a balance between keeping bathrooms, kitchens, and floors perpetually pristine without letting soap scum or pet dander accumulate."
         }
       },
       {
@@ -265,7 +265,7 @@ const BlogPostHowOftenHouseCleaned = () => {
               <span className="hidden sm:inline text-slate-300">•</span>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-slate-400" />
-                <span>Updated <time dateTime="2026-12-14">December 14, 2026</time></span>
+                <span>Updated <time dateTime="2026-12-27">December 27, 2026</time></span>
               </div>
               <span className="hidden sm:inline text-slate-300">•</span>
               <div className="flex items-center gap-1.5">
@@ -321,7 +321,7 @@ const BlogPostHowOftenHouseCleaned = () => {
               <li>
                 <a href="#biweekly-cleaning" className="hover:text-star-blue transition-colors flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-star-blue shrink-0" />
-                  <span>Bi-Weekly Cleaning: Why 78% of Families Pick This</span>
+                  <span>Bi-Weekly Cleaning: The Middle Ground for Busy Homes</span>
                 </a>
               </li>
               <li>
@@ -371,7 +371,7 @@ const BlogPostHowOftenHouseCleaned = () => {
                   </div>
                   <div className="bg-white/80 p-3.5 rounded-xl border border-emerald-200">
                     <span className="font-extrabold text-emerald-900 block mb-1">Bi-Weekly (The Sweet Spot)</span>
-                    <p className="text-slate-600">The #1 choice for 78% of households. Balances spotless maintenance with smart budgeting.</p>
+                    <p className="text-slate-600">The middle ground for most busy homes. Balances spotless maintenance with smart budgeting.</p>
                   </div>
                   <div className="bg-white/80 p-3.5 rounded-xl border border-emerald-200">
                     <span className="font-extrabold text-emerald-900 block mb-1">Monthly (Best for)</span>
@@ -534,7 +534,7 @@ const BlogPostHowOftenHouseCleaned = () => {
           <section id="biweekly-cleaning" className="mb-14 scroll-mt-24">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4 flex items-center gap-3">
               <span className="w-8 h-8 rounded-full bg-blue-100 text-star-blue flex items-center justify-center text-sm font-bold">4</span>
-              <span>Bi-Weekly Cleaning: The Gold Standard (78% of Clients)</span>
+              <span>Bi-Weekly Cleaning: The Gold Standard</span>
             </h2>
 
             <p className="text-slate-700 leading-relaxed text-base sm:text-lg mb-6">
@@ -735,7 +735,7 @@ const BlogPostHowOftenHouseCleaned = () => {
               </div>
               <Link
                 href="/quote"
-                className="shrink-0 inline-flex items-center gap-2 bg-star-gold hover:bg-yellow-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition-transform active:scale-95"
+                className="shrink-0 inline-flex items-center gap-2 bg-white hover:bg-blue-50 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition-transform active:scale-95"
               >
                 <span>Get a Free Quote</span>
                 <ArrowRight className="w-4 h-4" />
@@ -889,7 +889,7 @@ const BlogPostHowOftenHouseCleaned = () => {
                   What is the most popular house cleaning frequency in Charleston?
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  Bi-weekly (every other week) is chosen by approximately 78% of our recurring clients across Charleston, Summerville, Mount Pleasant, and Daniel Island. It strikes the perfect balance between keeping bathrooms, kitchens, and floors perpetually clean without allowing dirt or soap scum to harden.
+                  Bi-weekly (every other week) suits most busy homes in Charleston, Summerville, Mount Pleasant, and Daniel Island. It strikes a balance between keeping bathrooms, kitchens, and floors perpetually clean without allowing dirt or soap scum to harden.
                 </p>
               </div>
 
@@ -1017,7 +1017,7 @@ const BlogPostHowOftenHouseCleaned = () => {
           <div className="relative overflow-hidden bg-linear-to-br from-star-blue via-blue-700 to-indigo-900 text-white rounded-3xl p-8 sm:p-12 shadow-2xl text-center">
             <div className="relative z-10 max-w-2xl mx-auto">
               <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-4 backdrop-blur-xs">
-                <Star className="w-3.5 h-3.5 fill-star-gold text-star-gold" />
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                 <span>Star Cleaning SC Lowcountry Standard</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold mb-4 font-heading tracking-tight">
@@ -1029,7 +1029,7 @@ const BlogPostHowOftenHouseCleaned = () => {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
                   href="/quote"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-star-gold hover:bg-yellow-400 text-slate-950 font-extrabold text-base px-8 py-4 rounded-2xl shadow-xl transition-transform active:scale-95"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-blue-50 text-slate-950 font-extrabold text-base px-8 py-4 rounded-2xl shadow-xl transition-transform active:scale-95"
                 >
                   <span>Reclaim Your Weekends</span>
                   <ArrowRight className="w-5 h-5" />

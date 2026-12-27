@@ -131,7 +131,7 @@ export const locationsData: Record<string, LocationData> = {
     landmarks: ['Park Circle', 'Riverfront Park', 'Joint Base Charleston', 'Tanger Outlets'],
     neighborhoods: ['Park Circle', 'Oak Terrace Preserve', 'Coosaw Creek', 'Charleston Farms'],
     zips: ['29404', '29405', '29406', '29418'],
-    nearby: ['charleston', 'ladson', 'summerville', 'daniel-island'],
+    nearby: ['charleston', 'goose-creek', 'ladson', 'summerville', 'daniel-island'],
     heroImage: { src: '/images/team3.png', alt: 'Star Cleaning SC team members cleaning a dining room in North Charleston' },
     why: [
       { title: 'Made for full weeks', desc: 'Long shifts and commutes leave little time. A standing visit keeps the house handled without you thinking about it.' },
@@ -167,7 +167,7 @@ export const locationsData: Record<string, LocationData> = {
     coordinates: { lat: 32.8546, lng: -79.9748 },
     senior: {
       updated: '2026-12-20',
-      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across North Charleston, from Park Circle and Oak Terrace Preserve to Coosaw Creek and the neighborhoods near Joint Base Charleston. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across North Charleston, from Park Circle and Oak Terrace Preserve to Coosaw Creek and the neighborhoods near Joint Base Charleston (now Joint Base Lindsey Graham). Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
       areas: [
         { name: 'Park Circle', note: 'Older bungalows with tall baseboards, original floors and window tracks that hold dust; a deep clean hand-wipes all of it.' },
         { name: 'Oak Terrace Preserve', note: 'Newer homes next to Park Circle: recurring cleaning on a weekly, bi-weekly or monthly plan.' },
@@ -196,7 +196,7 @@ export const locationsData: Record<string, LocationData> = {
     landmarks: ['Exchange Park', 'Wescott', 'Joint Base Charleston'],
     neighborhoods: ['Wescott Plantation', 'Exchange Park area', 'College Park Road corridor'],
     zips: ['29456'],
-    nearby: ['north-charleston', 'summerville', 'charleston'],
+    nearby: ['goose-creek', 'north-charleston', 'summerville', 'charleston'],
     heroImage: { src: '/images/team2.png', alt: 'Star Cleaning SC team member making a bed in a Ladson home' },
     why: [
       { title: 'Veteran-owned, military-family friendly', desc: 'We understand PCS timelines and deployments, and plan cleans around them.' },
@@ -232,7 +232,7 @@ export const locationsData: Record<string, LocationData> = {
     coordinates: { lat: 33.0107, lng: -80.1101 },
     senior: {
       updated: '2026-12-20',
-      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Ladson, from Wescott Plantation and the Exchange Park area to the neighborhoods near Joint Base Charleston. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Ladson, from Wescott Plantation and the Exchange Park area to the neighborhoods near Joint Base Charleston (now Joint Base Lindsey Graham). Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
       areas: [
         { name: 'Wescott Plantation', note: 'Family homes where red clay tracks into entryways and hallways; floors and baseboards get an extra pass.' },
         { name: 'Exchange Park area', note: 'Busy households: one-time deep cleans and standing weekly or bi-weekly plans.' },
@@ -259,7 +259,7 @@ export const locationsData: Record<string, LocationData> = {
     landmarks: ['Azalea Park', 'Hutchinson Square', 'Nexton', 'Cane Bay'],
     neighborhoods: ['Nexton', 'Cane Bay Plantation', 'Carnes Crossroads', 'The Ponds', 'Historic Downtown', 'Pine Forest'],
     zips: ['29483', '29485', '29486'],
-    nearby: ['ladson', 'north-charleston', 'charleston'],
+    nearby: ['goose-creek', 'ladson', 'north-charleston', 'charleston'],
     heroImage: { src: '/images/residential.png', alt: 'Star Cleaning SC team cleaning a bright Summerville living room' },
     why: [
       { title: 'Local, not a franchise', desc: 'We’re based in Summerville. When you call, you talk to us.' },
@@ -304,7 +304,7 @@ export const locationsData: Record<string, LocationData> = {
         { name: 'The Ponds', note: 'Recurring, deep and move-in cleaning, with the same checklist and prices as the rest of Summerville.' },
         { name: 'Pine Forest', note: 'Recurring, deep and move-out cleaning, with the same checklist and prices as the rest of Summerville.' },
       ],
-      alsoServe: [{ name: 'Goose Creek', zip: '29445', note: 'next to Summerville, with the same team and prices' }],
+      alsoServe: [],
     },
   },
 
@@ -566,9 +566,80 @@ export const locationsData: Record<string, LocationData> = {
       alsoServe: [],
     },
   },
+
+  // No /deep-cleaning-goose-creek-sc page: use deepPath(slug) for deep-cleaning links.
+  // Local facts checked 2026-12-27: crowfieldhoa.net (lakes, trails), goosecreeksc.gov, carnescrossroads.com (new homes),
+  // Wikipedia (Naval Weapons Station in Goose Creek, ZIP 29445).
+  'goose-creek': {
+    name: 'Goose Creek',
+    slug: 'goose-creek',
+    county: 'Berkeley County',
+    wiki: 'https://en.wikipedia.org/wiki/Goose_Creek,_South_Carolina',
+    wikidata: 'https://www.wikidata.org/wiki/Q1537768',
+    metaTitle: 'House Cleaning in Goose Creek, SC | Crowfield & Carnes | Star Cleaning',
+    metaDescription:
+      'Veteran-owned house cleaning in Goose Creek, SC, from Crowfield to Carnes Crossroads. Flat prices by home size, 10% off for military families. Free quote.',
+    tagline: 'From Crowfield to Carnes Crossroads',
+    intro:
+      'Goose Creek has two very different kinds of house. In Crowfield Plantation, most homes went up between the early 1980s and the early 2000s, around lakes and ponds: older tile and grout, and pollen on the sills in spring. In Carnes Crossroads, homes are still being built, and the fine dust from that work settles inside cabinets and vents. Our veteran-owned, background-checked team cleans each one for what it is, with pet-safe products and our own supplies.',
+    localDetails:
+      'Part of the base, the Naval Weapons Station, is here too, so many families move in and out on orders. Military families get 10% off, and we fit move-out and move-in cleans to your dates.',
+    landmarks: ['Crowfield Golf Club', 'Central Creek Park', 'Naval Weapons Station', 'Carnes Crossroads'],
+    neighborhoods: ['Crowfield Plantation', 'Carnes Crossroads', 'Near the Naval Weapons Station'],
+    zips: ['29445'],
+    nearby: ['summerville', 'ladson', 'north-charleston'],
+    heroImage: { src: '/images/team3.png', alt: 'Star Cleaning SC team members cleaning a dining room' },
+    why: [
+      { title: 'Based next door', desc: 'Our office is in Nexton, Summerville. We are independent and local, not a franchise.' },
+      { title: 'Veteran-owned', desc: '10% off for military families, and move-out cleans planned around PCS dates.' },
+      { title: 'Older homes and new builds', desc: 'Grout and hard-water work in established homes; construction dust cleared in new ones.' },
+    ],
+    faqs: [
+      { q: 'Do you clean homes in Crowfield Plantation?', a: 'Yes. Crowfield is in our service area. Tell us the size of the home, the bedrooms and the bathrooms, and we confirm your flat price before the first visit.' },
+      { q: 'My address in Carnes Crossroads says Summerville. Do you still come?', a: 'Yes. Carnes Crossroads sits between Goose Creek and Summerville and many addresses there use ZIP 29486. We cover both, at the same price.' },
+      { q: 'Do you do move-out cleaning for military families in Goose Creek?', a: 'Yes, for homes off base, with 10% off. For housing on the Naval Weapons Station, call us before you book, because access and the inspection list depend on the housing office.' },
+      { q: 'Does it cost more to clean a home in Goose Creek than in Summerville?', a: 'No. Prices are set by the size of the home and the type of clean, not by the town.' },
+    ],
+    serviceDescriptions: [
+      'Weekly, bi-weekly or monthly cleaning for Crowfield and Carnes Crossroads homes.',
+      'Deep cleaning for older grout, hard-water buildup and spring pollen.',
+      'Move-in and move-out cleaning around PCS dates, inside every cabinet and appliance.',
+      'Turnover cleaning for furnished and short-term rentals.',
+      'Commercial cleaning for offices along St. James Avenue and Highway 52.',
+      'Post-construction cleanup for new homes in Carnes Crossroads.',
+    ],
+    checklistExtra: {
+      standard: 'Window sill and entryway pass for pollen and tracked-in dirt',
+      deep: 'Grout and hard-water detail in older bathrooms',
+    },
+    deep: {
+      headline: 'Older grout, spring pollen and new-build dust',
+      paragraphs: [
+        'Older bathrooms hold years of soap scum and hard water in the grout. A deep clean scrubs it out.',
+        'Lowcountry pollen gets into sills, blinds and vents every spring.',
+        'In newer homes, construction dust stays in cabinets, vents and trim after move-in.',
+      ],
+    },
+    coordinates: { lat: 33.01, lng: -80.0072 },
+    senior: {
+      updated: '2026-12-27',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, next to Goose Creek. We clean homes across Goose Creek, from Crowfield Plantation to Carnes Crossroads and the neighborhoods near the Naval Weapons Station. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      areas: [
+        { name: 'Crowfield Plantation', note: 'Mostly 1980s to early 2000s homes around lakes and trails: grout, hard water and spring pollen get the extra time.' },
+        { name: 'Carnes Crossroads', note: 'New construction: dust cleared from cabinets, vents and trim before move-in, then recurring cleaning.' },
+        { name: 'Near the Naval Weapons Station', note: 'Military families: move-out cleans fitted to PCS dates, and 10% off.' },
+      ],
+      alsoServe: [],
+    },
+  },
 };
 
-export const LOCATION_ORDER = ['charleston', 'summerville', 'north-charleston', 'mount-pleasant', 'james-island', 'daniel-island', 'johns-island', 'ladson'];
+/** Towns with a /deep-cleaning-<slug>-sc page. */
+export const DEEP_ORDER = ['charleston', 'summerville', 'north-charleston', 'mount-pleasant', 'james-island', 'daniel-island', 'johns-island', 'ladson'];
+/** Every town with a /locations page. */
+export const LOCATION_ORDER = [...DEEP_ORDER, 'goose-creek'];
+/** The deep-cleaning page for a town: its own, or the service page. */
+export const deepPath = (slug: string) => (DEEP_ORDER.includes(slug) ? `/deep-cleaning-${slug}-sc` : '/services/deep-cleaning');
 
 /** Islands take “on”: “house cleaning on James Island”. */
 export const placePrep = (slug: string) => (['james-island', 'daniel-island', 'johns-island'].includes(slug) ? 'on' : 'in');

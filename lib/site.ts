@@ -43,7 +43,6 @@ export const BUSINESS_SUMMARY = `${BRAND_LINE} Star Cleaning LLC has its office 
 /** Extra towns in the service area that have no page of their own yet. */
 const EXTRA_AREAS = [
   { name: 'West Ashley', type: 'Place', postalCode: '29407', wiki: 'West_Ashley', wikidata: 'Q7984326' },
-  { name: 'Goose Creek', type: 'City', postalCode: '29445', wiki: 'Goose_Creek,_South_Carolina', wikidata: 'Q1537768' },
   { name: 'Hanahan', type: 'City', postalCode: '29410', wiki: 'Hanahan,_South_Carolina', wikidata: 'Q2360629' },
 ];
 

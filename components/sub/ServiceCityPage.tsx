@@ -15,13 +15,19 @@ import BookSection from './BookSection';
 import StickyCta from './StickyCta';
 import { Eyebrow, Title } from './ui';
 import { cityAreaServed } from './LocationPage';
-import { locationsData, inPlace } from '@/lib/locationsData';
+import { locationsData, inPlace, deepPath } from '@/lib/locationsData';
 import { servicesData, SERVICE_ORDER } from '@/lib/servicesData';
 import { homeReviews } from '@/data/reviews';
 import { SIZE_RANGES } from '@/lib/pricing';
 import { range, PRICES_PATH } from '@/lib/pricesPage';
-import { abs, BUSINESS_ID, breadcrumbSchema, faqSchema, webPageSchema, jsonLd, priceSpec } from '@/lib/site';
-import { SERVICE_CITY_PAGES, type ServiceCityData } from '@/lib/serviceCity';
+import { abs, BUSINESS_ID, breadcrumbSchema, faqSchema, webPageSchema, jsonLd, priceSpec, formatDate } from '@/lib/site';
+import { serviceCityPagesFor, type ServiceCityData } from '@/lib/serviceCity';
+
+const INCLUDED: Record<string, string> = {
+  'move-in-move-out-cleaning': 'a move-out clean',
+  'post-construction-cleaning': 'post-construction cleaning',
+  'vacation-rental-airbnb-cleaning': 'an Airbnb turnover',
+};
 
 const ROWS = SIZE_RANGES.slice(0, 9);
 const minMax = (pairs: readonly (readonly [number, number])[]) =>
@@ -41,7 +47,10 @@ export function serviceCityMetadata(d: ServiceCityData): Metadata {
 export default function ServiceCityPage({ data: d }: { data: ServiceCityData }) {
   const s = servicesData[d.service];
   const l = locationsData[d.city];
-  const where = inPlace(l);
+  const cityWhere = inPlace(l);
+  const where = d.place?.where ?? cityWhere;
+  const placeName = d.place?.name ?? l.name;
+  const area = d.place?.entity ?? cityAreaServed(l);
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: s.name, path: `/services/${d.service}` },
@@ -49,10 +58,10 @@ export default function ServiceCityPage({ data: d }: { data: ServiceCityData }) 
   ];
   const review = homeReviews.find((r) => r.author === s.reviewAuthors[0]);
   const faqs = d.faqs;
-  const others = SERVICE_CITY_PAGES.filter((p) => p !== d && p.city === d.city);
+  const others = serviceCityPagesFor(d.city).filter((p) => p !== d);
 
   const schema = jsonLd([
-    webPageSchema({ path: d.path, name: d.metaTitle, description: d.metaDescription, image: s.heroImage.src, about: [cityAreaServed(l)], updated: d.updated }),
+    webPageSchema({ path: d.path, name: d.metaTitle, description: d.metaDescription, image: s.heroImage.src, about: [area], updated: d.updated }),
     {
       '@type': 'Service',
       '@id': `${abs(d.path)}#service`,
@@ -61,7 +70,7 @@ export default function ServiceCityPage({ data: d }: { data: ServiceCityData }) 
       description: d.answer,
       url: abs(d.path),
       provider: { '@id': BUSINESS_ID },
-      areaServed: cityAreaServed(l),
+      areaServed: area,
       isRelatedTo: { '@id': `${abs(`/services/${d.service}`)}#service` },
       ...(d.price === 'move' ? { offers: { '@type': 'Offer', ...priceSpec(d.service) } } : {}),
     },
@@ -74,31 +83,31 @@ export default function ServiceCityPage({ data: d }: { data: ServiceCityData }) 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: schema }} />
       <Navbar />
       <main>
-        <SubHero crumbs={crumbs} eyebrow={d.eyebrow} title={d.h1} lead={d.lead} image={s.heroImage} watermark={l.name} card={s.card} review={review} />
+        <SubHero crumbs={crumbs} eyebrow={d.eyebrow} title={d.h1} lead={d.lead} image={s.heroImage} watermark={placeName} card={s.card} review={review} />
         <QuickAnswer question={d.question} answer={d.answer} facts={s.facts} updated={d.updated} />
 
         <Motion as="section" className="bg-[#F7F4EF] py-20 lg:py-28" aria-labelledby="sc-spots">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl">
-              <Eyebrow>{`${l.name} homes`}</Eyebrow>
+              <Eyebrow>{d.place ? placeName : `${l.name} homes`}</Eyebrow>
               <Title id="sc-spots" lead={d.spotsTitle} />
             </div>
             <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-              <table className="w-full border-collapse text-left text-xs sm:text-sm">
+              <table className="block w-full border-collapse text-left text-sm sm:table">
                 <caption className="sr-only">{d.spotsTitle}</caption>
-                <thead>
-                  <tr className="bg-slate-50 text-[11px] font-bold text-slate-600 sm:text-xs">
+                <thead className="hidden sm:table-header-group">
+                  <tr className="bg-slate-50 text-xs font-bold text-slate-600">
                     <th scope="col" className="px-2.5 py-2.5 sm:px-4">Where</th>
                     <th scope="col" className="px-2.5 py-2.5 sm:px-4">Why it matters</th>
                     <th scope="col" className="px-2.5 py-2.5 sm:px-4">What we do</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="block sm:table-row-group">
                   {d.spots.map((x) => (
-                    <tr key={x.spot} className="border-t border-slate-100 align-top">
-                      <th scope="row" className="px-2.5 py-3 font-semibold text-slate-900 sm:px-4">{x.spot}</th>
-                      <td className="px-2.5 py-3 text-slate-600 sm:px-4">{x.why}</td>
-                      <td className="px-2.5 py-3 text-slate-700 sm:px-4">{x.what}</td>
+                    <tr key={x.spot} className="block border-t border-slate-100 p-4 align-top first:border-t-0 sm:table-row sm:p-0 sm:first:border-t">
+                      <th scope="row" className="block text-base font-semibold text-slate-900 sm:table-cell sm:px-4 sm:py-3 sm:text-sm">{x.spot}</th>
+                      <td className="mt-1 block text-slate-600 sm:table-cell sm:px-4 sm:py-3">{x.why}</td>
+                      <td className="mt-2 block font-medium text-slate-800 sm:table-cell sm:px-4 sm:py-3 sm:font-normal sm:text-slate-700">{x.what}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -178,23 +187,23 @@ export default function ServiceCityPage({ data: d }: { data: ServiceCityData }) 
         )}
 
         <RoomChecklist
-          title={`What is included in ${s.name.toLowerCase().startsWith('move') ? 'a move-out clean' : 'post-construction cleaning'}`}
+          title={`What is included in ${INCLUDED[d.service]}`}
           accent={`${where}?`}
           intro="The exact checklist the team follows, and what is not included."
           rooms={s.checklist}
           notIncluded={s.notIncluded}
         />
-        <ReviewWall authors={s.reviewAuthors} count={3} place={l.name} />
+        <ReviewWall authors={s.reviewAuthors} count={3} place={d.place ? undefined : l.name} />
         <Faq faqs={faqs} title={s.shortName} accent={`${where}.`} />
         <LinkHub
           title="More"
           accent={`${where}.`}
           groups={[
             {
-              heading: `Cleaning ${where}`,
+              heading: `Cleaning ${cityWhere}`,
               links: [
-                { label: `House cleaning ${where}, SC`, href: `/locations/${l.slug}` },
-                { label: `Deep cleaning ${where}, SC`, href: `/deep-cleaning-${l.slug}-sc` },
+                { label: `House cleaning ${cityWhere}, SC`, href: `/locations/${l.slug}` },
+                { label: `Deep cleaning ${cityWhere}, SC`, href: deepPath(l.slug) },
                 ...others.map((p) => ({ label: p.crumb, href: p.path })),
               ],
             },
@@ -203,7 +212,20 @@ export default function ServiceCityPage({ data: d }: { data: ServiceCityData }) 
           ]}
           blog={d.blog}
         />
-        <BookSection place={l.name} service={s.shortName} />
+        {d.sources && (
+          <section className="bg-white pb-12" aria-label="Sources">
+            <p className="mx-auto max-w-7xl px-4 text-xs leading-relaxed text-slate-500 sm:px-6 lg:px-8">
+              Local facts checked {formatDate(d.updated)}:{' '}
+              {d.sources.map((x, i) => (
+                <React.Fragment key={x.href}>
+                  {i > 0 && ' · '}
+                  <a href={x.href} rel="noopener" target="_blank" className="underline underline-offset-2">{x.label}</a>
+                </React.Fragment>
+              ))}
+            </p>
+          </section>
+        )}
+        <BookSection place={d.place ? undefined : l.name} service={s.shortName} />
       </main>
       <Footer />
       <StickyCta />

@@ -162,6 +162,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Blog posts
   const blogPosts = [
+    'house-cleaner-hourly-rate-charleston-sc',
     'what-happens-behind-the-scenes-house-cleaning-charleston-sc',
     'deep-cleaning-cost-charleston-sc',
     'what-does-house-cleaning-include-charleston-sc',
@@ -195,10 +196,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     'deep-cleaning-vs-standard-cleaning-north-charleston',
   ];
 
+  // Posts edited after that review
+  const blogUpdated: Record<string, string> = {
+    'house-cleaner-hourly-rate-charleston-sc': '2026-12-27',
+    'how-much-does-house-cleaning-cost-in-charleston-sc': '2026-12-27',
+    'move-out-cleaning-cost-summerville-sc': '2026-12-27',
+    'how-often-should-you-have-your-house-cleaned-charleston-sc': '2026-12-27',
+    'move-out-cleaning-checklist-security-deposit-charleston-sc': '2026-12-27',
+    'how-to-clean-before-moving-in-checklist-charleston-sc': '2026-12-27',
+  };
+
   const blogRoutes = blogPosts.map((slug) => ({
     url: `${baseUrl}/blog/${slug}`,
     // Every post was reviewed on this date (short answer, visible updated date, facts and price links)
-    lastModified: new Date('2026-12-14'),
+    lastModified: new Date(blogUpdated[slug] ?? '2026-12-14'),
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }));

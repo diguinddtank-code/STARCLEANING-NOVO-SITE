@@ -170,7 +170,7 @@ const BlogPostFirstRecurring = () => {
           <div className="prose prose-lg prose-blue max-w-none prose-headings:font-serif prose-headings:font-medium prose-headings:text-slate-900 prose-a:text-blue-600 hover:prose-a:text-blue-800 prose-p:leading-relaxed prose-p:text-slate-600">
             
             <p className="lead text-lg sm:text-xl text-slate-700 font-normal mb-8 leading-relaxed">
-              Deciding to hire a recurring maid service is one of the most rewarding lifestyle upgrades you can give your household. Whether you are juggling a bustling career in downtown Charleston, managing an active family schedule in Summerville's <Link href="/locations/nexton" className="font-semibold underline decoration-blue-300 hover:decoration-blue-600">Nexton community</Link>, or maintaining a historic Lowcountry property, coming home to spotless surfaces and fresh air changes everything.
+              Deciding to hire a recurring maid service is one of the most rewarding lifestyle upgrades you can give your household. Whether you are juggling a bustling career in downtown Charleston, managing an active family schedule in Summerville's <Link href="/locations/summerville" className="font-semibold underline decoration-blue-300 hover:decoration-blue-600">Nexton community</Link>, or maintaining a historic Lowcountry property, coming home to spotless surfaces and fresh air changes everything.
             </p>
 
             <p>

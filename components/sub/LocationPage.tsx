@@ -1,5 +1,5 @@
 import React from 'react';
-import { SERVICE_CITY_PAGES } from '@/lib/serviceCity';
+import { serviceCityPagesFor } from '@/lib/serviceCity';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -21,7 +21,7 @@ import BookSection from './BookSection';
 import StickyCta from './StickyCta';
 import { CityPrices, CityAreas, CityPolicies } from './CityAnswers';
 import { Eyebrow, Title } from './ui';
-import { locationsData, LOCATION_ORDER, inPlace, type LocationData } from '@/lib/locationsData';
+import { locationsData, LOCATION_ORDER, inPlace, type LocationData, deepPath } from '@/lib/locationsData';
 import { servicesData, SERVICE_ORDER } from '@/lib/servicesData';
 import { homeReviews } from '@/data/reviews';
 import { GUIDE_PAGES, LOCAL_VS_FRANCHISE, VS_APPS } from '@/lib/guidePages';
@@ -162,7 +162,7 @@ export default function LocationPage({ slug }: { slug: string }) {
             </div>
             <ServiceCards
               items={SERVICE_ORDER.map((k, i) => ({
-                href: k === 'deep-cleaning' ? `/deep-cleaning-${slug}-sc` : `/services/${k}`,
+                href: k === 'deep-cleaning' ? deepPath(slug) : `/services/${k}`,
                 name: `${servicesData[k].name}`,
                 text: l.serviceDescriptions[i],
                 image: servicesData[k].heroImage.src,
@@ -194,7 +194,7 @@ export default function LocationPage({ slug }: { slug: string }) {
           accent={`${l.name}.`}
           groups={[
             { heading: 'Nearby service areas', links: l.nearby.map((n) => ({ label: `House cleaning ${inPlace(locationsData[n])}`, href: `/locations/${n}` })) },
-            { heading: `Deep cleaning ${where}`, links: [{ label: `Deep cleaning ${where}, SC`, href: `/deep-cleaning-${slug}-sc` }, ...SERVICE_CITY_PAGES.filter((p) => p.city === slug).map((p) => ({ label: p.crumb, href: p.path }))] },
+            { heading: `Deep cleaning ${where}`, links: [{ label: `Deep cleaning ${where}, SC`, href: deepPath(slug) }, ...serviceCityPagesFor(slug).map((p) => ({ label: p.crumb, href: p.path }))] },
             { heading: 'Compare before you book', links: [{ label: guide.crumb, href: guide.path }, { label: LOCAL_VS_FRANCHISE.crumb, href: LOCAL_VS_FRANCHISE.path }, { label: VS_APPS.crumb, href: VS_APPS.path }] },
             { heading: 'All services', links: SERVICE_ORDER.map((k) => ({ label: servicesData[k].name, href: `/services/${k}` })) },
           ]}

@@ -13,10 +13,10 @@ export const BUSINESS_CONFIG = {
   email: "admin@starcleaningsc.com",
   ratingValue: "4.9",
   bestRating: "5",
-  // Update both when the Google profile changes (checked 2026-12-20 on Google Maps: 4.9, 82 reviews)
-  reviewCount: 82,
-  reviewCountDisplay: "82",
-  reviewsVerifiedOn: "2026-12-20",
+  // Update both when the Google profile changes (checked 2026-12-27 on Google Maps: 4.9, 87 reviews)
+  reviewCount: 87,
+  reviewCountDisplay: "87",
+  reviewsVerifiedOn: "2026-12-27",
   googleMapsShareUrl: "https://share.google/udkA7cxV0VCC39Ag2",
   // Permanent Maps link of the Google profile (CID). Checked 2026-12-20: opens Star Cleaning SC, kgmid /g/11wqhvvy11.
   googleMapsCidUrl: "https://maps.google.com/?cid=1589782898432893772",

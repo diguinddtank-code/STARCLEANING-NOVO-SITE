@@ -6,6 +6,9 @@ import Image from 'next/image';
 import { Metadata } from 'next';
 import { ArrowRight, Clock, Lightbulb, Star } from 'lucide-react';
 
+import { span, range } from '@/lib/pricesPage';
+import { SIZE_RANGES } from '@/lib/pricing';
+
 export const metadata: Metadata = {
   title: "How Much Does Move-Out Cleaning Cost in Summerville, SC?",
   description: "Wondering about move out cleaning cost in Summerville, SC? Get an honest breakdown of pricing, what's included, and why hiring professionals saves you money.",
@@ -32,7 +35,7 @@ const BlogPost2 = () => {
       }
     },
     "datePublished": "2026-02-10",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-27",
     "description": "Wondering about move out cleaning cost in Summerville, SC? Get an honest breakdown of pricing, what's included, and why hiring professionals saves you money.",
     "url": "https://www.starcleaningsc.com/blog/move-out-cleaning-cost-summerville-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/move-out-cleaning-cost-summerville-sc",
@@ -83,7 +86,7 @@ const BlogPost2 = () => {
               </div>
               <div className="text-left">
                 <p className="font-semibold text-slate-900">Star Cleaning SC Team</p>
-                <p className="text-sm">Updated <time dateTime="2026-12-14">December 14, 2026</time></p>
+                <p className="text-sm">Updated <time dateTime="2026-12-27">December 27, 2026</time></p>
               </div>
             </div>
 
@@ -119,7 +122,7 @@ const BlogPost2 = () => {
             <div className="my-10 bg-gradient-to-br from-blue-50 to-slate-50 border border-blue-200 rounded-2xl p-6 shadow-sm">
               <h2 className="text-lg font-bold text-slate-900 mt-0 mb-2 uppercase tracking-wide">Short answer</h2>
               <p className="text-slate-700 m-0">
-                In the Summerville and greater Charleston area, a professional move-out clean generally runs $175 to $250 for a 1-bedroom apartment, $250 to $375 for a 2-3 bedroom home (1,200 - 1,800 sq ft), $350 to $500+ for a 3-4 bedroom home (2,000 - 3,000 sq ft) and $500 to $800+ for large estates. The final price depends mainly on square footage, the condition of the home, and add-ons such as the inside of the fridge, oven or cabinets.
+                With Star Cleaning SC, a move-out clean in Summerville and the Charleston area costs {range(SIZE_RANGES[0].options[0].move)} for a 1 bed / 1 bath up to 1,200 sq ft, {span('move', 1, 2)} for a 3 to 4 bedroom home of 1,201 to 1,850 sq ft, {span('move', 3, 5)} for 1,851 to 3,000 sq ft and {span('move', 6, 8)} for 3,001 to 5,000 sq ft. It is a flat price, and it includes the inside of the cabinets, fridge, freezer and oven.
               </p>
             </div>
 
@@ -140,7 +143,7 @@ const BlogPost2 = () => {
 
             <h3 className="text-2xl mt-8 mb-4">3. Additional Add-On Services</h3>
             <p>
-              A standard move-out clean covers the essentials, but certain tasks are usually considered add-ons. These often include:
+              Many companies charge extra for some of the tasks below, so ask before you compare quotes. Our move-out price already includes the inside of the fridge, freezer, oven and cabinets, and the interior windows. We do not shampoo carpets. Tasks to ask about:
             </p>
             <ul className="list-disc pl-6 space-y-2 mb-6">
               <li>Cleaning the interior of the refrigerator and freezer.</li>
@@ -150,18 +153,17 @@ const BlogPost2 = () => {
               <li>Carpet shampooing or steam cleaning (often handled by a separate specialist).</li>
             </ul>
 
-            <h2 className="text-3xl mt-12 mb-6 text-slate-900">Average Price Ranges for Move-Out Cleaning</h2>
+            <h2 className="text-3xl mt-12 mb-6 text-slate-900">Move-Out Cleaning Prices by Home Size</h2>
             <p>
-              While exact quotes require a specific assessment of your home, we believe in total transparency. Here are the general price ranges you can expect to see in the Summerville and greater Charleston area for a high-quality, professional move-out clean:
+              These are Star Cleaning SC&rsquo;s flat move-in and move-out prices. The price within each range depends on bedrooms and bathrooms:
             </p>
             <ul className="list-disc pl-6 space-y-2 mb-6 font-semibold">
-              <li>1 Bedroom / 1 Bathroom Apartment (700 - 1,000 sq ft): $175 – $250</li>
-              <li>2-3 Bedroom / 2 Bathroom Home (1,200 - 1,800 sq ft): $250 – $375</li>
-              <li>3-4 Bedroom / 3 Bathroom Home (2,000 - 3,000 sq ft): $350 – $500+</li>
-              <li>Large Estates (3,500+ sq ft): $500 – $800+</li>
+              {SIZE_RANGES.slice(0, 9).map((r, i) => (
+                <li key={r.label}>{r.label}: {span('move', i, i)}</li>
+              ))}
             </ul>
             <p>
-              Keep in mind that if you hire a "cheap" cleaner off a local community board for $100, they are likely uninsured, unvetted, and may rush through the job, leaving you to deal with an angry landlord. Professional companies carry liability insurance, bring their own commercial-grade supplies, and guarantee their work. For our own rates, see <Link href="/house-cleaning-prices-charleston-sc">our flat-rate house cleaning prices by home size</Link>.
+              Keep in mind that if you hire a "cheap" cleaner off a local community board for $100, they are likely uninsured, unvetted, and may rush through the job, leaving you to deal with an angry landlord. Professional companies carry liability insurance, bring their own commercial-grade supplies, and guarantee their work. For every bedroom and bathroom combination, see <Link href="/house-cleaning-prices-charleston-sc">our flat-rate house cleaning prices by home size</Link>, and for what the service covers in town, see <Link href="/move-out-cleaning-summerville-sc">move-out cleaning in Summerville</Link>.
             </p>
 
             {/* Callout Box */}
@@ -206,7 +208,7 @@ const BlogPost2 = () => {
               <Link href="/locations/summerville">Summerville</Link> is experiencing explosive growth, with massive new developments like Nexton and Cane Bay bringing thousands of new residents to the area. This means the local real estate and rental markets are moving incredibly fast. Whether you are selling a home in a competitive neighborhood or moving out of a luxury apartment, the standard for cleanliness is exceptionally high.
             </p>
             <p>
-              Furthermore, Summerville is home to many military families stationed at Joint Base Charleston. Military PCS (Permanent Change of Station) moves are highly stressful and operate on strict timelines. Base housing and private landlords alike require meticulous "white-glove" cleaning standards before clearing a tenant. Hiring a veteran-owned company that understands the exact standard of a military-grade inspection ensures you won't be hit with unexpected cleaning fees after you've already moved across the country.
+              Furthermore, Summerville is home to many military families stationed at Joint Base Charleston, renamed Joint Base Lindsey Graham in August 2026. Military PCS (Permanent Change of Station) moves are highly stressful and operate on strict timelines. If you have orders, see <Link href="/pcs-move-out-cleaning-joint-base-charleston-sc">PCS move-out cleaning</Link> for what gets checked and when to book. We are veteran-owned, and military families get 10% off.
             </p>
 
             <h2 className="text-3xl mt-12 mb-6 text-slate-900">Frequently Asked Questions About Move-Out Cleaning</h2>

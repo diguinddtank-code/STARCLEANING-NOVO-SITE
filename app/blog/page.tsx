@@ -25,6 +25,14 @@ const BlogIndex = () => {
   };
   const posts = [
     {
+      title: "House Cleaner Hourly Rate in Charleston, SC: What 3 Hours Costs",
+      slug: "house-cleaner-hourly-rate-charleston-sc",
+      excerpt: "What independent cleaners ask for by the hour in Charleston, Mount Pleasant, Summerville and Goose Creek, what a 3-hour visit adds up to, and how a flat price compares.",
+      date: "December 27, 2026",
+      category: "Price Guide",
+      image: "/images/team2.png"
+    },
+    {
       title: "What Happens Behind the Scenes of Your House Cleaning (Charleston SC)",
       slug: "what-happens-behind-the-scenes-house-cleaning-charleston-sc",
       excerpt: "How your visit is priced, planned and remembered: the flat-rate quote, the notes about your home, the schedule that keeps your team, and what happens if something is missed.",

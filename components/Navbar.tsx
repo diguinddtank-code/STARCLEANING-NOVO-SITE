@@ -93,6 +93,7 @@ const Navbar: React.FC = () => {
                     <Link prefetch={false} href="/locations/charleston" className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-star-blue">Charleston</Link>
                     <Link prefetch={false} href="/locations/north-charleston" className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-star-blue">North Charleston</Link>
                     <Link prefetch={false} href="/locations/ladson" className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-star-blue">Ladson</Link>
+                    <Link prefetch={false} href="/locations/goose-creek" className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-star-blue">Goose Creek</Link>
                     <Link prefetch={false} href="/locations/summerville" className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-star-blue">Summerville</Link>
                     <Link prefetch={false} href="/locations/james-island" className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-star-blue">James Island</Link>
                     <Link prefetch={false} href="/locations/daniel-island" className="block px-4 py-2 text-sm text-gray-700 hover:bg-blue-50 hover:text-star-blue">Daniel Island</Link>
@@ -198,6 +199,7 @@ const Navbar: React.FC = () => {
                 <Link prefetch={false} href="/locations/charleston" onClick={() => setIsMobileMenuOpen(false)} className="text-base text-gray-600 font-medium">Charleston</Link>
                 <Link prefetch={false} href="/locations/north-charleston" onClick={() => setIsMobileMenuOpen(false)} className="text-base text-gray-600 font-medium">North Charleston</Link>
                 <Link prefetch={false} href="/locations/ladson" onClick={() => setIsMobileMenuOpen(false)} className="text-base text-gray-600 font-medium">Ladson</Link>
+                <Link prefetch={false} href="/locations/goose-creek" onClick={() => setIsMobileMenuOpen(false)} className="text-base text-gray-600 font-medium">Goose Creek</Link>
                 <Link prefetch={false} href="/locations/summerville" onClick={() => setIsMobileMenuOpen(false)} className="text-base text-gray-600 font-medium">Summerville</Link>
                 <Link prefetch={false} href="/locations/james-island" onClick={() => setIsMobileMenuOpen(false)} className="text-base text-gray-600 font-medium">James Island</Link>
                 <Link prefetch={false} href="/locations/daniel-island" onClick={() => setIsMobileMenuOpen(false)} className="text-base text-gray-600 font-medium">Daniel Island</Link>

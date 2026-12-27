@@ -15,7 +15,7 @@ import LinkHub from './LinkHub';
 import BookSection from './BookSection';
 import StickyCta from './StickyCta';
 import { cityAreaServed } from './LocationPage';
-import { locationsData, LOCATION_ORDER, inPlace } from '@/lib/locationsData';
+import { locationsData, LOCATION_ORDER, DEEP_ORDER, inPlace } from '@/lib/locationsData';
 import { servicesData, SERVICE_ORDER } from '@/lib/servicesData';
 import { homeReviews } from '@/data/reviews';
 import { abs, BUSINESS_ID, breadcrumbSchema, faqSchema, webPageSchema, jsonLd, priceSpec } from '@/lib/site';
@@ -169,7 +169,7 @@ export default function DeepCleanCityPage({ slug }: { slug: string }) {
           title="Deep cleaning"
           accent="across the Lowcountry."
           groups={[
-            { heading: 'Deep cleaning in other areas', links: LOCATION_ORDER.filter((k) => k !== slug).map((k) => ({ label: `Deep cleaning ${inPlace(locationsData[k])}`, href: `/deep-cleaning-${k}-sc` })) },
+            { heading: 'Deep cleaning in other areas', links: DEEP_ORDER.filter((k) => k !== slug).map((k) => ({ label: `Deep cleaning ${inPlace(locationsData[k])}`, href: `/deep-cleaning-${k}-sc` })) },
             { heading: `More ${where}`, links: [{ label: `House cleaning ${where}, SC`, href: `/locations/${slug}` }, { label: 'Deep cleaning: the full guide', href: '/services/deep-cleaning' }] },
             { heading: 'Other services', links: SERVICE_ORDER.filter((k) => k !== 'deep-cleaning').map((k) => ({ label: servicesData[k].name, href: `/services/${k}` })) },
           ]}

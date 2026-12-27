@@ -4,6 +4,7 @@ import Footer from '../../../components/Footer';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Metadata } from 'next';
+import { span } from '@/lib/pricesPage';
 import { 
   CheckCircle2, 
   XCircle, 
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     locale: 'en_US',
     type: 'article',
     publishedTime: '2026-11-07T09:00:00.000Z',
-    modifiedTime: '2026-12-14T09:00:00.000Z',
+    modifiedTime: '2026-12-27T09:00:00.000Z',
     authors: ['Star Cleaning Operations Team'],
   },
   twitter: {
@@ -84,7 +85,7 @@ export default function MoveOutCleaningGuidePage() {
         description: 'Complete wikiHow-style move out cleaning guide for Charleston SC tenants & sellers. Guarantee your full security deposit refund in Downtown, Mount Pleasant, West Ashley & Summerville.',
         image: 'https://www.starcleaningsc.com/images/blog/move-out-cleaning-checklist-security-deposit-charleston-sc.jpg',
         datePublished: '2026-11-07T09:00:00.000Z',
-        dateModified: '2026-12-14T09:00:00.000Z',
+        dateModified: '2026-12-27T09:00:00.000Z',
         inLanguage: 'en-US',
         mainEntityOfPage: 'https://www.starcleaningsc.com/blog/move-out-cleaning-checklist-security-deposit-charleston-sc',
         author: {
@@ -161,7 +162,7 @@ export default function MoveOutCleaningGuidePage() {
             name: 'Can a Charleston landlord legally charge for cleaning if I already cleaned?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Under South Carolina Code § 27-40-410, landlords can only deduct from your security deposit for damages or unperformed cleaning explicitly required to return the unit to move-in condition (excluding normal wear and tear). If your lease requires "broom clean" or "professional cleaning receipt" and you provide timestamped photos and a legitimate professional cleaning invoice, they cannot legally charge arbitrary $300-$600 deduction fees.',
+              text: 'Under South Carolina Code § 27-40-410, a landlord can deduct unpaid rent and damages caused by the tenant not meeting the duties in § 27-40-510, which include leaving the home reasonably clean. Every deduction must be itemized in writing, within 30 days after the tenancy ends, you hand back the home and you ask for the deposit, whichever is later. The law does not mention professional cleaning; that can only come from your lease. Dated photos and a cleaning receipt help you dispute a charge. This is general information, not legal advice.',
             },
           },
           {
@@ -177,7 +178,7 @@ export default function MoveOutCleaningGuidePage() {
             name: 'How much does professional move out cleaning cost in Charleston SC?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'In the Charleston area, professional move-out cleaning typically ranges from $250 to $420 for a 1-2 bedroom apartment, and $450 to $850+ for a 3-5 bedroom single-family home depending on square footage, pet hair buildup, and oven condition. Star Cleaning SC provides exact, upfront pricing with zero hidden turnover fees.',
+              text: `With Star Cleaning SC, a move-out clean costs ${span('move', 0, 0)} for a 1 to 2 bedroom home up to 1,200 sq ft, ${span('move', 1, 5)} for a 3 to 4 bedroom home of 1,201 to 3,000 sq ft and ${span('move', 6, 8)} for 3,001 to 5,000 sq ft. The price is flat and includes the inside of the cabinets, fridge, freezer and oven.`,
             },
           },
           {
@@ -230,7 +231,7 @@ export default function MoveOutCleaningGuidePage() {
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs sm:text-sm text-slate-500 border-y border-slate-200 py-3.5">
             <span className="flex items-center gap-1.5 font-medium text-slate-700">
               <Calendar className="w-4 h-4 text-star-blue" />
-              <span>Updated <time dateTime="2026-12-14">December 14, 2026</time>{' · '}By the Star Cleaning SC team</span>
+              <span>Updated <time dateTime="2026-12-27">December 27, 2026</time>{' · '}By the Star Cleaning SC team</span>
             </span>
             <span className="hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1.5">
@@ -326,7 +327,7 @@ export default function MoveOutCleaningGuidePage() {
                 The Top 5 Reasons Charleston Landlords Deduct Security Deposits
               </h2>
               <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                Whether you are renting an apartment in <strong>Downtown Charleston (CofC or MUSC area)</strong>, a townhome in <strong>West Ashley</strong>, or a single-family rental in <strong>Mount Pleasant or Summerville</strong>, property management companies use strict turnover checklists.
+                Whether you are renting an apartment in <strong>Downtown Charleston (CofC or MUSC area)</strong>, a townhome in <strong>West Ashley</strong>, or a single-family rental in <Link href="/move-out-cleaning-mount-pleasant-sc" className="text-star-blue font-bold hover:underline">Mount Pleasant</Link> or <Link href="/move-out-cleaning-summerville-sc" className="text-star-blue font-bold hover:underline">Summerville</Link>, property management companies use strict turnover checklists.
               </p>
               <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
                 Here are the exact line items where tenants get hit with painful $250 to $600 penalty charges:

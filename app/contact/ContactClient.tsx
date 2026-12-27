@@ -18,6 +18,7 @@ const serviceAreaLinks = [
   { name: 'Daniel Island', href: '/locations/daniel-island' },
   { name: 'Johns Island', href: '/locations/johns-island' },
   { name: 'Mount Pleasant', href: '/locations/mount-pleasant' },
+  { name: 'Goose Creek', href: '/locations/goose-creek' },
 ];
 
 const contactFaqs = [
@@ -105,7 +106,7 @@ export default function ContactClient() {
                           <Link href={city.href} className="font-semibold text-star-blue hover:underline">
                             {city.name}
                           </Link>
-                          {i < serviceAreaLinks.length - 1 ? ', ' : ', and Goose Creek, SC'}
+                          {i < serviceAreaLinks.length - 2 ? ', ' : i === serviceAreaLinks.length - 2 ? ' and ' : ', SC'}
                         </span>
                       ))}
                     </div>

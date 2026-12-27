@@ -59,6 +59,7 @@ const Footer: React.FC = () => {
               <li><Link href="/locations/charleston" prefetch={false} className="hover:text-white transition-colors">Charleston</Link></li>
               <li><Link href="/locations/north-charleston" prefetch={false} className="hover:text-white transition-colors">North Charleston</Link></li>
               <li><Link href="/locations/ladson" prefetch={false} className="hover:text-white transition-colors">Ladson</Link></li>
+              <li><Link href="/locations/goose-creek" prefetch={false} className="hover:text-white transition-colors">Goose Creek</Link></li>
               <li><Link href="/locations/summerville" prefetch={false} className="hover:text-white transition-colors">Summerville</Link></li>
               <li><Link href="/locations/james-island" prefetch={false} className="hover:text-white transition-colors">James Island</Link></li>
               <li><Link href="/locations/daniel-island" prefetch={false} className="hover:text-white transition-colors">Daniel Island</Link></li>

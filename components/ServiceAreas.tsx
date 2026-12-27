@@ -133,8 +133,9 @@ const ServiceAreas: React.FC = () => {
                                 "Daniel Island": "daniel-island",
                                 "Ladson": "ladson",
                                 "Johns Island": "johns-island",
+                                "Goose Creek": "goose-creek",
                             };
-                            // West Ashley, Goose Creek, Hanahan, and Moncks Corner don't have a
+                            // West Ashley, Hanahan, and Moncks Corner don't have a
                             // /locations/ page yet, so they fall back to the quote form.
                             const linkHref = citySlugs[city] ? `/locations/${citySlugs[city]}` : "#quote";
 

@@ -23,6 +23,10 @@ import {
   Fan
 } from 'lucide-react';
 
+import { span } from '@/lib/pricesPage';
+
+const MOVE_IN_COST = `With Star Cleaning SC, a move-in clean in Charleston and Summerville costs ${span('move', 0, 0)} for a 1 to 2 bedroom home up to 1,200 sq ft, ${span('move', 1, 5)} for a 3 to 4 bedroom home of 1,201 to 3,000 sq ft and ${span('move', 6, 8)} for 3,001 to 5,000 sq ft. The price is flat and includes the inside of the cabinets, fridge, freezer and oven.`;
+
 export const metadata: Metadata = {
   title: "How to Clean a House Before Moving In | Move-In Checklist SC",
   description: "Step-by-step wikiHow-style guide to deep cleaning a house before moving in. Room-by-room checklist, supply guide, and sanitization secrets for Charleston & Summerville, SC.",
@@ -67,7 +71,7 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
       }
     },
     "datePublished": "2026-09-25",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-27",
     "description": "Learn how to clean an empty home before moving in with this comprehensive, room-by-room wikiHow-style guide tailored for Charleston and Summerville, SC homeowners.",
     "url": "https://www.starcleaningsc.com/blog/how-to-clean-before-moving-in-checklist-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/how-to-clean-before-moving-in-checklist-charleston-sc",
@@ -198,7 +202,7 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
         "name": "How much does professional move-in cleaning cost in Charleston and Summerville, SC?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "In the Charleston and Summerville metro areas, professional move-in deep cleaning typically ranges from $320 to $650 depending on square footage, number of bathrooms, and whether interior appliance detailing (refrigerator and oven interiors) is included."
+          "text": MOVE_IN_COST
         }
       }
     ]
@@ -245,7 +249,7 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
               <span className="text-slate-500 text-xs sm:text-sm flex items-center">
                 <Clock className="w-4 h-4 mr-1.5 text-slate-400" /> 8 min read
               </span>
-              <span className="text-slate-400 text-xs sm:text-sm">&bull; Updated <time dateTime="2026-12-14">December 14, 2026</time> &middot; By the Star Cleaning SC team</span>
+              <span className="text-slate-400 text-xs sm:text-sm">&bull; Updated <time dateTime="2026-12-27">December 27, 2026</time> &middot; By the Star Cleaning SC team</span>
             </div>
             
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif font-medium text-slate-900 mb-6 leading-tight tracking-tight">
@@ -771,7 +775,7 @@ const BlogPostHowToCleanBeforeMovingIn = () => {
               <div className="border-b border-slate-200 pb-5">
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-2">How much does professional move-in deep cleaning cost in Summerville &amp; Charleston?</h3>
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Depending on home size and whether interior appliances (refrigerator and oven) are requested, professional move-in cleaning in Summerville and Charleston typically runs between $320 and $650. It pays for itself in peace of mind and hours saved on moving day. For Star Cleaning SC&apos;s own rates, see <Link href="/house-cleaning-prices-charleston-sc" className="underline font-semibold">our flat-rate prices by home size</Link>.
+                  {MOVE_IN_COST} For every size, see <Link href="/house-cleaning-prices-charleston-sc" className="underline font-semibold">our flat-rate prices by home size</Link>.
                 </p>
               </div>
             </div>

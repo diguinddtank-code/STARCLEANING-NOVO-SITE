@@ -32,7 +32,7 @@ const BlogPost1 = () => {
       }
     },
     "datePublished": "2026-01-15",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-27",
     "description": "Maximize your 5-star reviews with our ultimate Charleston Airbnb cleaning guide. Learn how to tackle coastal sand, humidity, and rapid guest turnovers.",
     "url": "https://www.starcleaningsc.com/blog/charleston-airbnb-cleaning-guide",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/charleston-airbnb-cleaning-guide",
@@ -83,7 +83,7 @@ const BlogPost1 = () => {
               </div>
               <div className="text-left">
                 <p className="font-semibold text-slate-900">Star Cleaning SC Team</p>
-                <p className="text-sm">Updated <time dateTime="2026-12-14">December 14, 2026</time></p>
+                <p className="text-sm">Updated <time dateTime="2026-12-27">December 27, 2026</time></p>
               </div>
             </div>
 
@@ -211,7 +211,7 @@ const BlogPost1 = () => {
             <div className="space-y-6">
               <div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">How much does Airbnb cleaning cost in Charleston?</h3>
-                <p>The cost of Airbnb cleaning in Charleston typically ranges from $100 to $250+ per turnover, depending heavily on the square footage, number of beds, and whether laundry is done on-site or off-site. Larger luxury properties or homes requiring deep sand removal may cost more. For regular home cleaning, see <Link href="/house-cleaning-prices-charleston-sc">our flat-rate prices by home size</Link>.</p>
+                <p>One local cleaning company's published guide puts Charleston turnovers at about $95 to $220 each, as of September 2026. The price depends on bedrooms, bathrooms, number of beds, and whether the laundry is done at the property. At Star Cleaning SC, we quote each rental and agree on a price per turnover before the first one. On the coast, see <Link href="/airbnb-cleaning-folly-beach-sc">Airbnb cleaning in Folly Beach</Link>. For regular home cleaning, see <Link href="/house-cleaning-prices-charleston-sc">our flat-rate prices by home size</Link>.</p>
               </div>
               
               <div>

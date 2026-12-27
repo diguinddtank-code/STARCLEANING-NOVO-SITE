@@ -24,6 +24,16 @@ import {
   FileCheck
 } from 'lucide-react';
 
+import { SIZE_RANGES } from '@/lib/pricing';
+import { range, span } from '@/lib/pricesPage';
+import { ADD_ONS } from '@/lib/facts';
+
+/** Every Star Cleaning SC price on this page comes from lib/pricing.ts, the same sheet the CRM uses. */
+const TABLE = SIZE_RANGES.slice(0, 9);
+const HOME_2000 = SIZE_RANGES[3]; // 1,851 to 2,200 sq ft
+const addOn = (key: string) => `$${ADD_ONS.find((a) => a.name.toLowerCase().includes(key))!.price}`;
+const COST_ANSWER = `With Star Cleaning SC, recurring house cleaning for a 2,000 sq ft home in the Charleston area costs ${range(HOME_2000.biweekly)} per visit bi-weekly, ${range(HOME_2000.weekly)} weekly and ${range(HOME_2000.monthly)} monthly. A deep clean of that home costs ${span('deep', 3, 3)} and a move-in or move-out clean ${span('move', 3, 3)}. Prices are flat, set by square footage, bedrooms and bathrooms, with supplies included.`;
+
 export const metadata: Metadata = {
   title: "How Much Does House Cleaning Cost in Charleston, SC? 2026 Pricing Guide",
   description: "Complete 2026 pricing guide for house cleaning in Charleston, SC. Compare average rates by square footage, flat-rate vs hourly costs, weekly vs bi-weekly vs monthly prices, and hidden fees to avoid.",
@@ -74,7 +84,7 @@ const BlogPostHouseCleaningCost = () => {
       }
     },
     "datePublished": "2026-10-07",
-    "dateModified": "2026-12-14",
+    "dateModified": "2026-12-27",
     "description": "Comprehensive 2026 cost guide for house cleaning in Charleston, Summerville, and Mount Pleasant, SC. Learn average costs by square foot, flat-rate vs. hourly billing, add-on pricing, and weekly vs bi-weekly vs monthly prices.",
     "url": "https://www.starcleaningsc.com/blog/how-much-does-house-cleaning-cost-in-charleston-sc",
     "mainEntityOfPage": "https://www.starcleaningsc.com/blog/how-much-does-house-cleaning-cost-in-charleston-sc",
@@ -149,7 +159,7 @@ const BlogPostHouseCleaningCost = () => {
         "name": "How much does house cleaning typically cost in Charleston, SC?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "In 2026, standard recurring house cleaning in the Charleston metro area typically ranges from $140 to $260 per visit for homes between 1,500 and 3,000 square feet. A one-time initial deep clean generally costs between $280 and $490 depending on square footage, bathroom count, and home condition."
+          "text": COST_ANSWER
         }
       },
       {
@@ -189,7 +199,7 @@ const BlogPostHouseCleaningCost = () => {
         "name": "How much do add-on services like oven or fridge cleaning cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "In the Lowcountry market, detailing the interior of an oven usually costs $35 to $50, interior refrigerator detailing costs $35 to $50, and interior kitchen cabinets range from $40 to $70. These can be selected during booking or added to your custom quote."
+          "text": `At Star Cleaning SC, cleaning inside the oven costs ${addOn('oven')}, inside the refrigerator ${addOn('refrigerator')} and inside the kitchen cabinets ${addOn('cabinet')}. All three are already included in a move-in or move-out clean.`
         }
       }
     ]
@@ -248,7 +258,7 @@ const BlogPostHouseCleaningCost = () => {
             </h1>
 
             <p className="text-lg sm:text-xl text-slate-600 font-medium leading-relaxed mb-6">
-              Tired of vague quotes, secret hourly minimums, and unexpected bills? Here is the exact, honest cost breakdown for house cleaning in Charleston, Mount Pleasant, and Summerville—including rates by square foot, flat-rate vs. hourly pitfalls, and how to get maximum value.
+              Tired of vague quotes, secret hourly minimums, and unexpected bills? Here are our real prices for house cleaning in Charleston, Mount Pleasant and Summerville by home size, flat-rate vs. hourly pitfalls, and how to get maximum value.
             </p>
 
             {/* Author / Date / Reading Time Bar */}
@@ -262,12 +272,12 @@ const BlogPostHouseCleaningCost = () => {
               <span className="hidden sm:inline text-slate-300">•</span>
               <div className="flex items-center gap-1.5">
                 <Clock className="w-4 h-4 text-slate-400" />
-                <span>Updated <time dateTime="2026-12-14">December 14, 2026</time></span>
+                <span>Updated <time dateTime="2026-12-27">December 27, 2026</time></span>
               </div>
               <span className="hidden sm:inline text-slate-300">•</span>
               <div className="flex items-center gap-1.5">
                 <DollarSign className="w-4 h-4 text-emerald-600" />
-                <span>Verified 2026 Market Rates</span>
+                <span>Our real 2026 prices</span>
               </div>
               <span className="hidden sm:inline text-slate-300">•</span>
               <div className="flex items-center gap-1.5 text-amber-500 font-bold">
@@ -300,7 +310,7 @@ const BlogPostHouseCleaningCost = () => {
               <li>
                 <a href="#average-rates" className="hover:text-star-blue transition-colors flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4 text-star-blue shrink-0" />
-                  <span>2026 Average House Cleaning Rates in Charleston</span>
+                  <span>2026 House Cleaning Rates in Charleston</span>
                 </a>
               </li>
               <li>
@@ -359,22 +369,22 @@ const BlogPostHouseCleaningCost = () => {
                   Quick Benchmark: What to Expect in 2026
                 </h3>
                 <p className="text-emerald-900/90 text-sm sm:text-base leading-relaxed mb-4">
-                  For a typical 3-bedroom, 2.5-bathroom home (~2,200 sq ft) in Charleston or Summerville:
+                  For a 2,000 sq ft home (3 to 4 bedrooms) in Charleston or Summerville, with Star Cleaning SC:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
                   <div className="bg-white/80 p-3.5 rounded-xl border border-emerald-200">
                     <span className="font-extrabold text-emerald-900 block mb-1">Standard Recurring</span>
-                    <span className="text-emerald-700 font-extrabold text-base block">$155 – $195</span>
+                    <span className="text-emerald-700 font-extrabold text-base block">{range(HOME_2000.biweekly)}</span>
                     <p className="text-slate-600 mt-1">Per clean on a bi-weekly schedule, at a flat rate per visit.</p>
                   </div>
                   <div className="bg-white/80 p-3.5 rounded-xl border border-emerald-200">
                     <span className="font-extrabold text-emerald-900 block mb-1">Initial Deep Clean</span>
-                    <span className="text-emerald-700 font-extrabold text-base block">$320 – $410</span>
+                    <span className="text-emerald-700 font-extrabold text-base block">{span('deep', 3, 3)}</span>
                     <p className="text-slate-600 mt-1">One-time reset tackling baseboards, doors, vents, and heavy soap scum.</p>
                   </div>
                   <div className="bg-white/80 p-3.5 rounded-xl border border-emerald-200">
                     <span className="font-extrabold text-emerald-900 block mb-1">Move-In / Move-Out</span>
-                    <span className="text-emerald-700 font-extrabold text-base block">$360 – $470</span>
+                    <span className="text-emerald-700 font-extrabold text-base block">{span('move', 3, 3)}</span>
                     <p className="text-slate-600 mt-1">Includes interior empty cabinets, drawers, baseboards, and appliances.</p>
                   </div>
                 </div>
@@ -386,7 +396,7 @@ const BlogPostHouseCleaningCost = () => {
           <section id="average-rates" className="mb-14 scroll-mt-24">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4 flex items-center gap-3">
               <span className="w-8 h-8 rounded-full bg-blue-100 text-star-blue flex items-center justify-center text-sm font-bold">1</span>
-              <span>2026 Average House Cleaning Rates in the Charleston Metro</span>
+              <span>2026 House Cleaning Rates in the Charleston Metro</span>
             </h2>
 
             <p className="text-slate-700 leading-relaxed text-base sm:text-lg mb-6">
@@ -397,18 +407,22 @@ const BlogPostHouseCleaningCost = () => {
               Why the wild difference? Because <strong>house cleaning is not an hourly commodity</strong>. The cost reflects labor intensity, commercial-grade equipment, insurance protections, and the level of detailing provided.
             </p>
 
+            <p className="text-slate-700 leading-relaxed text-base sm:text-lg mb-6">
+              These are our own flat rates for homes between 1,500 and 3,000 sq ft:
+            </p>
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
               <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
                 <span className="text-xs font-bold text-star-blue uppercase tracking-wider block mb-1">Standard Recurring</span>
-                <div className="text-2xl font-black text-slate-950 mb-2">$130 – $260</div>
+                <div className="text-2xl font-black text-slate-950 mb-2">{span('biweekly', 2, 5)}</div>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Regular maintenance cleaning performed weekly or bi-weekly. Dusting, sanitizing counters, kitchen exteriors, shower detailing, vacuuming, and mopping.
+                  Per bi-weekly visit. Dusting, sanitizing counters, kitchen exteriors, shower detailing, vacuuming, and mopping.
                 </p>
               </div>
 
               <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
                 <span className="text-xs font-bold text-amber-700 uppercase tracking-wider block mb-1">One-Time Deep Clean</span>
-                <div className="text-2xl font-black text-slate-950 mb-2">$280 – $520</div>
+                <div className="text-2xl font-black text-slate-950 mb-2">{span('deep', 2, 5)}</div>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Intensive reset clean. Hand-wiping baseboards, door moldings, air vents, heavy shower descaling, window sills, and degreasing stove backsplashes.
                 </p>
@@ -416,7 +430,7 @@ const BlogPostHouseCleaningCost = () => {
 
               <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
                 <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider block mb-1">Move-In / Move-Out</span>
-                <div className="text-2xl font-black text-slate-950 mb-2">$340 – $590</div>
+                <div className="text-2xl font-black text-slate-950 mb-2">{span('move', 2, 5)}</div>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                   Empty home top-to-bottom scrub. Includes inside all empty cabinets, pantry shelves, interior oven, interior refrigerator, and closet shelving.
                 </p>
@@ -428,11 +442,11 @@ const BlogPostHouseCleaningCost = () => {
           <section id="square-foot-pricing" className="mb-14 scroll-mt-24">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4 flex items-center gap-3">
               <span className="w-8 h-8 rounded-full bg-blue-100 text-star-blue flex items-center justify-center text-sm font-bold">2</span>
-              <span>Pricing Table: Average Cost by Square Footage &amp; Service Type</span>
+              <span>Pricing Table: Cost by Square Footage &amp; Service Type</span>
             </h2>
 
             <p className="text-slate-700 leading-relaxed text-base sm:text-lg mb-6">
-              Square footage and bathroom count are the two primary drivers of cleaning cost. Below is a comprehensive benchmark based on average 2026 pricing across the Lowcountry:
+              Square footage and bathroom count are the two primary drivers of cleaning cost. These are Star Cleaning SC&rsquo;s flat rates for every home size, the same in every town we serve:
             </p>
 
             <div className="overflow-x-auto mb-8">
@@ -446,46 +460,19 @@ const BlogPostHouseCleaningCost = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-slate-700 font-medium">
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-bold text-slate-900">
-                      1,000 – 1,500 sq ft <span className="block text-xs font-normal text-slate-500">2 Bed / 1.5–2 Bath (Condo / Townhome)</span>
-                    </td>
-                    <td className="p-3.5 sm:p-4 text-emerald-700 font-bold">$125 – $155</td>
-                    <td className="p-3.5 sm:p-4 text-slate-800 font-bold">$260 – $320</td>
-                    <td className="p-3.5 sm:p-4 text-slate-800 font-bold">$310 – $370</td>
-                  </tr>
-                  <tr className="bg-blue-50/20">
-                    <td className="p-3.5 sm:p-4 font-bold text-slate-900">
-                      1,501 – 2,200 sq ft <span className="block text-xs font-normal text-slate-500">3 Bed / 2–2.5 Bath (Standard Family Home)</span>
-                    </td>
-                    <td className="p-3.5 sm:p-4 text-emerald-700 font-bold">$155 – $195</td>
-                    <td className="p-3.5 sm:p-4 text-slate-800 font-bold">$320 – $410</td>
-                    <td className="p-3.5 sm:p-4 text-slate-800 font-bold">$380 – $460</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-bold text-slate-900">
-                      2,201 – 3,000 sq ft <span className="block text-xs font-normal text-slate-500">4 Bed / 3 Bath (Spacious Suburban Home)</span>
-                    </td>
-                    <td className="p-3.5 sm:p-4 text-emerald-700 font-bold">$195 – $245</td>
-                    <td className="p-3.5 sm:p-4 text-slate-800 font-bold">$410 – $510</td>
-                    <td className="p-3.5 sm:p-4 text-slate-800 font-bold">$470 – $560</td>
-                  </tr>
-                  <tr className="bg-blue-50/20">
-                    <td className="p-3.5 sm:p-4 font-bold text-slate-900">
-                      3,001 – 4,000 sq ft <span className="block text-xs font-normal text-slate-500">4–5 Bed / 3.5–4 Bath (Large Home / Daniel Island)</span>
-                    </td>
-                    <td className="p-3.5 sm:p-4 text-emerald-700 font-bold">$245 – $295</td>
-                    <td className="p-3.5 sm:p-4 text-slate-800 font-bold">$510 – $640</td>
-                    <td className="p-3.5 sm:p-4 text-slate-800 font-bold">$570 – $690</td>
-                  </tr>
-                  <tr>
-                    <td className="p-3.5 sm:p-4 font-bold text-slate-900">
-                      4,000+ sq ft <span className="block text-xs font-normal text-slate-500">5+ Bed / 4.5+ Bath (Historic Downtown / Estate)</span>
-                    </td>
-                    <td className="p-3.5 sm:p-4 text-emerald-700 font-bold">$310+</td>
-                    <td className="p-3.5 sm:p-4 text-slate-800 font-bold">$650+</td>
-                    <td className="p-3.5 sm:p-4 text-slate-800 font-bold">$720+</td>
-                  </tr>
+                  {TABLE.map((r, i) => (
+                    <tr key={r.label} className={i % 2 ? 'bg-blue-50/20' : undefined}>
+                      <th scope="row" className="p-3.5 sm:p-4 font-bold text-slate-900 text-left">
+                        {r.label}{' '}
+                        <span className="block text-xs font-normal text-slate-500">
+                          {r.options.map((o) => `${o.beds} bed / ${o.baths} bath`).join(' or ')}
+                        </span>
+                      </th>
+                      <td className="p-3.5 sm:p-4 text-emerald-700 font-bold">{range(r.biweekly)}</td>
+                      <td className="p-3.5 sm:p-4 text-slate-800 font-bold">{span('deep', i, i)}</td>
+                      <td className="p-3.5 sm:p-4 text-slate-800 font-bold">{span('move', i, i)}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
@@ -494,9 +481,35 @@ const BlogPostHouseCleaningCost = () => {
               <div className="flex items-start gap-3">
                 <Sparkles className="w-5 h-5 text-star-blue shrink-0 mt-0.5" />
                 <div className="text-sm text-slate-700 leading-relaxed">
-                  <strong>Our own prices:</strong> the table above is a Lowcountry average. Star Cleaning SC&apos;s flat rates for every home size (weekly, bi-weekly, monthly, deep and move-in / move-out) are on our <Link href="/house-cleaning-prices-charleston-sc" className="text-star-blue font-bold hover:underline">house cleaning prices page</Link>. For your exact price, use the <Link href="/quote" className="text-star-blue font-bold hover:underline">free quote form</Link>.
+                  <strong>Weekly and monthly too:</strong> weekly, monthly and every bedroom and bathroom combination are on our <Link href="/house-cleaning-prices-charleston-sc" className="text-star-blue font-bold hover:underline">house cleaning prices page</Link>. Homes over 5,000 sq ft are quoted after a walkthrough. For your exact price, use the <Link href="/quote" className="text-star-blue font-bold hover:underline">free quote form</Link>.
                 </div>
               </div>
+            </div>
+
+            <div id="2000-sq-ft" className="scroll-mt-24 mb-8">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight mb-3">
+                How much does it cost to clean a 2,000 sq ft house in Charleston?
+              </h3>
+              <p className="text-slate-700 leading-relaxed text-base sm:text-lg mb-5">{COST_ANSWER}</p>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 text-sm sm:text-base border-t border-slate-200">
+                {[
+                  ['Weekly, per visit', range(HOME_2000.weekly)],
+                  ['Bi-weekly, per visit', range(HOME_2000.biweekly)],
+                  ['Monthly, per visit', range(HOME_2000.monthly)],
+                  ...HOME_2000.options.flatMap((o) => [
+                    [`Deep clean, ${o.beds} bed / ${o.baths} bath`, range(o.deep)],
+                    [`Move-in / move-out, ${o.beds} bed / ${o.baths} bath`, range(o.move)],
+                  ]),
+                ].map(([label, price]) => (
+                  <div key={label} className="flex items-baseline justify-between gap-4 border-b border-slate-200 py-2.5">
+                    <dt className="text-slate-600">{label}</dt>
+                    <dd className="font-bold text-slate-900 whitespace-nowrap">{price}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="text-slate-700 leading-relaxed text-base sm:text-lg mt-5">
+                A recurring plan starts with the deep clean, so the first visit costs more than the ones after it.
+              </p>
             </div>
           </section>
 
@@ -508,7 +521,7 @@ const BlogPostHouseCleaningCost = () => {
             </h2>
 
             <p className="text-slate-700 leading-relaxed text-base sm:text-lg mb-6">
-              One of the biggest choices homeowners face is between an <strong>hourly rate</strong> (e.g. &ldquo;$40 per hour&rdquo;) and a <strong>guaranteed flat rate</strong> (e.g. &ldquo;$175 per clean&rdquo;). While hourly sounds cheap on the phone, it is often a trap.
+              One of the biggest choices homeowners face is between an <strong>hourly rate</strong> (e.g. &ldquo;$40 per hour&rdquo;) and a <strong>guaranteed flat rate</strong> (e.g. &ldquo;$175 per clean&rdquo;). While hourly sounds cheap on the phone, it is often a trap. For local hourly figures and what three hours really costs, see <Link href="/blog/house-cleaner-hourly-rate-charleston-sc" className="text-star-blue font-semibold hover:underline">house cleaner hourly rates in Charleston</Link>.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
@@ -637,7 +650,7 @@ const BlogPostHouseCleaningCost = () => {
                   Lowest Per-Visit Price
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-1">Weekly Cleaning</h3>
-                <div className="text-3xl font-black text-star-blue mb-2">$150 – $165</div>
+                <div className="text-3xl font-black text-star-blue mb-2">{range(SIZE_RANGES[2].weekly)}</div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Lowest rate per clean. Perfect for large families and busy professionals who want 100% chore-free weekends.
                 </p>
@@ -645,10 +658,10 @@ const BlogPostHouseCleaningCost = () => {
 
               <div className="bg-linear-to-b from-emerald-50 to-white border-2 border-emerald-400 rounded-3xl p-6 text-center shadow-md relative">
                 <div className="inline-block px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold mb-3">
-                  #1 Best Value (78% of Clients)
+                  Best Balance
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-1">Bi-Weekly Cleaning</h3>
-                <div className="text-3xl font-black text-emerald-700 mb-2">$165 – $195</div>
+                <div className="text-3xl font-black text-emerald-700 mb-2">{range(SIZE_RANGES[2].biweekly)}</div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   The Lowcountry gold standard. Keeps bathrooms, kitchens, and floors pristine before soap scum or grease hardens.
                 </p>
@@ -659,7 +672,7 @@ const BlogPostHouseCleaningCost = () => {
                   Monthly Reset
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-1">Monthly Cleaning</h3>
-                <div className="text-3xl font-black text-slate-800 mb-2">$211 – $228</div>
+                <div className="text-3xl font-black text-slate-800 mb-2">{range(SIZE_RANGES[2].monthly)}</div>
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Ideal for single occupants, frequent travelers, or low-traffic secondary vacation homes.
                 </p>
@@ -677,7 +690,7 @@ const BlogPostHouseCleaningCost = () => {
               </div>
               <Link
                 href="/quote"
-                className="shrink-0 inline-flex items-center gap-2 bg-star-gold hover:bg-yellow-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition-transform active:scale-95"
+                className="shrink-0 inline-flex items-center gap-2 bg-white hover:bg-blue-50 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg transition-transform active:scale-95"
               >
                 <span>Get a Free Quote</span>
                 <ArrowRight className="w-4 h-4" />
@@ -785,7 +798,7 @@ const BlogPostHouseCleaningCost = () => {
                   How much does house cleaning typically cost in Charleston, SC?
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  In 2026, standard recurring cleaning for a 2,000 sq ft home ranges from $155 to $195 per visit on a bi-weekly cadence. One-time deep cleanings range from $320 to $410, and move-out cleanings range from $380 to $460.
+                  {COST_ANSWER}
                 </p>
               </div>
 
@@ -904,7 +917,7 @@ const BlogPostHouseCleaningCost = () => {
           <div className="relative overflow-hidden bg-linear-to-br from-star-blue via-blue-700 to-indigo-900 text-white rounded-3xl p-8 sm:p-12 shadow-2xl text-center">
             <div className="relative z-10 max-w-2xl mx-auto">
               <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold uppercase tracking-wider mb-4 backdrop-blur-xs">
-                <Star className="w-3.5 h-3.5 fill-star-gold text-star-gold" />
+                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                 <span>Transparent Flat-Rate Guarantee</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-extrabold mb-4 font-heading tracking-tight">
@@ -916,7 +929,7 @@ const BlogPostHouseCleaningCost = () => {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link
                   href="/quote"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-star-gold hover:bg-yellow-400 text-slate-950 font-extrabold text-base px-8 py-4 rounded-2xl shadow-xl transition-transform active:scale-95"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-blue-50 text-slate-950 font-extrabold text-base px-8 py-4 rounded-2xl shadow-xl transition-transform active:scale-95"
                 >
                   <span>Get a Free Quote</span>
                   <ArrowRight className="w-5 h-5" />

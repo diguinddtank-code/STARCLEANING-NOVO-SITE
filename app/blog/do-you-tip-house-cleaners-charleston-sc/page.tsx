@@ -409,7 +409,7 @@ const BlogPostTippingGuide = () => {
                   </tr>
                   <tr className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-4 px-4 sm:px-6 font-semibold text-slate-900">
-                      <Link href="/services/move-in-out-cleaning" className="text-star-blue hover:underline">
+                      <Link href="/services/move-in-move-out-cleaning" className="text-star-blue hover:underline">
                         Move-Out / Move-In Clean
                       </Link>
                       <span className="block text-xs font-normal text-slate-500">Inside oven, fridge, empty house</span>
@@ -431,7 +431,7 @@ const BlogPostTippingGuide = () => {
                   </tr>
                   <tr className="hover:bg-slate-50/80 transition-colors bg-amber-50/30">
                     <td className="py-4 px-4 sm:px-6 font-semibold text-slate-900">
-                      <Link href="/services/airbnb-cleaning" className="text-star-blue hover:underline">
+                      <Link href="/services/vacation-rental-airbnb-cleaning" className="text-star-blue hover:underline">
                         Short-Term Rental Turnover
                       </Link>
                       <span className="block text-xs font-normal text-slate-500">Same-day guest turnaround</span>

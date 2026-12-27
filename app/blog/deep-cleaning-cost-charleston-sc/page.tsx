@@ -5,7 +5,7 @@ import GuidePost, { guideMetadata, H2, P, linkCls, type GuideConfig, type GuideF
 import { SIZE_RANGES } from '@/lib/pricing';
 import { range, PRICES_PATH } from '@/lib/pricesPage';
 import { servicesData } from '@/lib/servicesData';
-import { locationsData, LOCATION_ORDER, inPlace } from '@/lib/locationsData';
+import { locationsData, DEEP_ORDER, inPlace } from '@/lib/locationsData';
 import { FACTS } from '@/lib/site';
 
 /** Every price on this page comes from lib/pricing.ts (the same sheet the CRM uses), so it cannot drift. */
@@ -221,7 +221,7 @@ export default function DeepCleaningCostGuide() {
         <>
           <P>Same prices in every town we serve. Each area page covers the local extras, like pollen, marsh sand or historic trim.</P>
           <ul className="grid gap-2 sm:grid-cols-2 text-sm sm:text-base">
-            {LOCATION_ORDER.map((s) => (
+            {DEEP_ORDER.map((s) => (
               <li key={s}>
                 <Link href={`/deep-cleaning-${s}-sc`} className="text-star-blue font-semibold hover:underline">
                   Deep cleaning {inPlace(locationsData[s])}, SC

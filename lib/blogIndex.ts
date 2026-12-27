@@ -3,6 +3,11 @@ export interface BlogRef { slug: string; title: string; image: string }
 
 export const blogIndex: BlogRef[] = [
   {
+    slug: "house-cleaner-hourly-rate-charleston-sc",
+    title: "House Cleaner Hourly Rate in Charleston, SC: What 3 Hours Costs",
+    image: "/images/team2.png"
+  },
+  {
     slug: "what-happens-behind-the-scenes-house-cleaning-charleston-sc",
     title: "What Happens Behind the Scenes of Your House Cleaning (Charleston SC)",
     image: "/images/fullteam.png"

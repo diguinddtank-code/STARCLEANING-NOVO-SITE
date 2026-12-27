@@ -2,7 +2,7 @@ import { SERVICE_CITY_PAGES } from '@/lib/serviceCity';
 import { BUSINESS_CONFIG, SOFTWARE } from './businessConfig';
 import { BUSINESS_SUMMARY, FACTS, SITE_URL } from './site';
 import { servicesData, SERVICE_ORDER } from './servicesData';
-import { locationsData, LOCATION_ORDER, inPlace } from './locationsData';
+import { locationsData, LOCATION_ORDER, DEEP_ORDER, deepPath, inPlace } from './locationsData';
 import { blogIndex } from './blogIndex';
 import { GUIDE_PAGES } from './guidePages';
 import { PRICES_PATH, PRICES_UPDATED, PRICE_ANSWER, RECURRING_ROWS, range } from './pricesPage';
@@ -36,7 +36,7 @@ const areaList = () =>
 
 const deepList = () =>
   [
-    ...LOCATION_ORDER.map((s) => `- [Deep cleaning ${inPlace(locationsData[s])}, SC](${u(`/deep-cleaning-${s}-sc`)})`),
+    ...DEEP_ORDER.map((s) => `- [Deep cleaning ${inPlace(locationsData[s])}, SC](${u(`/deep-cleaning-${s}-sc`)})`),
     ...SERVICE_CITY_PAGES.map((p) => `- [${p.crumb}, SC](${u(p.path)})`),
   ].join('\n');
 
@@ -119,7 +119,7 @@ ${s.faqs.map((f) => `- Q: ${f.q}\n  A: ${f.a}`).join('\n')}`;
     const l = locationsData[slug];
     return `### ${l.name}, SC (${l.county})
 URL: ${u(`/locations/${l.slug}`)}
-Deep cleaning: ${u(`/deep-cleaning-${slug}-sc`)}
+Deep cleaning: ${u(deepPath(slug))}
 
 ${l.intro}
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { serviceCityPath } from '@/lib/serviceCity';
+import { serviceCityPath, servicePlacePages } from '@/lib/serviceCity';
 import type { Metadata } from 'next';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -21,7 +21,7 @@ import ServiceCards from './ServiceCards';
 import TeamPreview from '@/components/TeamPreview';
 import { Eyebrow, Title } from './ui';
 import { servicesData, SERVICE_ORDER, type ServiceSlug } from '@/lib/servicesData';
-import { locationsData, LOCATION_ORDER, inPlace } from '@/lib/locationsData';
+import { locationsData, LOCATION_ORDER, inPlace, deepPath } from '@/lib/locationsData';
 import { homeReviews } from '@/data/reviews';
 import { abs, BUSINESS_ID, breadcrumbSchema, faqSchema, webPageSchema, jsonLd, cityEntity } from '@/lib/site';
 
@@ -116,7 +116,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               <ServiceCards
                 cols={4}
                 items={areas.map((a) => ({
-                  href: slug === 'deep-cleaning' ? `/deep-cleaning-${a.slug}-sc` : serviceCityPath(slug, a.slug) ?? `/locations/${a.slug}`,
+                  href: slug === 'deep-cleaning' ? deepPath(a.slug) : serviceCityPath(slug, a.slug) ?? `/locations/${a.slug}`,
                   name: `${s.shortName} ${inPlace(a)}`,
                   text: a.serviceDescriptions[Math.max(0, SERVICE_ORDER.indexOf(slug))] ?? a.tagline,
                   meta: `ZIP ${a.zips.join(' · ')}`,
@@ -129,7 +129,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         <LinkHub
           groups={[
             { heading: 'Other services', links: otherServices.map((k) => ({ label: servicesData[k].name, href: `/services/${k}` })) },
-            { heading: 'Service areas', links: areas.map((a) => ({ label: `${a.name}, SC`, href: `/locations/${a.slug}` })) },
+            { heading: 'Service areas', links: [...servicePlacePages(slug).map((p) => ({ label: p.crumb, href: p.path })), ...areas.map((a) => ({ label: `${a.name}, SC`, href: `/locations/${a.slug}` }))] },
           ]}
           blog={s.blog}
         />

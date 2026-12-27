@@ -17,7 +17,7 @@ import StickyCta from './StickyCta';
 import { Eyebrow, Title } from './ui';
 import { servicesData, SERVICE_ORDER } from '@/lib/servicesData';
 import { GUIDE_PAGES } from '@/lib/guidePages';
-import { locationsData, LOCATION_ORDER, inPlace } from '@/lib/locationsData';
+import { locationsData, LOCATION_ORDER, DEEP_ORDER, inPlace } from '@/lib/locationsData';
 import { homeReviews } from '@/data/reviews';
 import { abs, BUSINESS_ID, WEBSITE_ID, breadcrumbSchema, faqSchema, jsonLd } from '@/lib/site';
 import { cityAreaServed } from './LocationPage';
@@ -98,7 +98,7 @@ export function ServicesHub() {
 }
 
 export const AREAS_ANSWER =
-  'Star Cleaning SC serves the Charleston, South Carolina Lowcountry: Charleston (downtown and West Ashley), Summerville, North Charleston, Mount Pleasant, James Island, Daniel Island, Johns Island and Ladson, plus nearby Goose Creek and Hanahan. We’re based in Summerville and clean homes, rentals and offices across Charleston, Berkeley and Dorchester counties.';
+  'Star Cleaning SC serves the Charleston, South Carolina Lowcountry: Charleston (downtown and West Ashley), Summerville, North Charleston, Mount Pleasant, James Island, Daniel Island, Johns Island, Goose Creek and Ladson, plus nearby Hanahan. We’re based in Summerville and clean homes, rentals and offices across Charleston, Berkeley and Dorchester counties.';
 
 export function LocationsHub() {
   const path = '/locations';
@@ -136,7 +136,7 @@ export function LocationsHub() {
           lead="Based in Summerville and cleaning homes from the Charleston peninsula to Johns Island. Find your area to see what our team does there, and what your neighbors care about."
           image={{ src: '/images/team2.png', alt: 'Star Cleaning SC team member making a bed' }}
           watermark="Lowcountry"
-          card="8 areas · 1 local team"
+          card="9 areas · 1 local team"
           review={homeReviews.find((r) => r.author === 'Mariah Eddins')}
         />
         <Ticker items={areas.flatMap((a) => [a.name, ...a.neighborhoods.slice(0, 2)])} />
@@ -147,7 +147,7 @@ export function LocationsHub() {
             { label: 'Based in', value: 'Summerville, SC' },
             { label: 'Counties', value: 'Charleston, Berkeley, Dorchester' },
             { label: 'Hours', value: 'Mon–Fri 9–5 · Sat 9–3' },
-            { label: 'Also serving', value: 'Goose Creek, Hanahan' },
+            { label: 'Also serving', value: 'Hanahan' },
           ]}
         />
         <Motion as="section" className="cv bg-[#F7F4EF] py-20 lg:py-28" aria-labelledby="areas-list">
@@ -166,7 +166,7 @@ export function LocationsHub() {
           accent="by area."
           groups={[
             { heading: 'How to compare', links: GUIDE_PAGES.map((g) => ({ label: g.crumb, href: g.path })) },
-            { heading: 'Deep cleaning by area', links: areas.map((a) => ({ label: `Deep cleaning ${inPlace(a)}`, href: `/deep-cleaning-${a.slug}-sc` })) },
+            { heading: 'Deep cleaning by area', links: DEEP_ORDER.map((k) => ({ label: `Deep cleaning ${inPlace(locationsData[k])}`, href: `/deep-cleaning-${k}-sc` })) },
             { heading: 'Services', links: SERVICE_ORDER.map((k) => ({ label: servicesData[k].name, href: `/services/${k}` })) },
           ]}
           blog={['how-much-does-house-cleaning-cost-in-charleston-sc', 'independent-cleaner-vs-cleaning-company-charleston-sc', 'first-recurring-clean-charleston-summerville-sc']}

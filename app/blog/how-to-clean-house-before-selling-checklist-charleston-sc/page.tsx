@@ -327,7 +327,7 @@ export default function CleanBeforeSellingGuidePage() {
                 Selling a House Takes 3 Different Cleans, Not One
               </h2>
               <p className="text-slate-600 leading-relaxed text-sm sm:text-base">
-                Most sellers in <strong>Mount Pleasant</strong>, <strong>West Ashley</strong> and{' '}
+                Most sellers in <Link href="/move-out-cleaning-mount-pleasant-sc" className="text-star-blue font-bold hover:underline">Mount Pleasant</Link>, <strong>West Ashley</strong> and{' '}
                 <strong>Summerville</strong> picture one big scrub before the sign goes up. In
                 practice, a home sale has three cleaning moments, and each one has a different
                 job:

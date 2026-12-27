@@ -245,7 +245,7 @@ export const BEST_MOUNT_PLEASANT: GuidePageData = {
     { q: 'Do I need to be home for the cleaning?', a: 'No. Many clients give us a door code or use a lockbox. Every team member is background-checked and the company is insured.' },
   ],
   links: [
-    { heading: 'Nearby service areas', links: [{ label: 'House cleaning in Mount Pleasant', href: '/locations/mount-pleasant' }, { label: 'Deep cleaning in Mount Pleasant', href: '/deep-cleaning-mount-pleasant-sc' }, { label: 'House cleaning on Daniel Island', href: '/locations/daniel-island' }] },
+    { heading: 'Nearby service areas', links: [{ label: 'House cleaning in Mount Pleasant', href: '/locations/mount-pleasant' }, { label: 'Deep cleaning in Mount Pleasant', href: '/deep-cleaning-mount-pleasant-sc' }, { label: 'Move-out cleaning in Mount Pleasant', href: '/move-out-cleaning-mount-pleasant-sc' }, { label: 'House cleaning on Daniel Island', href: '/locations/daniel-island' }] },
     { heading: 'Compare more', links: [{ label: 'Best house cleaning in Charleston', href: '/best-house-cleaning-charleston-sc' }, { label: 'Local company or franchise?', href: '/local-vs-franchise-house-cleaning-charleston-sc' }, { label: 'Prices by home size', href: '/house-cleaning-prices-charleston-sc' }] },
   ],
   blog: ['mount-pleasant-sc-thanksgiving-house-cleaning-checklist', 'how-to-choose-house-cleaning-company-charleston-sc', 'charleston-airbnb-cleaning-guide'],

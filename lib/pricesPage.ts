@@ -11,6 +11,17 @@ export const PRICES_UPDATED = '2026-12-14';
 
 export const range = (p: Pair) => (p[0] === p[1] ? money(p[0]) : `${money(p[0])}–${money(p[1])}`);
 
+/**
+ * Lowest to highest price across several rows of SIZE_RANGES (from and to are row numbers, both included).
+ * For sentences like "a 3 to 4 bedroom home costs X to Y", so no article carries a hand-typed price.
+ */
+export const span = (kind: 'weekly' | 'biweekly' | 'monthly' | 'deep' | 'move', from: number, to: number) => {
+  const pairs = SIZE_RANGES.slice(from, to + 1).flatMap((r) =>
+    kind === 'deep' || kind === 'move' ? r.options.map((o) => o[kind]) : [r[kind]],
+  );
+  return range([Math.min(...pairs.map((p) => p[0])), Math.max(...pairs.map((p) => p[1]))] as const);
+};
+
 /** Recurring price per visit by home size. The last three sheet rows (5,000+ sq ft) are quoted on a walkthrough. */
 export const RECURRING_ROWS = SIZE_RANGES.slice(0, 9).map((r) => ({
   size: r.label,
