@@ -79,7 +79,7 @@ export const deepLocal: Record<string, DeepLocal> = {
     ],
   },
   summerville: {
-    updated: DEEP_UPDATED,
+    updated: '2026-12-28',
     hook: 'Pollen & New Builds',
     spots: [
       { spot: 'Window sills, blinds and screens', why: 'Pine and azalea pollen gets past window seals every spring.', what: 'Blinds and sills washed of the yellow film.' },

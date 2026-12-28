@@ -5,7 +5,7 @@ import { servicesData, SERVICE_ORDER } from './servicesData';
 import { locationsData, LOCATION_ORDER, DEEP_ORDER, deepPath, inPlace } from './locationsData';
 import { blogIndex } from './blogIndex';
 import { GUIDE_PAGES } from './guidePages';
-import { PRICES_PATH, PRICES_UPDATED, PRICE_ANSWER, RECURRING_ROWS, range } from './pricesPage';
+import { PRICES_PATH, PRICES_UPDATED, PRICE_ANSWER, RECURRING_ROWS, BEDROOM_ROWS, range } from './pricesPage';
 
 /** Text for /llms.txt and /llms-full.txt (llmstxt.org format), built from the same data as the pages. */
 const u = (p: string) => `${SITE_URL}${p === '/' ? '' : p}`;
@@ -69,6 +69,8 @@ ${serviceList()}
 ## Prices (updated ${PRICES_UPDATED})
 ${PRICE_ANSWER}
 Bi-weekly price per visit by home size: ${RECURRING_ROWS.map((r) => `${r.size}: ${range(r.biweekly)}`).join('; ')}.
+Deep clean by bedrooms: ${BEDROOM_ROWS.map((r) => `${r.beds} bed: ${r.deep}`).join('; ')}.
+Move-in / move-out clean by bedrooms: ${BEDROOM_ROWS.map((r) => `${r.beds} bed: ${r.move}`).join('; ')}.
 - [House cleaning prices in Charleston, SC: every size and type of clean](${u(PRICES_PATH)})
 
 ## How to compare house cleaners in the Charleston area
@@ -145,7 +147,7 @@ ${keyFacts()}
 - Color-coded microfiber so bathroom cloths never touch kitchen surfaces.
 - pH-neutral products safe for marble, quartzite, granite, heart-pine floors and acrylic shower pans; pet-safe, no ammonia.
 - The team brings every product and tool; the client only provides trash bags if they want a specific kind.
-- Same trusted team on recurring visits whenever possible; a checklist per room; free re-clean within 24 hours if anything was missed.
+- Same team on every recurring visit; if someone is out that day, a trained teammate covers it; a checklist per room; free re-clean within 24 hours if anything was missed.
 
 ## Services
 ${services}

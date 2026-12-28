@@ -34,7 +34,7 @@ export default function HomeFacts() {
           </h2>
           <p className="mt-5 text-base leading-relaxed text-slate-600 sm:text-lg">
             Star Cleaning SC is a veteran-owned house cleaning company with its office in {FACTS.office.neighborhood}, {FACTS.office.locality}. We clean homes
-            across the Charleston area: Charleston, Mount Pleasant, Summerville, North Charleston, Daniel Island, James Island, Johns Island,
+            across Berkeley, Charleston and Dorchester counties: Charleston, Mount Pleasant, Summerville, North Charleston, Daniel Island, James Island, Johns Island,
             West Ashley, Goose Creek, Hanahan and Ladson. Families book us weekly, bi-weekly or monthly, or for a one-time deep, move-in or
             move-out clean. We are rated {FACTS.rating} stars from {FACTS.reviewCount} Google reviews.
           </p>
@@ -55,7 +55,10 @@ export default function HomeFacts() {
         <p className="mt-6 text-sm text-slate-500">
           More about us: <Link prefetch={false} href="/about-us" className="font-semibold text-star-blue underline decoration-star-blue/30 underline-offset-4">our story</Link>,{' '}
           <Link prefetch={false} href="/services" className="font-semibold text-star-blue underline decoration-star-blue/30 underline-offset-4">services</Link> and{' '}
-          <Link prefetch={false} href="/locations" className="font-semibold text-star-blue underline decoration-star-blue/30 underline-offset-4">service areas</Link>.
+          <Link prefetch={false} href="/locations" className="font-semibold text-star-blue underline decoration-star-blue/30 underline-offset-4">service areas</Link>. Comparing companies? What to ask in{' '}
+          <Link prefetch={false} href="/best-house-cleaning-summerville-sc" className="font-semibold text-star-blue underline decoration-star-blue/30 underline-offset-4">Summerville</Link>,{' '}
+          <Link prefetch={false} href="/best-house-cleaning-charleston-sc" className="font-semibold text-star-blue underline decoration-star-blue/30 underline-offset-4">Charleston</Link> and{' '}
+          <Link prefetch={false} href="/best-house-cleaning-mount-pleasant-sc" className="font-semibold text-star-blue underline decoration-star-blue/30 underline-offset-4">Mount Pleasant</Link>.
         </p>
       </div>
     </section>

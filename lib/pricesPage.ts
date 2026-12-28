@@ -7,7 +7,7 @@ import { SIZE_RANGES, money, type Pair } from './pricing';
  * Every number comes from lib/pricing.ts (the owner's pricing sheet).
  */
 export const PRICES_PATH = '/house-cleaning-prices-charleston-sc';
-export const PRICES_UPDATED = '2026-12-14';
+export const PRICES_UPDATED = '2026-12-28';
 
 export const range = (p: Pair) => (p[0] === p[1] ? money(p[0]) : `${money(p[0])}–${money(p[1])}`);
 
@@ -35,6 +35,22 @@ export const ONE_TIME_ROWS = SIZE_RANGES.slice(0, 9).flatMap((r) =>
   r.options.map((o) => ({ size: r.label, home: `${o.beds} bed / ${o.baths} bath`, deep: o.deep, move: o.move })),
 );
 
+/**
+ * One-time prices by number of bedrooms (homes up to 5,000 sq ft). People and AI answers ask "how much for a
+ * 3-bedroom home", so this gives the lowest to highest sheet price across every size with that many bedrooms.
+ */
+export const BEDROOM_ROWS = [1, 2, 3, 4, 5].map((beds) => {
+  const sizes = SIZE_RANGES.slice(0, 9).filter((r) => r.options.some((o) => o.beds === beds));
+  const options = sizes.flatMap((r) => r.options.filter((o) => o.beds === beds));
+  const minMax = (kind: 'deep' | 'move') =>
+    range([Math.min(...options.map((o) => o[kind][0])), Math.max(...options.map((o) => o[kind][1]))] as const);
+  const first = sizes[0].label;
+  const last = sizes[sizes.length - 1].label;
+  const size = sizes.length === 1 ? first : `${first.split(' – ')[0]} – ${last.split(' – ')[1]}`;
+  return { beds, size, deep: minMax('deep'), move: minMax('move') };
+});
+export const byBeds = (beds: number) => BEDROOM_ROWS.find((r) => r.beds === beds)!;
+
 const typical = SIZE_RANGES[2]; // 1,500 – 1,850 sq ft, the most common home size
 export const PRICE_ANSWER = `Star Cleaning SC charges a flat rate per visit, set by the size of the home and the type of clean. For a typical 1,500–1,850 sq ft home in the Charleston area, recurring cleaning costs ${range(typical.biweekly)} per visit bi-weekly, ${range(typical.weekly)} weekly and ${range(typical.monthly)} monthly. A deep clean, either the first visit of a recurring plan or a one-time clean, is ${range(typical.options[0].deep)} for 3 bed / 2.5 bath. A move-in / move-out clean of the same home is ${range(typical.options[0].move)}. Supplies are included and the exact price is confirmed before the first visit.`;
 
@@ -49,6 +65,10 @@ export const PRICE_FAQS = [
   {
     q: 'How much does house cleaning cost in Charleston, SC?',
     a: `With Star Cleaning SC, recurring house cleaning costs ${range(SIZE_RANGES[0].biweekly)} per visit bi-weekly for a home up to 1,200 sq ft, ${range(typical.biweekly)} for 1,500–1,850 sq ft and ${range(SIZE_RANGES[5].biweekly)} for 2,601–3,000 sq ft. Weekly visits usually cost a little less per visit and monthly visits a little more, because the home gets dirtier between cleans.`,
+  },
+  {
+    q: 'How much does a deep clean cost for a 3-bedroom home?',
+    a: `${byBeds(3).deep} at Star Cleaning SC, depending on square feet and bathrooms: ${range(SIZE_RANGES[1].options[0].deep)} for 3 bed / 2 bath of 1,201–1,499 sq ft and ${range(typical.options[0].deep)} for 3 bed / 2.5 bath of 1,500–1,850 sq ft. A 2-bedroom home costs ${byBeds(2).deep} and a 4-bedroom home ${byBeds(4).deep}. It is a flat price, the same in Summerville, Charleston and Mount Pleasant.`,
   },
   {
     q: 'Why is the first cleaning more expensive?',

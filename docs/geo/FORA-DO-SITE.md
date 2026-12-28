@@ -75,10 +75,10 @@ Para avaliação negativa:
 [Name], thank you for telling us. This is not the standard we hold ourselves to. I'd like to make it right: please text me at (843) 297-9935 and we'll come back to re-clean. - Mariana, Star Cleaning SC
 ```
 
-**Pedido de avaliação** (SMS, depois de cada limpeza; nunca oferecer desconto ou brinde em troca):
+**Pedido de avaliação** (SMS, depois de cada limpeza, para TODOS os clientes). O Google proíbe dar desconto ou brinde em troca, pedir só para quem gostou, dar meta de avaliações para a equipe e pedir que o cliente cite algo específico, como o nome da cleaner ([política](https://support.google.com/contributionpolicy/answer/7400114?hl=en)):
 
 ```
-Hi [Name], thank you for having us today! If you were happy with your cleaning, a quick Google review helps a lot. If you can, mention what we cleaned and your neighborhood: [link de avaliação do Google]. - Star Cleaning SC
+Hi [Name], thank you for having us today! Would you share how it went in a Google review? It helps other families decide: [link de avaliação do Google]. - Star Cleaning SC
 ```
 
 O link direto de avaliação fica no painel do Google Business Profile, em "Ask for reviews".

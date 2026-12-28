@@ -3,7 +3,7 @@ import { locationsData } from '@/lib/locationsData';
 import { PAGES_UPDATED } from '@/lib/site';
 import { PRICES_PATH, PRICES_UPDATED } from '@/lib/pricesPage';
 import { GUIDE_PAGES, GUIDES_UPDATED } from '@/lib/guidePages';
-import { DEEP_UPDATED } from '@/lib/deepLocal';
+import { DEEP_UPDATED, deepLocal } from '@/lib/deepLocal';
 import { SERVICE_CITY_PAGES } from '@/lib/serviceCity';
 
 // Bump this only when you actually edit a page's content — it is used as the
@@ -21,15 +21,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     {
       url: baseUrl,
-      lastModified: CONTENT_LAST_MODIFIED,
+      lastModified: new Date('2026-12-28'),
       changeFrequency: 'weekly' as const,
       priority: 1,
-    },
-    {
-      url: `${baseUrl}/book`,
-      lastModified: CONTENT_LAST_MODIFIED,
-      changeFrequency: 'weekly' as const,
-      priority: 0.95,
     },
     {
       url: `${baseUrl}/quote`,
@@ -139,7 +133,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const cityRoutes = cityPages.map((city) => ({
     url: `${baseUrl}/${city}`,
-    lastModified: new Date(DEEP_UPDATED),
+    lastModified: new Date(deepLocal[city.slice('deep-cleaning-'.length, -'-sc'.length)]?.updated ?? DEEP_UPDATED),
     changeFrequency: 'weekly' as const,
     priority: 0.95,
   }));

@@ -112,7 +112,7 @@ export function localBusinessSchema() {
     areaServed: areas,
     serviceArea: {
       '@type': 'GeoCircle',
-      geoMidpoint: { '@type': 'GeoCoordinates', latitude: 32.7765, longitude: -79.9311 },
+      geoMidpoint: { '@type': 'GeoCoordinates', latitude: locationsData.summerville.coordinates.lat, longitude: locationsData.summerville.coordinates.lng },
       geoRadius: '48280',
     },
     founder: { '@type': 'Person', '@id': `${SITE_URL}/about-us#owner`, name: 'Mariana', jobTitle: 'Owner & Founder' },

@@ -5,7 +5,7 @@ import Motion from '@/components/motion/Motion';
 import { Eyebrow, Title } from './ui';
 import { SIZE_RANGES, money } from '@/lib/pricing';
 import { range, PRICES_PATH } from '@/lib/pricesPage';
-import { ATTRIBUTES, ADD_ONS } from '@/lib/facts';
+import { ATTRIBUTES, ADD_ONS, attr } from '@/lib/facts';
 import { inPlace, type LocationData } from '@/lib/locationsData';
 
 /**
@@ -136,6 +136,56 @@ export function CityAreas({ l }: { l: LocationData }) {
             .
           </p>
         )}
+      </div>
+    </Motion>
+  );
+}
+
+/**
+ * Every city page except Summerville (our home base) uses this instead of the full price tables, checklist and
+ * policy list. Those blocks were word for word the same on nine pages; the full versions live on the Summerville
+ * page, the price page and the service page, and this links to them.
+ */
+export function CityEssentials({ l }: { l: LocationData }) {
+  const typical = SIZE_RANGES[2];
+  const where = inPlace(l);
+  return (
+    <Motion as="section" className="bg-[#F7F4EF] py-20 lg:py-28" aria-labelledby="city-prices">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+        <div className="lg:col-span-6">
+          <Eyebrow>Prices</Eyebrow>
+          <Title id="city-prices" lead={`How much does house cleaning cost ${where}?`} />
+          <p data-anim="up" className="mt-6 text-base leading-relaxed text-slate-700">
+            For a 1,500–1,850 sq ft home {where}: {range(typical.biweekly)} per visit bi-weekly, {range(typical.weekly)} weekly,
+            and {range(typical.options[0].deep)} for a deep clean with 3 bedrooms and 2.5 baths. Flat rate, no contract, 10% off
+            for military families.
+          </p>
+          <p data-anim="up" className="mt-4 text-sm">
+            <Link href={PRICES_PATH} className="font-semibold text-star-blue underline underline-offset-4">
+              Prices for every home size
+            </Link>
+          </p>
+        </div>
+        <ul className="space-y-3 lg:col-span-6">
+          {[
+            { label: `Added for ${l.name} homes`, text: `${l.checklistExtra.standard}.`, href: '/services/residential-cleaning', link: 'See the full checklist' },
+            { label: 'Same team', text: attr('same-team').sentence },
+            { label: 'If something is missed', text: 'Tell us within 24 hours and we re-clean it, free.' },
+          ].map((x) => (
+            <li key={x.label} className="flex items-start gap-3 rounded-xl bg-white p-5 text-base leading-relaxed text-slate-700">
+              <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+              <span>
+                <strong className="block text-slate-900">{x.label}</strong>
+                {x.text}{' '}
+                {x.href && (
+                  <Link href={x.href} className="font-semibold text-star-blue underline underline-offset-4">
+                    {x.link}
+                  </Link>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
     </Motion>
   );

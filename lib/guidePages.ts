@@ -1,6 +1,6 @@
 import { FACTS } from './site';
 import { SIZE_RANGES } from './pricing';
-import { range } from './pricesPage';
+import { byBeds, range } from './pricesPage';
 
 /**
  * Decision pages for "best house cleaning in <city>" and "local company or franchise" searches.
@@ -69,7 +69,7 @@ export const BEST_CHARLESTON: GuidePageData = {
       ['Google reviews', 'A high rating with dozens of reviews, some from the last two months, and replies from the owner.', `${FACTS.rating} stars from ${FACTS.reviewCount} Google reviews, with replies from us.`],
       ['Insurance', 'A dollar amount, and a certificate they can send you.', `${FACTS.insurance}, licensed and bonded.`],
       ['Who comes to your home', 'Every cleaner is background-checked before the first job.', 'Every team member is background-checked.'],
-      ['Same people each visit', 'Recurring clients keep a regular team, with notes for anyone who steps in.', 'The same trusted team whenever possible, with the notes about your home saved.'],
+      ['Same people each visit', 'Recurring clients keep a regular team, with notes for anyone who steps in.', 'The same team every visit. If someone is out, a trained teammate covers, with the notes about your home saved.'],
       ['How the price is set', 'One price agreed before the visit. With hourly rates, ask for a cap.', `Flat rate by home size. Example: ${TYPICAL_PRICE}.`],
       ['Checklist', 'A written, room-by-room list that also says what is not included.', 'A checklist for every room and type of clean, published on our service pages.'],
       ['If something is missed', 'They come back for free within a set time.', 'Tell us within 24 hours and we re-clean it for free.'],
@@ -117,6 +117,7 @@ export const BEST_CHARLESTON: GuidePageData = {
 
 export const BEST_SUMMERVILLE: GuidePageData = {
   path: '/best-house-cleaning-summerville-sc',
+  updated: '2026-12-28',
   city: 'Summerville',
   crumb: 'Best house cleaning in Summerville',
   metaTitle: 'Best House Cleaning in Summerville, SC: Local Guide (2026)',
@@ -127,8 +128,8 @@ export const BEST_SUMMERVILLE: GuidePageData = {
   image: { src: '/images/more-than-clean-story-time.webp', alt: 'A parent reading a story to a child in a tidy living room' },
   watermark: 'Summerville',
   question: 'Who are the best house cleaners in Summerville, SC?',
-  answer: `Look for a company that is really based nearby, has recent Google reviews and plans for pollen and new-build dust. Star Cleaning SC has its office in Nexton, Summerville, and cleans in Cane Bay, Carnes Crossroads, The Ponds and downtown. It is veteran-owned, rated ${FACTS.rating} stars from ${FACTS.reviewCount} Google reviews, and re-cleans for free within 24 hours if anything is missed.`,
-  facts: [{ label: 'Office', value: 'Nexton, Summerville' }, ratingFact, { label: 'ZIP codes', value: '29483, 29485, 29486' }, { label: 'Open', value: 'Mon–Fri 9–5 · Sat 9–3' }],
+  answer: `Look for a company that is really based nearby, has recent Google reviews and plans for pollen and new-build dust. Star Cleaning SC has its office in Nexton, Summerville, and cleans in Cane Bay, Carnes Crossroads, The Ponds and downtown. It is veteran-owned, rated ${FACTS.rating} stars from ${FACTS.reviewCount} Google reviews, sends the same team every visit, publishes its flat prices, and re-cleans for free within 24 hours if anything is missed.`,
+  facts: [{ label: 'Office', value: 'Nexton, Summerville' }, ratingFact, { label: 'Deep clean, 3 bedrooms', value: byBeds(3).deep }, { label: 'Open', value: 'Mon–Fri 9–5 · Sat 9–3' }],
   table: {
     eyebrow: 'By neighborhood',
     title: ['Your part of town', 'changes the job.'],
@@ -138,7 +139,7 @@ export const BEST_SUMMERVILLE: GuidePageData = {
     highlight: 2,
     rows: [
       ['Nexton', 'How do you deal with the construction dust that comes back after move-in?', 'We clear fine dust from cabinets, floors and vents. Our own office is here.'],
-      ['Cane Bay Plantation', 'Can I keep the same day and not be home?', 'Yes. Recurring plans with the same team whenever possible, with your door code or lockbox.'],
+      ['Cane Bay Plantation', 'Can I keep the same day and not be home?', 'Yes. Recurring plans with the same team every visit, with your door code or lockbox.'],
       ['Carnes Crossroads', 'Is the first visit a deep clean, and what does it cost?', `Yes, every plan starts with one. Example: ${DEEP_PRICE} for a 3 bed / 2.5 bath of 1,500–1,850 sq ft.`],
       ['The Ponds', 'Are your products safe for kids and dogs?', 'We use eco-friendly, pet-safe products in every home, and we bring all the supplies.'],
       ['Historic downtown', 'What do you use on old wood floors and original trim?', 'pH-neutral products and hand wiping, never harsh scrubbing.'],
@@ -172,6 +173,9 @@ export const BEST_SUMMERVILLE: GuidePageData = {
   faqs: [
     { q: 'Which house cleaning company is based in Summerville, SC?', a: `Star Cleaning SC is based in Summerville, with its office in Nexton (29486). It is an independent, veteran-owned company, not a franchise or a call center. Phone and text: ${FACTS.phone}.` },
     { q: 'How much does a house cleaner cost in Summerville?', a: `At Star Cleaning SC the price is a flat rate by home size: ${TYPICAL_PRICE}. Weekly visits usually cost a little less per visit and monthly visits a little more. You get the exact price before the first visit.` },
+    { q: 'How much does a deep clean cost in Summerville?', a: `Star Cleaning SC publishes its deep cleaning prices: ${byBeds(2).deep} for a 2-bedroom home, ${byBeds(3).deep} for 3 bedrooms and ${byBeds(4).deep} for 4 bedrooms, depending on square feet and bathrooms. The price is flat, not by the hour.` },
+    { q: 'Which cleaning company in Summerville sends the same cleaners every time?', a: 'Star Cleaning SC sends recurring clients the same team every visit. If someone is out that day, a trained teammate covers the visit. Ask any company you compare what happens when your regular cleaner is away.' },
+    { q: 'Can I get my house cleaned on a Saturday in Summerville?', a: 'Yes. Star Cleaning SC is open Saturdays from 9 to 3, and Monday to Friday from 9 to 5. We are closed on Sundays. There is no contract.' },
     { q: 'Who cleans new construction homes in Nexton and Cane Bay?', a: 'Star Cleaning SC does, before you move in or after a renovation. The clean covers the fine dust inside cabinets and on trim, floors and vent covers.' },
     { q: 'When should I book a deep clean for pollen season in Summerville?', a: 'Right after the spring peak, so the pollen does not come straight back. If someone at home has allergies, keep regular dusting visits during the peak too.' },
     { q: 'Can I trust a cleaner with my door code?', a: 'Ask how the code is kept and who can see it. At Star Cleaning SC every team member is background-checked, and the company is insured and bonded.' },
@@ -227,7 +231,7 @@ export const BEST_MOUNT_PLEASANT: GuidePageData = {
     yes: [
       'You want a flat price before anyone comes.',
       'You have an older home with original finishes, or a new one still full of dust.',
-      'You want a regular plan with the same team whenever possible.',
+      'You want a regular plan with the same team every visit.',
       'You host on Airbnb or VRBO and need same-day turnovers.',
     ],
     no: [

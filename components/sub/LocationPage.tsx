@@ -19,7 +19,7 @@ import Faq from './Faq';
 import LinkHub from './LinkHub';
 import BookSection from './BookSection';
 import StickyCta from './StickyCta';
-import { CityPrices, CityAreas, CityPolicies } from './CityAnswers';
+import { CityPrices, CityAreas, CityPolicies, CityEssentials } from './CityAnswers';
 import { Eyebrow, Title } from './ui';
 import { locationsData, LOCATION_ORDER, inPlace, type LocationData, deepPath } from '@/lib/locationsData';
 import { servicesData, SERVICE_ORDER } from '@/lib/servicesData';
@@ -65,6 +65,8 @@ export default function LocationPage({ slug }: { slug: string }) {
   const review = homeReviews.filter((r) => r.text.length > 90)[idx % 6];
   const neighborhoods = l.neighborhoods.slice(0, 5).join(', ');
   const senior = l.senior;
+  // Our office is here: the only city page with the full price tables, checklist, policies and steps
+  const homeBase = slug === 'summerville';
   const answer = senior ? senior.answer : `Yes. Star Cleaning SC cleans homes across ${l.name}, including ${neighborhoods} (ZIP ${l.zips.join(', ')}). We offer weekly, bi-weekly and monthly house cleaning, deep cleaning, move-in and move-out cleaning, Airbnb turnovers, office cleaning and post-construction cleaning. We’re veteran-owned with ${FACTS.years} years of experience, every cleaner is background-checked, we’re rated ${FACTS.rating} stars on Google, and anything missed is re-cleaned free within 24 hours.`;
   const residential = servicesData['residential-cleaning'];
   // The city's own "best house cleaning" guide, or the Charleston one for the towns without a page
@@ -135,7 +137,7 @@ export default function LocationPage({ slug }: { slug: string }) {
             ]}
           />
         )}
-        {senior && <CityPrices l={l} />}
+        {homeBase ? <CityPrices l={l} /> : <CityEssentials l={l} />}
         <LocalStory
           eyebrow="Local know-how"
           title={`Cleaning for the way`}
@@ -177,16 +179,16 @@ export default function LocationPage({ slug }: { slug: string }) {
         <WhyBento eyebrow={`Why ${l.name} chooses us`} title="Local, careful," accent="and always on time." items={l.why} image={FAMILY_PHOTOS[(idx + 2) % FAMILY_PHOTOS.length]} />
         <TeamPreview />
 
-        <RoomChecklist
-          title={senior ? `What is included in a ${l.name}` : `What every ${l.name} clean`}
-          accent={senior ? 'house cleaning?' : 'includes.'}
+        {homeBase && <RoomChecklist
+          title={`What is included in a ${l.name}`}
+          accent="house cleaning?"
           intro="The checklist our team follows on every recurring visit, plus the local extra we add for homes here."
           rooms={residential.checklist}
           extra={l.checklistExtra.standard}
           notIncluded={residential.notIncluded}
-        />
-        {senior && <CityPolicies l={l} />}
-        <Steps steps={residential.steps} />
+        />}
+        {homeBase && <CityPolicies l={l} />}
+        {homeBase && <Steps steps={residential.steps} />}
         <ReviewWall count={5} start={idx * 3} />
         <Faq faqs={l.faqs} title={`${l.name} cleaning`} accent="questions." />
         <LinkHub

@@ -21,7 +21,7 @@ import { homeReviews } from '@/data/reviews';
 import { abs, BUSINESS_ID, breadcrumbSchema, faqSchema, webPageSchema, jsonLd, priceSpec } from '@/lib/site';
 import { deepLocal } from '@/lib/deepLocal';
 import { SIZE_RANGES } from '@/lib/pricing';
-import { range, PRICES_PATH } from '@/lib/pricesPage';
+import { range, BEDROOM_ROWS, PRICES_PATH } from '@/lib/pricesPage';
 
 const deep = servicesData['deep-cleaning'];
 const typical = SIZE_RANGES[2]; // 1,500–1,850 sq ft
@@ -154,6 +154,29 @@ export default function DeepCleanCityPage({ slug }: { slug: string }) {
                 {TYPICAL_DEEP} for a typical 1,500–1,850 sq ft, 3 bed / 2.5 bath home {where}. The price is flat, set by size and
                 bed/bath count.
               </p>
+              {slug === 'summerville' && (
+                <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                  <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                    <caption className="px-3 pt-3 text-left text-sm font-bold text-star-dark">Deep cleaning prices in Summerville, by bedrooms</caption>
+                    <thead>
+                      <tr className="text-[11px] font-bold text-slate-600 sm:text-xs">
+                        <th scope="col" className="px-3 py-2.5">Home</th>
+                        <th scope="col" className="px-3 py-2.5">Size</th>
+                        <th scope="col" className="px-3 py-2.5">Deep clean</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {BEDROOM_ROWS.map((r) => (
+                        <tr key={r.beds} className="border-t border-slate-100">
+                          <th scope="row" className="px-3 py-2.5 font-semibold text-slate-900">{`${r.beds} bedroom${r.beds > 1 ? 's' : ''}`}</th>
+                          <td className="px-3 py-2.5 text-slate-600">{r.size}</td>
+                          <td className="whitespace-nowrap px-3 py-2.5 font-semibold tabular-nums text-star-dark">{r.deep}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
               <p data-anim="up" className="mt-4 text-sm leading-relaxed">
                 <Link href={PRICES_PATH} className="font-semibold text-star-blue underline underline-offset-4">Deep clean prices for every home size</Link>
                 {' · '}

@@ -100,8 +100,8 @@ export const locationsData: Record<string, LocationData> = {
     },
     coordinates: { lat: 32.7765, lng: -79.9311 },
     senior: {
-      updated: '2026-12-20',
-      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Charleston, from South of Broad and Harleston Village to Wagener Terrace and West Ashley. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      updated: '2026-12-28',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Charleston, from South of Broad and Harleston Village to Wagener Terrace and West Ashley. Prices are a flat rate set by the size of the home and the type of clean, with every size on our price page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
       areas: [
         { name: 'South of Broad and the French Quarter', note: 'Historic homes with heart-pine floors, original plaster and antique brass: pH-neutral products and hand-detailing, never harsh scrubbing.' },
         { name: 'Harleston Village and Radcliffeborough', note: 'Peninsula homes and condos. Tell us once about parking, permits, gates or lockboxes and the team plans around them.' },
@@ -166,8 +166,8 @@ export const locationsData: Record<string, LocationData> = {
     },
     coordinates: { lat: 32.8546, lng: -79.9748 },
     senior: {
-      updated: '2026-12-20',
-      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across North Charleston, from Park Circle and Oak Terrace Preserve to Coosaw Creek and the neighborhoods near Joint Base Charleston (now Joint Base Lindsey Graham). Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      updated: '2026-12-28',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across North Charleston, from Park Circle and Oak Terrace Preserve to Coosaw Creek and the neighborhoods near Joint Base Charleston (now Joint Base Lindsey Graham). Prices are a flat rate set by the size of the home and the type of clean, with every size on our price page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
       areas: [
         { name: 'Park Circle', note: 'Older bungalows with tall baseboards, original floors and window tracks that hold dust; a deep clean hand-wipes all of it.' },
         { name: 'Oak Terrace Preserve', note: 'Newer homes next to Park Circle: recurring cleaning on a weekly, bi-weekly or monthly plan.' },
@@ -231,8 +231,8 @@ export const locationsData: Record<string, LocationData> = {
     },
     coordinates: { lat: 33.0107, lng: -80.1101 },
     senior: {
-      updated: '2026-12-20',
-      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Ladson, from Wescott Plantation and the Exchange Park area to the neighborhoods near Joint Base Charleston (now Joint Base Lindsey Graham). Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      updated: '2026-12-28',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Ladson, from Wescott Plantation and the Exchange Park area to the neighborhoods near Joint Base Charleston (now Joint Base Lindsey Graham). Prices are a flat rate set by the size of the home and the type of clean, with every size on our price page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
       areas: [
         { name: 'Wescott Plantation', note: 'Family homes where red clay tracks into entryways and hallways; floors and baseboards get an extra pass.' },
         { name: 'Exchange Park area', note: 'Busy households: one-time deep cleans and standing weekly or bi-weekly plans.' },
@@ -294,7 +294,7 @@ export const locationsData: Record<string, LocationData> = {
     },
     coordinates: { lat: 33.0185, lng: -80.1756 },
     senior: {
-      updated: '2026-12-20',
+      updated: '2026-12-28',
       answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, with its office in Nexton. We clean homes across Summerville, from Nexton and Cane Bay to Historic Downtown. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
       areas: [
         { name: 'Nexton', note: 'Our office is here. Newer homes, where fine dust from the building still going on nearby settles on cabinets, floors and vents.' },
@@ -360,8 +360,8 @@ export const locationsData: Record<string, LocationData> = {
     },
     coordinates: { lat: 32.7302, lng: -79.954 },
     senior: {
-      updated: '2026-12-20',
-      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across James Island, from Riverland Terrace and Stiles Point to Lighthouse Point and the Folly Road corridor. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      updated: '2026-12-28',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across James Island, from Riverland Terrace and Stiles Point to Lighthouse Point and the Folly Road corridor. Prices are a flat rate set by the size of the home and the type of clean, with every size on our price page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
       areas: [
         { name: 'Riverland Terrace', note: 'Homes near the marsh, where humidity feeds mildew in closets, grout and sills; detailed scrubbing and drying.' },
         { name: 'Stiles Point', note: 'Homes near the water: salt-air film cut from shower glass, faucets and windows.' },
@@ -425,8 +425,8 @@ export const locationsData: Record<string, LocationData> = {
     },
     coordinates: { lat: 32.8605, lng: -79.9016 },
     senior: {
-      updated: '2026-12-20',
-      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Daniel Island, from the homes near Center Park and Smythe Park to Daniel Island Park. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      updated: '2026-12-28',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Daniel Island, from the homes near Center Park and Smythe Park to Daniel Island Park. Prices are a flat rate set by the size of the home and the type of clean, with every size on our price page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
       areas: [
         { name: 'Near Center Park and the town center', note: 'Homes and condos with natural stone and custom cabinetry: pH-neutral, non-abrasive products and hand-detailing.' },
         { name: 'Smythe Park area', note: 'Wide-plank hardwood dry-dusted and damp-cleaned the right way, so it looks rich, not cloudy.' },
@@ -489,8 +489,8 @@ export const locationsData: Record<string, LocationData> = {
     },
     coordinates: { lat: 32.7247, lng: -80.0398 },
     senior: {
-      updated: '2026-12-20',
-      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Johns Island, from the Maybank Highway corridor and River Road to Fenwick Hall and the Kiawah River area. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      updated: '2026-12-28',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Johns Island, from the Maybank Highway corridor and River Road to Fenwick Hall and the Kiawah River area. Prices are a flat rate set by the size of the home and the type of clean, with every size on our price page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
       areas: [
         { name: 'Maybank Highway corridor', note: 'Newer neighborhoods near the Angel Oak, where construction dust sits in cabinets and vent covers long after move-in.' },
         { name: 'River Road', note: 'Farmhouses and homes near unpaved roads: entryways, sills and vents get extra time for road grit.' },
@@ -553,8 +553,8 @@ export const locationsData: Record<string, LocationData> = {
     },
     coordinates: { lat: 32.8323, lng: -79.8284 },
     senior: {
-      updated: '2026-12-20',
-      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Mount Pleasant, from the Old Village and Shem Creek to Snee Farm, Park West, Carolina Park and Dunes West. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      updated: '2026-12-28',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, and we clean homes across Mount Pleasant, from the Old Village and Shem Creek to Snee Farm, Park West, Carolina Park and Dunes West. Prices are a flat rate set by the size of the home and the type of clean, with every size on our price page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
       areas: [
         { name: 'Old Village', note: 'Older cottages with original hardwood and vintage fixtures: gentle, pH-neutral products and hand-cleaning.' },
         { name: 'Near Shem Creek', note: 'Marsh humidity feeds mildew in grout, closets and sills, so they get extra attention and are left dry.' },
@@ -622,8 +622,8 @@ export const locationsData: Record<string, LocationData> = {
     },
     coordinates: { lat: 33.01, lng: -80.0072 },
     senior: {
-      updated: '2026-12-27',
-      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, next to Goose Creek. We clean homes across Goose Creek, from Crowfield Plantation to Carnes Crossroads and the neighborhoods near the Naval Weapons Station. Prices are a flat rate set by the size of the home and the type of clean, with every size listed on this page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
+      updated: '2026-12-28',
+      answer: `Star Cleaning SC is a veteran-owned house cleaning company based in Summerville, SC, next to Goose Creek. We clean homes across Goose Creek, from Crowfield Plantation to Carnes Crossroads and the neighborhoods near the Naval Weapons Station. Prices are a flat rate set by the size of the home and the type of clean, with every size on our price page. Get a free quote online or call ${BUSINESS_CONFIG.phone}.`,
       areas: [
         { name: 'Crowfield Plantation', note: 'Mostly 1980s to early 2000s homes around lakes and trails: grout, hard water and spring pollen get the extra time.' },
         { name: 'Carnes Crossroads', note: 'New construction: dust cleared from cabinets, vents and trim before move-in, then recurring cleaning.' },
