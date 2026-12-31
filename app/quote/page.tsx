@@ -7,6 +7,10 @@ import HeroVideo from '../../components/HeroVideo';
 import OwnerMessage from '../../components/OwnerMessage';
 import TeamPreview from '../../components/TeamPreview';
 import ReviewCard from '../../components/ReviewCard';
+import AfterYouAsk from '../../components/quote/AfterYouAsk';
+import GoodToKnow from '../../components/quote/GoodToKnow';
+import RoomPlan from '../../components/quote/RoomPlan';
+import SectionHead from '../../components/quote/SectionHead';
 import { quoteReviews } from '@/data/reviews';
 import { ShieldCheck, Sparkles, Star, UserCheck, Award, CheckCircle2, RotateCcw, Lock, Phone, ShieldUser, Flag, Clock, ArrowRight, ArrowLeft } from 'lucide-react';
 import { BUSINESS_CONFIG } from '@/lib/businessConfig';
@@ -153,6 +157,13 @@ const QuoteLanding = () => {
         </div>
       </section>
 
+      {/* What happens after the form: three steps and the text conversation they turn into */}
+      <section className="py-16 lg:py-24 bg-slate-50 border-b border-gray-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AfterYouAsk />
+        </div>
+      </section>
+
       {/* Trust Bar / Social Proof */}
       <div className="bg-white py-12 border-b border-gray-100">
           <div className="container mx-auto px-4">
@@ -166,6 +177,14 @@ const QuoteLanding = () => {
 
       {/* Our Team Section */}
       <TeamPreview />
+
+      {/* What a visit includes, on the plan of a home */}
+      <section className="py-16 lg:py-24 bg-slate-50 border-t border-slate-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <SectionHead center eyebrow="Every visit" title="What we clean," accent="room by room." sub="Tap a room to see its list." />
+          <RoomPlan />
+        </div>
+      </section>
 
       {/* 100% Satisfaction Guarantee Section - Matches Home Page Design Language */}
       <section className="py-16 lg:py-24 bg-white relative z-10 border-t border-slate-100">
@@ -277,7 +296,12 @@ const QuoteLanding = () => {
         </div>
       </section>
 
-      {/* Transparent price estimate */}
+      {/* The doubts before asking */}
+      <section className="py-16 lg:py-24 bg-slate-50 border-t border-slate-100">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <GoodToKnow />
+        </div>
+      </section>
 
       {/* About Us / Main Website Link */}
       <section className="bg-white py-16 border-b border-gray-100">
