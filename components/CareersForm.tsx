@@ -1,70 +1,10 @@
 "use client";
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import { sendTeamAlert } from '@/lib/team';
+import { ChoiceGroup as RadioGroup, InputGroup, LangToggle, TextGroup, goToField } from '@/components/team/FormFields';
 import { ArrowRight, Check, Loader2, MailOpen, User, Phone, MapPin } from 'lucide-react';
-
-// Custom InputGroup component to match BookingForm style
-const InputGroup = ({ label, name, type = 'text', icon: Icon, placeholder, value, onChange, required = false, className = '' }: any) => (
-  <div className={`mb-4 ${className}`}>
-    <label className="block text-xs font-bold text-gray-700 mb-1.5 ml-1 uppercase tracking-wider">
-      {label} {required && <span className="text-blue-500">*</span>}
-    </label>
-    <div className="relative">
-      <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-        <Icon className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] text-gray-400" aria-hidden="true" />
-      </div>
-      <input
-        required={required}
-        type={type}
-        name={name}
-        placeholder={placeholder}
-        value={value}
-        onChange={onChange}
-        className="w-full pl-11 pr-4 py-3 sm:py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00b4db]/50 focus:border-[#00b4db] transition-all text-sm font-medium shadow-sm"
-      />
-    </div>
-  </div>
-);
-
-// Custom RadioGroup component with grid columns support for compact, polished desktop display
-const RadioGroup = ({ label, name, options, value, onChange, required = false, cols = 1 }: any) => (
-  <div className="mb-4">
-    <label className="block text-xs font-bold text-gray-700 mb-1.5 ml-1 uppercase tracking-wider">
-      {label} {required && <span className="text-blue-500">*</span>}
-    </label>
-    <div className={`grid gap-2 ${cols === 3 ? 'grid-cols-1 sm:grid-cols-3' : cols === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1'}`}>
-      {options.map((option: any) => (
-        <label 
-          key={option.value} 
-          className={`relative p-3 rounded-xl border-2 cursor-pointer transition-all duration-200 flex items-center gap-2.5 touch-manipulation select-none ${
-            value === option.value
-            ? 'border-[#00b4db] bg-blue-50/40 shadow-sm' 
-            : 'border-gray-100 bg-gray-50 hover:border-gray-200 hover:bg-gray-100/60'
-          }`}
-        >
-          <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
-              value === option.value ? 'border-[#00b4db] bg-[#00b4db] text-white' : 'border-gray-300 bg-white'
-          }`}>
-              {value === option.value && <Check className="inline-block shrink-0 align-[-0.125em] h-[8px] w-[8px]" aria-hidden="true" />}
-          </div>
-          <span className={`text-xs sm:text-sm font-bold leading-tight ${value === option.value ? 'text-gray-900' : 'text-gray-600'}`}>
-            {option.label}
-          </span>
-          <input 
-            type="radio" 
-            name={name} 
-            value={option.value} 
-            checked={value === option.value} 
-            onChange={onChange} 
-            className="hidden" 
-            required={required}
-          />
-        </label>
-      ))}
-    </div>
-  </div>
-);
 
 const translations = {
   en: {
@@ -100,7 +40,11 @@ const translations = {
     whyPlaceholder: "Tell us briefly...",
     submit: "Submit Application",
     thanks: "Thanks!",
-    contactSoon: "We'll contact you soon."
+    contactSoon: "We'll contact you soon.",
+    sending: "Sending...",
+    need: "Please answer this.",
+    needPhone: "Write the full number, with area code.",
+    fail: "We could not send your application. Check your connection and tap the button again. Your answers are still here. You can also text us at (843) 297-9935."
   },
   pt: {
     title: "Candidate-se",
@@ -135,7 +79,11 @@ const translations = {
     whyPlaceholder: "Conte-nos brevemente...",
     submit: "Enviar Candidatura",
     thanks: "Obrigado!",
-    contactSoon: "Entraremos em contato em breve."
+    contactSoon: "Entraremos em contato em breve.",
+    sending: "Enviando...",
+    need: "Responda esta pergunta.",
+    needPhone: "Escreva o número completo, com código de área.",
+    fail: "Não deu para enviar sua candidatura. Confira sua internet e toque no botão de novo. Suas respostas continuam aqui. Você também pode mandar mensagem para (843) 297-9935."
   },
   es: {
     title: "Aplica Ahora",
@@ -170,7 +118,11 @@ const translations = {
     whyPlaceholder: "Cuéntanos brevemente...",
     submit: "Enviar Solicitud",
     thanks: "¡Gracias!",
-    contactSoon: "Te contactaremos pronto."
+    contactSoon: "Te contactaremos pronto.",
+    sending: "Enviando...",
+    need: "Responde esta pregunta.",
+    needPhone: "Escribe el número completo, con código de área.",
+    fail: "No se pudo enviar tu solicitud. Revisa tu conexión y toca el botón otra vez. Tus respuestas siguen aquí. También puedes escribirnos al (843) 297-9935."
   }
 };
 
@@ -200,13 +152,19 @@ export default function CareersForm({
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [missing, setMissing] = useState<string[]>([]);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const t = translations[lang];
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+    setMissing(prev => prev.filter(m => m !== name));
   };
+
+  const err = (name: string) => missing.includes(name) ? (name === 'phone' ? t.needPhone : t.need) : undefined;
 
   const calculateScore = (data: typeof formData) => {
     let score = 0;
@@ -238,26 +196,25 @@ export default function CareersForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Every question is required. Show what is missing and go to it, instead of a silent button.
+    const miss = (Object.keys(formData) as (keyof typeof formData)[]).filter(k =>
+      k === 'phone' ? formData.phone.replace(/\D/g, '').length < 10 : !formData[k].trim()
+    );
+    const order = Array.from(formRef.current?.querySelectorAll<HTMLElement>('[data-field]') || []).map(el => el.dataset.field || '');
+    miss.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    setMissing(miss);
+    if (miss.length) {
+      goToField(formRef.current, miss[0]);
+      return;
+    }
+
     setIsSubmitting(true);
-    
+    setFailed(false);
+
     try {
       const qualificationScore = calculateScore(formData);
 
-      // Track job applications as their own Meta Pixel event, so they are never counted as
-      // customer leads (BookingForm owns the 'Lead' event).
-      try {
-        if (typeof window !== 'undefined' && typeof (window as any).fbq === 'function') {
-          (window as any).fbq('trackCustom', 'JobApplication', {
-            content_name: 'Job Application',
-            value: qualificationScore,
-            currency: 'USD'
-          });
-        }
-      } catch (err) {
-        console.error("Meta Pixel tracking failed", err);
-      }
-
-      // Add to Supabase
       const { error: supabaseError } = await supabase
         .from('job_applications')
         .insert([{
@@ -277,46 +234,34 @@ export default function CareersForm({
           status: 'new'
         }]);
 
-      if (supabaseError) {
-        console.error("Error saving to Supabase (Check RLS Policies):", supabaseError);
-        // Continue even if Supabase fails so n8n can still try
-      }
+      // Not saved: say so and keep the answers on screen. Never thank someone for a lost application.
+      if (supabaseError) throw supabaseError;
 
-      // Job applications get their own dataLayer event. 'form_submit_success' is the customer
-      // quote event (BookingForm) that GTM/Google Ads count as a lead conversion.
+      // Job applications have their own Meta Pixel and dataLayer events, so they are never counted as
+      // customer leads (BookingForm owns 'Lead' and 'form_submit_success').
+      try {
+        if (typeof (window as any).fbq === 'function') {
+          (window as any).fbq('trackCustom', 'JobApplication', {
+            content_name: 'Job Application',
+            value: qualificationScore,
+            currency: 'USD'
+          });
+        }
+      } catch (err) {
+        console.error("Meta Pixel tracking failed", err);
+      }
       (window as any).dataLayer = (window as any).dataLayer || [];
       (window as any).dataLayer.push({ event: 'job_application_submit' });
 
-      // Send to n8n Webhook
-      try {
-        // NOTE: webhook-test in n8n only works when you are actively listening on the n8n interface.
-        // Change to /webhook/ instead of /webhook-test/ for production!
-        const response = await fetch('https://n8n.infra-remakingautomacoes.cloud/webhook/sce', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            ...formData,
-            language: lang,
-            qualificationScore,
-            source: 'careers_page'
-          }),
-        });
+      sendTeamAlert('vaga', { ...formData, language: lang, qualificationScore, source: 'careers_page' });
 
-        if (response.ok) {
-            console.log("Webhook successful");
-        }
-      } catch (webhookErr) {
-        console.error("Webhook submission failed:", webhookErr);
-      }
-
-    } catch (error) {
-      console.error('Error submitting application:', error);
-    } finally {
-      setIsSubmitting(false);
       setSubmitted(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+      console.error('Error submitting application:', error);
+      setFailed(true);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -348,40 +293,21 @@ export default function CareersForm({
       
       {/* Header and Language Selector */}
       <div className="p-6 md:p-8 border-b border-gray-100 bg-white relative z-10 flex flex-col items-center">
-        {/* Language Toggles */}
-        <div className="flex bg-gray-100 p-1 rounded-xl mb-6 shadow-inner w-full max-w-[280px]">
-          <button 
-            onClick={() => setLang('es')}
-            className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 ${lang === 'es' ? 'bg-white text-blue-600 shadow-sm border border-gray-200/50' : 'text-gray-500 hover:text-gray-700'}`}
-          >
-            <span className="text-base leading-none">🇪🇸</span> ES
-          </button>
-          <button 
-            onClick={() => setLang('pt')}
-            className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 ${lang === 'pt' ? 'bg-white text-blue-600 shadow-sm border border-gray-200/50' : 'text-gray-500 hover:text-gray-700'}`}
-          >
-            <span className="text-base leading-none">🇧🇷</span> PT-BR
-          </button>
-          <button 
-            onClick={() => setLang('en')}
-            className={`flex-1 py-1.5 text-xs font-bold rounded-lg transition-all flex items-center justify-center gap-1.5 ${lang === 'en' ? 'bg-white text-blue-600 shadow-sm border border-gray-200/50' : 'text-gray-500 hover:text-gray-700'}`}
-          >
-            <span className="text-base leading-none">🇺🇸</span> EN
-          </button>
-        </div>
+        <div className="mb-6 w-full flex justify-center"><LangToggle lang={lang} setLang={setLang} /></div>
 
         <h3 className="text-2xl md:text-3xl font-black text-gray-900">{t.title}</h3>
         <p className="text-gray-500 text-sm font-medium mt-2">{t.subtitle}</p>
       </div>
       
       <div className="p-6 md:p-8 bg-white">
-        <form id="careers-form" onSubmit={handleSubmit} className="space-y-4">
+        <form id="careers-form" ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-4">
           
           {/* Personal Info Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-4">
             <InputGroup 
               label={t.fullName} 
               name="fullName" 
+              error={err("fullName")}
               icon={User} 
               placeholder={t.namePlaceholder} 
               value={formData.fullName} 
@@ -392,6 +318,7 @@ export default function CareersForm({
             <InputGroup 
               label={t.phone} 
               name="phone" 
+              error={err("phone")}
               type="tel"
               icon={Phone} 
               placeholder={t.phonePlaceholder} 
@@ -404,6 +331,7 @@ export default function CareersForm({
           <InputGroup 
             label={t.city} 
             name="city" 
+            error={err("city")}
             icon={MapPin} 
             placeholder={t.cityPlaceholder} 
             value={formData.city} 
@@ -414,6 +342,7 @@ export default function CareersForm({
           <RadioGroup 
             label={t.experience}
             name="experience"
+            error={err("experience")}
             value={formData.experience}
             onChange={handleChange}
             required
@@ -429,6 +358,7 @@ export default function CareersForm({
             <RadioGroup 
               label={t.transport}
               name="transport"
+              error={err("transport")}
               value={formData.transport}
               onChange={handleChange}
               required
@@ -442,6 +372,7 @@ export default function CareersForm({
             <RadioGroup 
               label={t.workAuth}
               name="workAuth"
+              error={err("workAuth")}
               value={formData.workAuth}
               onChange={handleChange}
               required
@@ -456,6 +387,7 @@ export default function CareersForm({
           <RadioGroup 
             label={t.availability}
             name="availability"
+            error={err("availability")}
             value={formData.availability}
             onChange={handleChange}
             required
@@ -471,6 +403,7 @@ export default function CareersForm({
             <RadioGroup 
               label={t.solo}
               name="solo"
+              error={err("solo")}
               value={formData.solo}
               onChange={handleChange}
               required
@@ -484,6 +417,7 @@ export default function CareersForm({
             <RadioGroup 
               label={t.details}
               name="details"
+              error={err("details")}
               value={formData.details}
               onChange={handleChange}
               required
@@ -499,6 +433,7 @@ export default function CareersForm({
           <RadioGroup 
             label={t.startDate}
             name="startDate"
+            error={err("startDate")}
             value={formData.startDate}
             onChange={handleChange}
             required
@@ -510,25 +445,23 @@ export default function CareersForm({
             ]}
           />
 
-          <div className="mb-2 pt-2">
-            <label className="block text-xs font-bold text-gray-700 mb-1.5 ml-1 uppercase tracking-wider">
-              {t.whyUs} <span className="text-blue-500">*</span>
-            </label>
-            <textarea 
-              required 
-              name="whyUs"
-              value={formData.whyUs}
-              onChange={handleChange}
-              rows={3} 
-              className="w-full px-4 py-3 sm:py-3.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00b4db]/50 focus:border-[#00b4db] transition-all text-sm font-medium shadow-sm resize-none" 
-              placeholder={t.whyPlaceholder} 
-            />
-          </div>
+          <TextGroup
+            label={t.whyUs}
+            name="whyUs"
+            placeholder={t.whyPlaceholder}
+            value={formData.whyUs}
+            onChange={handleChange}
+            required
+            error={err("whyUs")}
+          />
 
         </form>
       </div>
 
       <div className="p-4 md:p-6 bg-gray-50 border-t border-gray-100">
+          {failed && (
+            <div role="alert" className="mb-4 p-4 rounded-xl bg-red-50 border border-red-200 text-sm font-semibold text-red-700">{t.fail}</div>
+          )}
           <button 
             type="submit" 
             form="careers-form"
@@ -536,7 +469,7 @@ export default function CareersForm({
             className="w-full py-4 rounded-xl font-black text-white bg-gradient-to-r from-blue-900 to-blue-800 shadow-lg shadow-blue-900/20 transform hover:-translate-y-0.5 transition-all text-base md:text-lg active:scale-95 flex items-center justify-center gap-2 touch-manipulation disabled:opacity-70 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
-              <><Loader2 className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] animate-spin" aria-hidden="true" /> Submitting...</>
+              <><Loader2 className="inline-block shrink-0 align-[-0.125em] h-[1em] w-[1em] animate-spin" aria-hidden="true" /> {t.sending}</>
             ) : (
               <>{t.submit} <ArrowRight className="inline-block shrink-0 align-[-0.125em] h-3.5 w-3.5" aria-hidden="true" /></>
             )}
